@@ -1,0 +1,56 @@
+{% if form.errors or user_form.errors or formset.errors %}
+<div class="d-flex justify-content-center">
+    <div class="col-8">
+        <div class="alert alert-danger alert-dismissible" role="alert">
+            <!-- For Forms -->
+            {% if form.errors %}
+
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <strong>{{ field.label }} -</strong> {{ error|escape }}<br />
+                    {% endfor %}
+                {% endfor %}
+
+                {% for error in form.non_field_errors %}
+                    {{ error|escape }} <br />
+                {% endfor %}
+
+            {% endif %}
+
+            {% if user_form.errors %}
+
+                {% for field in user_form %}
+                    {% for error in field.errors %}
+                        <strong>{{ field.label }} -</strong> {{ error|escape }}<br />
+                    {% endfor %}
+                {% endfor %}
+
+                {% for error in user_form.non_field_errors %}
+                    {{ error|escape }} <br />
+                {% endfor %}
+
+            {% endif %}
+            <!-- End For Forms -->
+
+            <!-- Formset Errors -->
+            {% if formset.errors %}
+
+                {% for form in formset.forms %}
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <strong>{{ field.label }} -</strong> {{ error|escape }}<br />
+                        {% endfor %}
+                    {% endfor %}
+                {% endfor %}
+
+                {% for error in formset.forms.non_field_errors %}
+                    {{ error|escape }} <br />
+                {% endfor %}
+
+            {% endif %}
+            <!-- Formset Errors -->
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+{% endif %}

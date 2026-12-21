@@ -1,0 +1,10 @@
+{% if call_to_action %}
+<div class="cta-section" 
+    style="background: url('{% if call_to_action.image %}{{ call_to_action.image.url }}{% else %}https://img.freepik.com/free-photo/technology-background-texture_23-2148105497.jpg{% endif %}') no-repeat center center/cover;">
+    <div class="cta-content" data-aos="zoom-in">
+        <h2 class="fw-bold">{{ call_to_action.title }}</h2>
+        <p class="lead">{{ call_to_action.description }}</p>
+        <a href="{{ call_to_action.nav_link }}" class="btn-style-1 btn-lg">{{ call_to_action.nav_text }}</a>
+    </div>
+</div>
+{% endif %}

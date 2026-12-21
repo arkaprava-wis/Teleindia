@@ -1,0 +1,189 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if title %}{{ title }} | {% endif %}Datasamudra</title>
+    
+    <!-- Favicon  -->
+    <link rel="icon" href="{% static 'assets/img/favicon.ico' %}">
+
+    <!-- For SEO -->
+    <meta title="{{ meta_data.title|default:'' }}">
+    <meta name="description" content="{{ meta_data.description|default:'' }}">
+    <link rel="keywords" content="{{ meta_data.keywords|default:'' }}">
+    <link rel="author" content="{{ meta_data.author|default:'' }}">
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+
+    <!-- Bootstrap CSS (Latest Version) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- fontawesome icon  -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.css" />
+
+    <!-- AOS CSS (Animate on Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'assets/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/responsive.css' %}">
+
+    <!-- jQuery  -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- HTMX -->
+    <script src="https://unpkg.com/htmx.org@2.0.4" integrity="sha384-HGfztofotfshcF7+8n44JQL2oJmowVChPTg48S+jvZoztPfvwD79OC/LTtG6dMp+" crossorigin="anonymous"></script>
+
+
+    <!-- Block Extra Head -->
+    {% block extra_head %}{% endblock %}
+    <!-- End Block Extra Head -->
+</head>
+
+<body oncontextmenu="return false;">
+    <!-- Header -->
+    {% include './header.html' %}
+    <!-- Ends -->
+
+    <!-- Offcanvas Menu -->
+    <div class="offcanvas offcanvas-start text-bg-white" tabindex="-1" id="offcanvasNavbar">
+        <div class="offcanvas-header">
+            <a class="navbar-brand" href="{% url 'index' %}">
+                <img src="{% static 'assets/img/logo.png' %}?v=20261218" alt="Teleindia">
+            </a>
+            <button type="button" class="btn-close btn-close-dark" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav">
+                {% for header in headers %}
+                    {% if header.is_active and header.children.all and not header.children.first.children.all %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                            {{ header.title }}
+                            {% if header.children.all %}<i class="bi bi-caret-down-fill"></i>{% endif %}
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            {% for child in header.children.all %}
+                                {% if child.is_active %}
+                                <li>
+                                    {% if child.children.all %}
+                                    <a class="dropdown-item" href="{{ child.link|default:'javascript:;' }}">{{ child.title }}</a>
+                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                        {% for subchild in child.children.all %}
+                                            {% if subchild.is_active %}
+                                            <li>
+                                                <a class="dropdown-item" href="{{ subchild.link|default:'javascript:;' }}">{{ subchild.title }}</a>
+                                            </li>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </ul>
+                                    {% else %}
+                                    <a class="dropdown-item" href="{{ child.link|default:'javascript:;' }}">{{ child.title }}</a>
+                                    {% endif %}
+                                </li>
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
+                    </li>
+                    {% elif header.is_active and header.children.all and header.children.first.children.all %}
+                    <li class="nav-item dropdown ktm-mega-menu">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">{{ header.title }}</a>
+                        <div class="dropdown-menu mega-menu p-3 p-lg-4">
+                            <div class="container">
+                                <div class="row">
+                                    {% for child in header.children.all %}
+                                        {% if child.is_active %}
+                                        <div class="col-12 col-sm-12 col-md-12 col-lg-4 mb-3">
+                                            <h2 class="fs-5 fw-semibold text-white border-bottom pb-2">{{ child.title }}</h2>
+                                            <ul class="mega-list list-unstyled">
+                                                {% for subchild in child.children.all %}
+                                                    {% if subchild.is_active %}
+                                                    <li>
+                                                        <a class="dropdown-item" href="{{ subchild.link|default:'javascript:;' }}">{{ subchild.title }}</a>
+                                                    </li>
+                                                    {% endif %}
+                                                {% endfor %}
+                                            </ul>
+                                        </div>
+                                        {% endif %}
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    {% elif header.is_active %}
+                    <li class="nav-item {% if header.is_animated %}btn-{% cycle 'offers' 'payment' %} btn-style-1 mb-3{% endif %} py-1">
+                        <a class="nav-link{% if header.is_animated %} text-light{% endif %}" href="{{ header.link|default:'javascript:;' }}">{{ header.title }}</a>
+                    </li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+    <!-- Block Content -->
+    {% block content %}{% endblock %}
+    <!-- End Block Content -->
+
+    {% if chat_with_us %}
+    <div id="wp_chat">
+        <a href="https://api.whatsapp.com/send?phone={{ chat_with_us.number }}&text=" target="_blank">
+            <i class="fa-brands fa-whatsapp fa-2x text-light"></i>
+        </a>
+    </div>
+    {% endif %}
+
+    <!-- end blog section  -->
+    <!-- Footer Section -->
+    {% include './footer.html' %}
+
+    <!-- jQuery & Slick Slider JS -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Swiper JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- custom js  -->
+    <script src="{% static 'assets/js/custom.js' %}"></script>
+
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+        var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+        (function(){
+        var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+        s1.async=true;
+        s1.src='https://embed.tawk.to/67fcd7d15e4f83190dbe7a2f/1iopqm2qn';
+        s1.charset='UTF-8';
+        s1.setAttribute('crossorigin','*');
+        s0.parentNode.insertBefore(s1,s0);
+        })();
+    </script>
+    <!--End of Tawk.to Script-->
+
+    <script>
+        // Disable copy event
+        document.addEventListener('copy', (event) => {
+            event.clipboardData.setData('text/plain', ' 👍 ');
+            event.preventDefault();
+        });
+    </script>
+
+    <!-- Block Extra Script -->
+    {% block extra_script %}{% endblock %}
+    <!-- End Block Extra Script -->
+
+</body>
+
+</html>

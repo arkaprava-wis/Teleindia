@@ -1,0 +1,54 @@
+{% extends 'core/list.html' %}
+
+
+{% block sub_content %}
+
+<table class="table align-middle mb-0 table-striped">
+    <thead>
+        <tr>
+            <th>SL</th>
+            <th>Client</th>
+            <th>Quote</th>
+            <th>Status</th>
+            <th class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for testimonial in objects %}
+        <tr>
+            <td>#{{ forloop.counter }}</td>
+            <td>
+                <div class="d-flex align-items-center">
+                    <img src="{{ testimonial.client_avatar.url }}" class="rounded-circle p-1 border bg-grd-danger" width="70" height="70" alt="{{ testimonial.client_name }}">
+                    <div class="flex-grow-1 ms-3">
+                        <h6 class="mt-0">{{ testimonial.client_name }}</h6>
+                        <p class="mb-0">{{ testimonial.client_position }}</p>
+                    </div>
+                </div>
+            </td>
+            <td>{{ testimonial.quote }}</td>
+            <td>
+                <div class="d-flex gap-2 align-items-center">
+                    <div class="card-lable bg-{% if testimonial.is_active %}success{% else %}danger{% endif %} text-{% if testimonial.is_active %}success{% else %}danger{% endif %} bg-opacity-10">
+                        <p class="text-{% if testimonial.is_active %}success{% else %}danger{% endif %} mb-0">
+                            {% if testimonial.is_active %}Active{% else %}In-Active{% endif %}
+                        </p>
+                    </div>
+                    <a href="{{ testimonial.status_url }}" class="d-flex">
+                        <i class="material-icons-outlined text-{% if testimonial.is_active %}danger{% else %}success{% endif %}">sync</i>
+                    </a>
+                </div>
+            </td>
+            <td>
+                <div class="d-flex justify-content-end gap-2">
+                    <!-- <a href="{{ testimonial.detail_url }}" class="d-flex" target="_blank">View</a> -->
+                    <a href="{{ testimonial.update_url }}" class="d-flex">Edit</a>
+                    <a href="{{ testimonial.delete_url }}" class="d-flex text-danger">Delete</a>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock sub_content %}

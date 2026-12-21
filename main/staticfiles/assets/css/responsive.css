@@ -1,0 +1,277 @@
+@media (min-width: 1800px) {
+}
+
+@media (max-width: 1399.98px) {
+  .common-heading {
+    font-size: 2.3rem;
+  }
+  .btn-style-1 {
+    padding: 0.6rem 1.2rem;
+  }
+  #navbarNav ul li:not(:last-child) {
+    margin-right: 0.2rem;
+  }
+  .navbar-brand img {
+    max-width: 250px;
+  }
+  .quote-icon{
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1366px) {
+}
+
+@media (min-width: 1200px) and (max-width: 1366px) {
+}
+
+@media (max-width: 1199.98px) {
+  .about-us, .contact-us, .career{
+    padding: 3rem 0;
+  }  
+  .testimonial-card{
+    padding: 30px 20px;
+  }
+  .lead {
+    font-size: 1rem;
+  }
+  .common-heading {
+    font-size: 1.7rem;
+  }
+  .py-80 {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+  .carousel-caption h1 {
+    font-size: 2rem;
+  }
+  .flip-card h3 {
+    font-size: 1rem;
+  }
+  .footer-logo {
+    max-width: 150px;
+  }
+  .btn-style-1 {
+    padding: 0.5rem 1rem;
+  }
+  .work-card .icon-box {
+    top: 3%;
+    padding: 10px;
+    width: 80px;
+    height: 80px;
+  }
+
+  #navbarNav ul li a.nav-link {
+    font-size: 14px;
+  }
+  #navbarNav ul li:not(:last-child) {
+    margin-right: 0.5rem;
+  }
+
+  .navbar-brand img {
+    max-width: 170px;
+  }
+  .blog-card img {
+    height: 160px;
+  }
+
+  .certificate-item img {
+    height: 100px;
+  }
+  .datasamudra-video-data .video-feature-item {
+    border-right: 0 !important;
+    margin-bottom: 1rem;
+  }
+  .carousel-item {
+    height: 60vh;
+  }
+  .btn-offers a, .btn-payment a {
+    padding: 0 !important;
+    text-align: center;
+}
+.btn-offers, .btn-payment {
+  padding: 0.5rem !important;
+}
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+}
+
+@media (max-width: 991.98px) {
+  .contact-card {
+    padding: 16px;
+}
+  .quote-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+  .testimonial-card {
+    padding: 40px 30px;
+  }
+  .career-form-img img{
+    max-height: 400px;
+    width: 100%;
+    object-fit:cover ;
+  }
+  .sponsor-logo img, .partner-logo img{
+    height: 80px;
+  }
+  #wp_chat {
+    right: 90px;
+  }
+  .about-us, .contact-us, .career {
+    padding: 3rem 0;
+  }
+  .navbar-brand img {
+    max-width: 200px;
+  }
+  html, body {
+    overflow-x: hidden !important;
+  }
+  .why-choose-list li {
+    width: 100%;
+  }
+  .top-links a {
+    margin-left: 0.3rem;
+}
+div#autoPopupModal img.h-100.object-fit-cover {
+  max-height: 250px;
+  margin: 0 auto;
+  text-align: center;
+}
+    .dropdown-menu.mega-menu {
+        background: linear-gradient(45deg, #39aa34, #19317b);
+        width: 100%;
+        transform: inherit;
+    }
+    .dropdown-menu.mega-menu a.dropdown-item {
+        color: #e1e1e1;
+    }
+  .animate-charcter {
+    font-size: 18px;
+  }
+  a.dropdown-item {
+    color: #000;
+  }
+  a.navbar-brand img {
+    max-width: 200px;
+  }
+  button.navbar-toggler {
+    outline: 0 !important;
+    border: 0;
+    box-shadow: none !important;
+  }
+  .common-heading {
+    font-size: 1.8rem;
+  }
+  .py-80 {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+  .flip-card-back::before {
+    border-left: 10px solid #19317b;
+    width: 100px;
+    height: 100px;
+    border-bottom: 10px solid #19317b;
+  }
+  .flip-card-back::after {
+    border-right: 10px solid #38a933;
+    width: 100px;
+    height: 100px;
+    border-top: 10px solid #38a933;
+  }
+  video#videoPlayer{
+    width: inherit;
+  }
+  .banner-overlay {
+    position: relative;
+    bottom: 0;
+}
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+}
+@media (min-width: 576px) and (max-width: 767.98px) {
+}
+
+@media (max-width: 767.98px) {
+  .blog-card .blog-content {
+    padding: 1rem;
+  }
+  .nav-tabs .nav-link {
+    font-size: 1rem;
+  }
+  .blog-content {
+      padding: 0;
+  }
+  .testimonial-card {
+    padding: 30px 20px;
+  }
+  .career-form-img img{
+    max-height: 300px;
+  }
+  .vision-mission {
+    background: linear-gradient(0deg, #19317b 52%, #38a933 50%);
+  }
+  .partner-logo{
+    padding: 10px;
+  }
+  .partner-logo img, .sponsor-logo img {
+    max-height: 70px;
+  }
+  .about-us, .contact-us, .career {
+    padding: 2rem 0;
+  }
+  body {
+    font-size: 14px;
+  }
+  a.navbar-brand img {
+    max-width: 200px;
+  }
+  .carousel-caption {
+    left: 0;
+    right: 0;
+  }
+  .common-heading {
+    font-size: 1.5rem;
+  }
+  .why-choose:before {
+    width: 100%;
+    height: 100%;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  .py-80 {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+  .footer-bottom {
+    flex-direction: column-reverse;
+  }
+  .carousel-caption h1 {
+    font-size: 2rem;
+  }
+  .flip-card {
+    height: 160px;
+  }
+  .flip-card video {
+    width: 50px;
+    height: 50px;
+  }
+  .top-links {
+    text-align: center;
+  }
+  .top-bar .contact-info {
+    text-align: center;
+    margin-bottom: 0.1rem;
+  }
+  .banner-card{
+    padding: 0.5rem !important;
+  }
+}
+@media (max-width: 575.98px) {
+  .carousel-caption h1 {
+    font-size: 1.7rem;
+  }
+}

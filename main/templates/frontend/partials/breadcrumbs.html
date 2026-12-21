@@ -1,0 +1,22 @@
+<div class="career">
+    <div class="container">
+        <h1 class="display-6 display-lg-5 fw-bold">{{ title }}</h1>
+        <p class="lead">{{ title_desc }}</p>
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="breadcrumb-container">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'index' %}">Home</a></li>
+
+                {% if request.resolver_match.url_name == 'blog_detail' %}
+                <li class="breadcrumb-item"><a href="{% url 'our_blogs' %}">Blogs</a></li>
+                {% endif %}
+
+                {% if request.resolver_match.url_name == 'event_detail' %}
+                <li class="breadcrumb-item"><a href="{% url 'gallery' %}">Events</a></li>
+                {% endif %}
+                
+                <li class="breadcrumb-item active" aria-current="page">{{ title }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>

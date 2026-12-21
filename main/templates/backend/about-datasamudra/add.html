@@ -1,0 +1,20 @@
+{% extends 'core/create.html' %}
+{% load static %}
+
+<!-- Extra Head -->
+{% block extra_head %}
+{% endblock extra_head %}
+
+{% block sub_content %}
+
+<div class="row g-3">
+  <div class="col-12 col-lg-12">
+      <label class="form-label {% if form.content.field.required %}required{% endif %}" for="{{ form.content.id_for_label }}">{{ form.content.label }}</label>
+      {{ form.content }}
+  </div>
+</div>
+
+{% endblock sub_content %}
+
+{% block extra_script %}
+{% endblock extra_script %}

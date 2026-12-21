@@ -1,0 +1,40 @@
+{% extends 'frontend/partials/base.html' %}
+{% load static %}
+
+
+{% block extra_head %}
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero Section -->
+{% include 'frontend/partials/breadcrumbs.html' with title=about_faq.breadcrumb_title|default:'Faq' title_desc=about_faq.breadcrumb_desc|default:'' %}
+
+
+<!-- FAQ Section -->
+<div class="container faq-section py-80">
+    <div class="accordion" id="faqAccordion">
+        {% for item in objects %}
+        <!-- FAQ {{ forloop.counter }} -->
+        <div class="accordion-item" data-aos="fade-{% cycle 'right' 'left' %}">
+            <h2 class="accordion-header">
+                <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#faq_{{ forloop.counter }}">
+                    {{ forloop.counter }}. {{ item.title }}
+                </button>
+            </h2>
+            <div id="faq_{{ forloop.counter }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    {{ item.description }}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block extra_script %}
+{% endblock %}

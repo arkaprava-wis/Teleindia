@@ -1,0 +1,85 @@
+{% extends 'frontend/partials/base.html' %}
+{% load static %}
+
+
+{% block extra_head %}
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero Section -->
+{% with title=object.breadcrumb_title|default_if_none:"" title_desc=object.breadcrumb_desc|default:"" %}
+    {% if title %}
+        {% include 'frontend/partials/breadcrumbs.html' with title=title title_desc=title_desc %}
+    {% else %}
+        {% include 'frontend/partials/breadcrumbs.html' with title="Service - "|add:object.name title_desc=title_desc %}
+    {% endif %}
+{% endwith %}
+
+<!-- About {{ object.name }} -->
+<section class="container py-80">
+    <div class="row align-items-center g-3">
+        <div class="col-md-6">
+            <div class="pe-0 pe-lg-4">
+                <img src="{{ object.banner.url }}"
+                class="img-fluid rounded w-100" alt="{{ object.name }}">
+            </div>
+        </div>
+        <div class="col-md-6">
+            <h2 class="common-heading text-start mb-3 mb-lg-4">{{ object.title }}</h2>
+            <p>{{ object.description }}</p>
+            
+        </div>
+    </div>
+</section>
+
+{% if object.features %}
+<div class="container faq-section py-80">
+    <div class="accordion" id="faqAccordion">
+        {% for feature in object.features %}
+        <!-- FAQ {{ forloop.counter }} -->
+        <div class="accordion-item" data-aos="fade-{% cycle 'right' 'left' %}">
+            <h2 class="accordion-header">
+                <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#faq_{{ forloop.counter }}">
+                    {{ feature.title }}
+                </button>
+            </h2>
+            <div id="faq_{{ forloop.counter }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    {{ feature.description }}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Start Why Choose Us  -->
+{% include 'frontend/partials/why_choose_us.html' %}
+<!-- End Why Choose Us  -->
+
+<!-- Our Sponsors Section -->
+<div class="my-5">
+    {% include 'frontend/partials/partners.html' %}
+</div>
+<!-- End Our Sponsors Section -->
+
+<!-- Call to Action Section -->
+{% include 'frontend/partials/touch_with_us.html' %}
+<!-- End Call to Action Section -->
+
+<!-- Testimonials Section -->
+{% include 'frontend/partials/testimonials.html' %}
+<!-- End Testimonials Section  -->
+
+<!-- start our Certificates  -->
+{% include 'frontend/partials/certificates.html' %}
+<!-- end our Certificates  -->
+
+{% endblock %}
+
+
+{% block extra_script %}
+{% endblock %}

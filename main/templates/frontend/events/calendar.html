@@ -1,0 +1,466 @@
+{% extends 'frontend/partials/base.html' %}
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'assets/plugins/fullcalendar/css/main.min.css' %}">
+<style>
+    #events-calendar {
+        min-height: 650px;
+    }
+
+    #events-calendar .fc-event {
+        cursor: pointer;
+    }
+
+    .fc .fc-daygrid-event.calendar-event-internal {
+        background-color: #8c4ac8;
+        border-color: #8c4ac8;
+    }
+
+    .fc .fc-daygrid-event.calendar-event-external {
+        background-color: #168a70;
+        border-color: #168a70;
+    }
+
+    .event-list-date {
+        display: flex;
+        flex: 0 0 64px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 64px;
+        border-radius: .5rem;
+        background: #f1f8f5;
+        color: #168a70;
+        line-height: 1.15;
+    }
+
+    .event-list-date-day {
+        font-size: 1.35rem;
+        font-weight: 700;
+    }
+
+    .event-list-item-title {
+        color: #263238;
+        font-weight: 600;
+    }
+
+    #events-list .list-group-item-action {
+        transition: background-color .15s ease, box-shadow .15s ease;
+    }
+
+    #events-list .list-group-item-action:hover,
+    #events-list .list-group-item-action:focus-visible {
+        background-color: #f1f8f5;
+        box-shadow: inset 3px 0 #168a70;
+        color: #263238;
+    }
+
+    .event-month-toolbar {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .event-month-controls {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        justify-self: start;
+        width: max-content;
+    }
+
+    .event-month-controls > .btn-group {
+        width: max-content;
+    }
+
+    .event-month-controls > .btn-group > .btn {
+        flex: 0 0 46px;
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .event-month-toolbar h3 {
+        margin: 0;
+        text-align: center;
+    }
+
+    .event-month-count {
+        justify-self: end;
+    }
+
+    @media (max-width: 575.98px) {
+        #events-calendar {
+            min-height: 520px;
+        }
+
+        .event-list-date {
+            flex-basis: 52px;
+            min-height: 56px;
+        }
+
+        .event-month-toolbar {
+            grid-template-columns: 1fr auto;
+        }
+
+        .event-month-toolbar h3 {
+            grid-column: 1 / -1;
+            grid-row: 1;
+            text-align: left;
+        }
+
+        .event-month-count {
+            grid-column: 2;
+            grid-row: 2;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+{% include 'frontend/partials/breadcrumbs.html' with title='Events Calendar' title_desc='Browse upcoming and past events.' %}
+
+<section class="container py-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h2 class="mb-1">Events Calendar</h2>
+            <p class="text-muted mb-0">Browse events by month or view them in a paginated list.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-3">
+            <div class="btn-group" role="group" aria-label="Choose events view">
+                <button type="button" class="btn btn-success active" data-event-view="calendar" aria-pressed="true">Calendar</button>
+                <button type="button" class="btn btn-outline-success" data-event-view="list" aria-pressed="false">List</button>
+            </div>
+            <div class="btn-group" role="group" aria-label="Filter events by type">
+                <button type="button" class="btn btn-success active" data-event-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="btn btn-outline-success" data-event-filter="internal" aria-pressed="false">Internal</button>
+                <button type="button" class="btn btn-outline-success" data-event-filter="external" aria-pressed="false">External</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="events-calendar-card" class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div id="events-calendar" aria-label="Events calendar"></div>
+        </div>
+    </div>
+
+    <div id="events-list-card" class="card shadow-sm mb-4" hidden>
+        <div class="card-header">
+            <div class="event-month-toolbar">
+                <div class="event-month-controls" role="group" aria-label="Choose event month">
+                    <div class="btn-group" role="group" aria-label="Navigate months">
+                        <button type="button" class="btn btn-dark" data-month-step="-1" aria-label="Previous month">
+                            <span class="fc-icon fc-icon-chevron-left" aria-hidden="true"></span>
+                        </button>
+                        <button type="button" class="btn btn-dark" data-month-step="1" aria-label="Next month">
+                            <span class="fc-icon fc-icon-chevron-right" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                    <button type="button" class="btn btn-dark" data-month-today>Today</button>
+                </div>
+                <h3 id="events-month-title" class="h4">Events</h3>
+                <span id="events-list-count" class="event-month-count text-muted small" aria-live="polite"></span>
+            </div>
+        </div>
+        <div class="card-body">
+            <div id="events-list"></div>
+            <nav id="events-pagination" class="mt-4" aria-label="Events list pages" hidden>
+                <ul class="pagination justify-content-center mb-0"></ul>
+            </nav>
+        </div>
+    </div>
+
+</section>
+{% endblock %}
+
+{% block extra_script %}
+<script src="{% static 'assets/plugins/fullcalendar/js/main.min.js' %}"></script>
+{{ calendar_events|json_script:"calendar-events-data" }}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const calendarElement = document.getElementById('events-calendar');
+        const calendarCard = document.getElementById('events-calendar-card');
+        const eventsListCard = document.getElementById('events-list-card');
+        const eventsList = document.getElementById('events-list');
+        const eventsListCount = document.getElementById('events-list-count');
+        const eventsMonthTitle = document.getElementById('events-month-title');
+        const pagination = document.getElementById('events-pagination');
+        const paginationList = pagination.querySelector('.pagination');
+        const monthTodayButton = document.querySelector('[data-month-today]');
+        const events = JSON.parse(document.getElementById('calendar-events-data').textContent);
+        const pageSize = 10;
+        let currentFilter = 'all';
+        const monthPages = Object.create(null);
+        let selectedMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+
+        function filteredEvents() {
+            return events
+                .filter(function (item) {
+                    return currentFilter === 'all' || item.event_type === currentFilter;
+                })
+                .slice()
+                .sort(function (first, second) {
+                    return first.start.localeCompare(second.start)
+                        || first.title.localeCompare(second.title);
+                });
+        }
+
+        function createPageButton(paginationList, label, page, monthKey, monthLabel, options) {
+            const listItem = document.createElement('li');
+            listItem.className = 'page-item' + (options.active ? ' active' : '');
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'page-link';
+            button.textContent = label;
+            button.dataset.page = page;
+            button.dataset.monthKey = monthKey;
+            button.setAttribute('aria-label', options.ariaLabel + ' for ' + monthLabel);
+            if (options.active) {
+                button.setAttribute('aria-current', 'page');
+            }
+            if (options.disabled) {
+                button.disabled = true;
+            }
+            listItem.appendChild(button);
+            paginationList.appendChild(listItem);
+        }
+
+        function renderPagination(eventCount, currentPage, monthKey, monthLabel) {
+            const pageCount = Math.ceil(eventCount / pageSize);
+            paginationList.replaceChildren();
+            pagination.hidden = pageCount <= 1;
+            if (pageCount <= 1) {
+                return;
+            }
+
+            createPageButton(paginationList, 'Previous', currentPage - 1, monthKey, monthLabel, {
+                disabled: currentPage === 1,
+                ariaLabel: 'Previous page'
+            });
+
+            const firstPage = Math.max(1, Math.min(currentPage - 2, pageCount - 4));
+            const lastPage = Math.min(pageCount, firstPage + 4);
+            for (let page = firstPage; page <= lastPage; page += 1) {
+                createPageButton(paginationList, String(page), page, monthKey, monthLabel, {
+                    active: page === currentPage,
+                    ariaLabel: 'Page ' + page
+                });
+            }
+
+            createPageButton(paginationList, 'Next', currentPage + 1, monthKey, monthLabel, {
+                disabled: currentPage === pageCount,
+                ariaLabel: 'Next page'
+            });
+        }
+
+        function formatEventDate(dateString) {
+            const parts = dateString.split('-').map(Number);
+            const date = new Date(parts[0], parts[1] - 1, parts[2]);
+            return {
+                day: date.toLocaleDateString(undefined, { day: 'numeric' }),
+                month: date.toLocaleDateString(undefined, { month: 'short' }),
+                full: date.toLocaleDateString(undefined, {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                })
+            };
+        }
+
+        function formatMonth(monthKey) {
+            const parts = monthKey.split('-').map(Number);
+            return new Date(parts[0], parts[1] - 1, 1).toLocaleDateString(undefined, {
+                year: 'numeric',
+                month: 'long'
+            });
+        }
+
+        function getMonthKey(date) {
+            return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0');
+        }
+
+        function createEventListItem(item) {
+            const date = formatEventDate(item.start);
+            const link = document.createElement('a');
+            link.className = 'list-group-item list-group-item-action p-3';
+            link.href = item.detail_url;
+
+            const row = document.createElement('div');
+            row.className = 'd-flex align-items-center gap-3';
+
+            const dateBlock = document.createElement('div');
+            dateBlock.className = 'event-list-date';
+            const day = document.createElement('span');
+            day.className = 'event-list-date-day';
+            day.textContent = date.day;
+            const month = document.createElement('span');
+            month.className = 'small text-uppercase';
+            month.textContent = date.month;
+            dateBlock.append(day, month);
+
+            const details = document.createElement('div');
+            details.className = 'flex-grow-1 min-w-0';
+            const title = document.createElement('div');
+            title.className = 'event-list-item-title text-truncate';
+            title.textContent = item.title;
+            const metadata = document.createElement('div');
+            metadata.className = 'small text-muted';
+            metadata.textContent = [date.full, item.location].filter(Boolean).join(' · ');
+            details.append(title, metadata);
+
+            const badge = document.createElement('span');
+            badge.className = 'badge ' + (item.event_type === 'internal' ? 'bg-primary' : 'bg-success');
+            badge.textContent = item.event_type === 'internal' ? 'Internal' : 'External';
+
+            row.append(dateBlock, details, badge);
+            link.appendChild(row);
+            return link;
+        }
+
+        function renderEventsList() {
+            const monthKey = getMonthKey(selectedMonth);
+            const monthLabel = formatMonth(monthKey);
+            const monthEvents = filteredEvents().filter(function (item) {
+                return item.start.slice(0, 7) === monthKey;
+            });
+            const pageCount = Math.ceil(monthEvents.length / pageSize);
+            const currentPage = Math.min(monthPages[monthKey] || 1, Math.max(pageCount, 1));
+            const firstIndex = (currentPage - 1) * pageSize;
+
+            monthTodayButton.disabled = monthKey === getMonthKey(new Date());
+            eventsMonthTitle.textContent = monthLabel;
+            eventsListCount.textContent = monthEvents.length + ' event' + (monthEvents.length === 1 ? '' : 's');
+            eventsList.replaceChildren();
+            if (!monthEvents.length) {
+                const emptyMessage = document.createElement('p');
+                emptyMessage.className = 'text-muted text-center py-4 mb-0';
+                emptyMessage.textContent = currentFilter === 'all'
+                    ? 'No events scheduled for this month.'
+                    : 'No events found for this month and filter.';
+                eventsList.appendChild(emptyMessage);
+            } else {
+                monthPages[monthKey] = currentPage;
+                monthEvents.slice(firstIndex, firstIndex + pageSize).forEach(function (item) {
+                    eventsList.appendChild(createEventListItem(item));
+                });
+            }
+
+            renderPagination(monthEvents.length, currentPage, monthKey, monthLabel);
+        }
+
+        const calendar = new FullCalendar.Calendar(calendarElement, {
+            initialView: 'dayGridMonth',
+            height: 'auto',
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: ''
+            },
+            eventClick: function (info) {
+                window.location.assign(info.event.extendedProps.detail_url);
+            }
+        });
+
+        function updateCalendarEvents() {
+            calendar.removeAllEvents();
+            calendar.addEventSource(filteredEvents().map(function (item) {
+                return {
+                    id: item.id,
+                    title: item.title,
+                    start: item.start,
+                    allDay: true,
+                    classNames: ['calendar-event-' + item.event_type],
+                    extendedProps: item
+                };
+            }));
+        }
+
+        calendar.render();
+        updateCalendarEvents();
+        const calendarDate = calendar.getDate();
+        selectedMonth = new Date(calendarDate.getFullYear(), calendarDate.getMonth(), 1);
+        renderEventsList();
+
+        document.querySelectorAll('[data-event-view]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                const showList = button.dataset.eventView === 'list';
+                calendarCard.hidden = showList;
+                eventsListCard.hidden = !showList;
+
+                if (showList) {
+                    const visibleDate = calendar.getDate();
+                    selectedMonth = new Date(visibleDate.getFullYear(), visibleDate.getMonth(), 1);
+                    renderEventsList();
+                } else {
+                    calendar.gotoDate(selectedMonth);
+                }
+
+                document.querySelectorAll('[data-event-view]').forEach(function (viewButton) {
+                    const selected = viewButton === button;
+                    viewButton.classList.toggle('active', selected);
+                    viewButton.classList.toggle('btn-success', selected);
+                    viewButton.classList.toggle('btn-outline-success', !selected);
+                    viewButton.setAttribute('aria-pressed', selected ? 'true' : 'false');
+                });
+
+                if (!showList) {
+                    window.requestAnimationFrame(function () {
+                        calendar.updateSize();
+                    });
+                }
+            });
+        });
+
+        document.querySelectorAll('[data-month-step]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                selectedMonth = new Date(
+                    selectedMonth.getFullYear(),
+                    selectedMonth.getMonth() + Number(button.dataset.monthStep),
+                    1
+                );
+                calendar.gotoDate(selectedMonth);
+                renderEventsList();
+            });
+        });
+
+        document.querySelector('[data-month-today]').addEventListener('click', function () {
+            calendar.today();
+            const today = calendar.getDate();
+            selectedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+            renderEventsList();
+        });
+
+        document.querySelectorAll('[data-event-filter]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                currentFilter = button.dataset.eventFilter;
+                Object.keys(monthPages).forEach(function (monthKey) {
+                    delete monthPages[monthKey];
+                });
+
+                document.querySelectorAll('[data-event-filter]').forEach(function (filterButton) {
+                    const selected = filterButton === button;
+                    filterButton.classList.toggle('active', selected);
+                    filterButton.classList.toggle('btn-success', selected);
+                    filterButton.classList.toggle('btn-outline-success', !selected);
+                    filterButton.setAttribute('aria-pressed', selected ? 'true' : 'false');
+                });
+
+                updateCalendarEvents();
+                renderEventsList();
+            });
+        });
+
+        paginationList.addEventListener('click', function (event) {
+            const button = event.target.closest('button[data-page]');
+            if (!button || button.disabled) {
+                return;
+            }
+
+            monthPages[button.dataset.monthKey] = Number(button.dataset.page);
+            renderEventsList();
+        });
+    });
+</script>
+{% endblock %}

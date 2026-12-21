@@ -1,0 +1,30 @@
+{% extends 'frontend/partials/base.html' %}
+{% load static custom_filters %}
+
+
+{% block extra_head %}
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero Section -->
+{% include 'frontend/partials/breadcrumbs.html' with title=object.breadcrumb_title|default:'Privacy Policy' title_desc=object.breadcrumb_desc|default:'' %}
+
+<!-- Privacy Policy Content -->
+<div class="container py-80">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-3 fw-semibold text-capitalize">Privacy Policy</h2>
+            <p>Last Updated: {{ object.updated_at|date }}</p>
+
+            {{ object.content|safe }}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block extra_script %}
+{% endblock %}

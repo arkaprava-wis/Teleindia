@@ -1,0 +1,35 @@
+{% if testimonials %}
+<div class="container py-5">
+    <!-- Section Heading -->
+
+    <div class="heading-wrap mb-3 mb-lg-4 text-center">
+        <h2 class="common-heading" data-aos="fade-up">{{ section_partner_experience|default:'Partner Experiences' }}</h2>
+    </div>
+
+    <!-- Swiper Testimonials Slider -->
+    <div class="swiper ourClientsSwiper">
+        <div class="swiper-wrapper">
+            {% for testimonial in testimonials %}
+            <div class="swiper-slide">
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p>"{{ testimonial.quote }}"</p>
+                    <div class="client-info">
+                        <img src="{% if testimonial.client_avatar %}{{ testimonial.client_avatar.url }}{% else %}https://img.freepik.com/premium-vector/avatar-icon0002_750950-43.jpg{% endif %}"
+                            class="client-img" alt="{{ testimonial.client_name }}">
+                        <div>
+                            <h6 class="mb-0">{{ testimonial.client_name }}</h6>
+                            <small>{{ testimonial.client_position }}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination Dots -->
+        <div class="swiper-pagination position-relative mt-3"></div>
+    </div>
+
+</div>
+{% endif %}

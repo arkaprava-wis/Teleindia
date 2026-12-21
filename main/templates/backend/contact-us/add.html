@@ -1,0 +1,45 @@
+{% extends 'core/create.html' %}
+
+
+{% block sub_content %}
+
+      <div class="row g-3">
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.phone_number.field.required %}required{% endif %}" for="{{ form.phone_number.id_for_label }}">{{ form.phone_number.label }}</label>
+            {{ form.phone_number }}
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.email_address.field.required %}required{% endif %}" for="{{ form.email_address.id_for_label }}">{{ form.email_address.label }}</label>
+            {{ form.email_address }}
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.website_address.field.required %}required{% endif %}" for="{{ form.website_address.id_for_label }}">{{ form.website_address.label }}</label>
+            {{ form.website_address }}
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.address.field.required %}required{% endif %}" for="{{ form.address.id_for_label }}">{{ form.address.label }}</label>
+            {{ form.address }}
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.twitter_url.field.required %}required{% endif %}" for="{{ form.twitter_url.id_for_label }}">{{ form.twitter_url.label }}</label>
+            {{ form.twitter_url }}
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.facebook_url.field.required %}required{% endif %}" for="{{ form.facebook_url.id_for_label }}">{{ form.facebook_url.label }}</label>
+            {{ form.facebook_url }}
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.linkedin_url.field.required %}required{% endif %}" for="{{ form.linkedin_url.id_for_label }}">{{ form.linkedin_url.label }}</label>
+            {{ form.linkedin_url }}
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.instagram_url.field.required %}required{% endif %}" for="{{ form.instagram_url.id_for_label }}">{{ form.instagram_url.label }}</label>
+            {{ form.instagram_url }}
+        </div>
+        <div class="col-12 col-lg-12">
+            <label class="form-label {% if form.is_footer.field.required %}required{% endif %}" for="{{ form.is_footer.id_for_label }}">{{ form.is_footer.label }}</label>
+            {{ form.is_footer }}
+        </div>
+      </div>
+    
+{% endblock sub_content %}

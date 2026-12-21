@@ -1,0 +1,53 @@
+{% extends 'frontend/partials/base.html' %}
+{% load static %}
+
+
+{% block extra_head %}
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero Section -->
+{% include 'frontend/partials/breadcrumbs.html' with title='Blog Listing' title_desc='' %}
+
+
+<div class="container py-80">
+    <!-- Category Tabs -->
+    <ul class="nav nav-tabs justify-content-center" id="blogCategory">
+        <li class="nav-item">
+            <a class="nav-link active" data-category="all" href="#">All</a>
+        </li>
+        {% for category in categories %}
+        <li class="nav-item">
+            <a class="nav-link" data-category="{{ category.slug }}" href="javascript:;">{{ category }}</a>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <!-- Blog List -->
+    <div class="row g-4 mt-4" id="blogList">
+        {% for blog in objects %}
+        <!-- Blog Post {{ forloop.counter }} -->
+        <div class="col-md-4 blog-item" data-category="{{ blog.category.slug }}">
+            <div class="blog-card">
+                <img src="{{ blog.image.url }}" alt="Blog Image">
+                <div class="blog-content">
+                    <h5>{{ blog.title }}</h5>
+                    <p>{{ blog.short_content }}</p>
+                    <a href="{{ blog.detail_url }}" class="text-primary">Read More</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% include 'frontend/partials/pagination.html' %}
+</div>
+
+{% endblock %}
+
+
+{% block extra_script %}
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends 'frontend/partials/base.html' %}
+{% load static custom_filters %}
+
+
+{% block extra_head %}
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero Section -->
+{% include 'frontend/partials/breadcrumbs.html' with title=about_partner.breadcrumb_title|default:'Our Partners' title_desc=about_partner.breadcrumb_desc|default:'' %}
+
+<!-- Our Partners -->
+<div class="container partners-section py-80">
+    <div class="text-center">
+        <h2 class="mb-4" data-aos="fade-down">{{ about_partner.title|default:'Our Partners' }}</h2>
+        <p class="mb-5" data-aos="fade-up">{{ about_partner.content|default:'We are proud to collaborate with industry-leading partners.' }}</p>
+    </div>
+
+    <!-- Success or Error Messages -->
+    {% if messages %}
+    <div class="container my-3">
+        {% for message in messages %}
+        <div class="alert alert-{% if message.tags %}{{ message.tags }}{% else %}info{% endif %} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="row g-4">
+        <div class="col-12 col-lg-8">
+            <div class="row g-4">
+                {% for partner in partners %}
+                <!-- {{ partner.title }} -->
+                <div class="col-6 col-md-3 col-sm-6" data-aos="fade-up" data-aos-delay="{% cycle 0 100 200 300 %}">
+                    <div class="partner-logo h-100">
+                        <img src="{{ partner.image.url }}" alt="{{ partner.title }}">
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="col-12 col-lg-4">
+            <div class="contact-card">
+                <h4 class="text-center mb-3 mb-lg-4">Become Our Partner</h4>
+                <form method="post" action="">
+                    {% csrf_token %}
+                    <div class="mb-3">{{ form.name }}</div>
+                    <div class="mb-3">{{ form.email }}</div>
+                    <div class="mb-3">{{ form.phone }}</div>
+                    <div class="mb-3">{{ form.message }}</div>
+                    <button type="submit" class="btn-style-1 w-100">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block extra_script %}
+{% endblock %}

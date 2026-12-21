@@ -1,0 +1,74 @@
+{% load static %}
+
+{% if why_datasamudras %}
+<section class="why-choose position-relative py-5 mb-3">
+    <div class="container">
+        <div class="row align-items-start">
+            <!-- Left Side - Heading & List -->
+            <div class="col-md-6 position-relative z-index-1">
+                <div class="heading-wrap mb-3 mb-lg-4">
+                    <h2 class="common-heading text-center text-white" data-aos="fade-up">{{ section_why_datasamudra.title }}</h2>
+                    <h6 class="text-white text-center mt-3" data-aos="fade-up">{{ section_why_datasamudra.subtitle }}</h6>
+                </div>
+                <ul class="list-unstyled why-choose-list">
+                    {% for why in why_datasamudras %}
+                    <li class="d-flex align-items-start mb-3" data-aos="fade-up" data-aos-duration="1500">
+                        <i class="fas fa-{{ why.icon }} fa-2x text-primary me-3"></i>
+                        <div>
+                            <h5 class="text-white">{{ why.title }}</h5>
+                            <p class="text-white opacity-75">{{ why.description }}</p>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Right Side - Video with Play Button -->
+            <div class="col-md-6">
+                <div class="bg-gradient-theme p-3 p-lg-4 position-relative z-index-1 rounded-4">
+                    <div class="video-wrap">
+                        <video src="{% if section_why_datasamudra.file %}{{ section_why_datasamudra.file.url }}{% else %}{% static 'assets/img/data.mp4' %}{% endif %}" autoplay muted loop></video>
+                    </div>
+                    <div class="row my-3 datasamudra-video-data">
+                        <!-- Power Section -->
+                        <div class="col-12 col-sm-12 col-lg-4">
+                            <div class="video-feature-item border-end border-white text-center" data-aos="fade-left"
+                                data-aos-offset="0" data-aos-easing="ease-in-sine">
+                                <i class="fas fa-{{ section_why_datasamudra.icon_1|default:'bolt' }} mb-2 text-white"></i>
+                                <h6 class="card-title text-white fw-semibold mb-2">
+                                    {{ section_why_datasamudra.title_1|default:'Gross 7.5 MW' }}
+                                </h6>
+                                <p class="card-text text-white mt-1">{{ section_why_datasamudra.subtitle_1|default:'Power' }}</p>
+                            </div>
+                        </div>
+
+                        <!-- Redundancy Section -->
+                        <div class="col-12 col-sm-12 col-lg-4">
+                            <div class="video-feature-item border-end border-white text-center" data-aos="fade-left"
+                                data-aos-offset="0" data-aos-easing="ease-in-sine">
+                                <i class="fas fa-{{ section_why_datasamudra.icon_2|default:'sync-alt' }} mb-2 text-white"></i>
+                                <h6 class="card-title text-white fw-semibold mb-2">
+                                    {{ section_why_datasamudra.title_2|default:'N+2' }}
+                                </h6>
+                                <p class="card-text text-white mt-1">{{ section_why_datasamudra.subtitle_2|default:'Redundancy level' }}</p>
+                            </div>
+                        </div>
+
+                        <!-- Security Section -->
+                        <div class="col-12 col-sm-12 col-lg-4">
+                            <div class="video-feature-item text-center" data-aos="fade-left" data-aos-offset="0"
+                                data-aos-easing="ease-in-sine">
+                                <i class="fas fa-{{ section_why_datasamudra.icon_3|default:'lock' }} mb-2 text-white"></i>
+                                <h6 class="card-title text-white fw-semibold mb-2">
+                                    {{ section_why_datasamudra.title_3|default:'24/7' }}
+                                </h6>
+                                <p class="card-text text-white mt-1">{{ section_why_datasamudra.subtitle_3|default:'Multi-Tier security' }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}

@@ -1,0 +1,278 @@
+{% extends 'frontend/partials/base.html' %}
+{% load static custom_filters %}
+
+
+{% block extra_head %}
+{% endblock %}
+
+
+{% block content %}
+
+    <!-- Hero Section with Carousel -->
+    {% include 'frontend/partials/carousel.html' %}
+    <!-- End Hero Section with Carousel -->
+
+    {% if data_center_services %}
+    <!-- Our Service Section -->
+    <section id="service" class="container py-5 text-center">
+        <div class="heading-wrap mb-3 mb-lg-4 pb-2 text-center">
+            <p class="text-uppercase fs-4">{{ section_data_center_service.title|default:'What We Offer' }}</p>
+            <h2 class="common-heading" data-aos="fade-up">{{ section_data_center_service.subtitle|default:'Full Stack Data Center Services' }}</h2>
+        </div>
+        <div class="row">
+            {% for service in data_center_services %}
+            <!-- Card 1 -->
+            <div class="col-12 col-sm-12 col-md-4 mb-4" data-aos="zoom-in" data-aos-delay="100">
+                <a href="{% if service.url %}{{ service.url }}{% else %}javascript:;{% endif %}">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <!-- Front Side -->
+                            <div class="flip-card-front">
+                                <video autoplay muted loop>
+                                    {% if service.icon %}
+                                    <source src="{{ service.icon.url }}" type="video/mp4">
+                                    {% endif %}
+                                </video>
+                                <h3 class="mt-3">{{ service.title }}</h3>
+                            </div>
+                            <!-- Back Side -->
+                            <div class="flip-card-back">
+                                <h3 class="mt-3">{{ service.title }}</h3>
+                                <p>{{ service.description }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if company_profiles %}
+    <section class="company-profile py-80" style="background: url('{% if section_company_profile.image %}{{ section_company_profile.image.url }}{% else %}https://plus.unsplash.com/premium_photo-1661386266452-54ebeaf7339d?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1pbi1zYW1lLXNlcmllc3wyfHx8ZW58MHx8fHx8{% endif %}') no-repeat center center/cover;">
+        <div class="container position-relative z-index-1">
+            <div class="row align-items-center">
+                <!-- Left Side Heading -->
+                <div class="col-md-4">
+                    <h2 class="common-heading text-start text-white">{{ section_company_profile.title|default:'Our Company Profile' }}</h2>
+                    <p class="text-white">{{ section_company_profile.subtitle|default:'We provide top-notch solutions to help businesses grow.' }}</p>
+                </div>
+
+                <!-- Right Side Cards -->
+                <div class="col-md-8">
+                    <div class="row g-4">
+                        {% for profile in company_profiles %}
+                        <div class="col-md-4">
+                            <div class="card shadow-sm text-center p-3 h-100" data-aos="fade-left" data-aos-offset="300"
+                                data-aos-easing="ease-in-sine">
+                                <i class="fas fa-{{ profile.icon }} fa-3x text-primary"></i>
+                                <h5 class="card-title mt-3">{{ profile }}</h5>
+                                <p class="card-text">{{ profile.description }}</p>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+    {% endif %}
+
+    {% if about_us %}
+    <!-- About Us -->
+    <section class="container py-80 about-us-sec">
+        <div class="row align-items-center">
+            <!-- Left Side - Image -->
+            <div class="col-md-6" data-aos="fade-right" data-aos-offset="300" data-aos-easing="ease-in-sine">
+                <img src="{{ about_us.image.url }}" class="img-fluid rounded shadow" alt="About Us">
+            </div>
+
+            <!-- Right Side - Text Content -->
+            <div class="col-md-6 mt-4 mt-lg-0" data-aos="fade-left" data-aos-offset="300" data-aos-easing="ease-in-sine">
+                <div class="ps-0 p-xl-4">
+                    <h2 class="fw-bold">About Us</h2>
+                <p class="text-muted">{{ about_us.description|safe|truncatechars:350 }}</p>
+                <a href="{% url 'about' %}" class="btn-style-1">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Start Why Choose Us  -->
+    {% include 'frontend/partials/why_choose_us.html' %}
+    <!-- End Why Choose Us  -->
+    
+    <!-- start our Certificates  -->
+    {% include 'frontend/partials/certificates.html' %}
+    <!-- end our Certificates  -->
+
+    {% if exclusive_offers %}
+    <!-- Offer Section -->
+    <section class="py-80 offer-section position-relative" id="view-offers" style="background: url('{% if section_exclusive_offer.image %}{{ section_exclusive_offer.image.url }}{% else %}https://img.freepik.com/free-photo/abstract-cybersecurity-concept-design_23-2151841688.jpg?ga=GA1.1.199305970.1691730594&semt=ais_authors_boost{% endif %}') no-repeat center center/cover;">
+        <div class="container position-relative z-index-1">
+            <!-- Heading -->
+            <div class="text-center mb-5">
+                <h2 class="common-heading text-white">{{ section_exclusive_offer.title|default:'Our Exclusive Offers' }}</h2>
+                <p class="text-white">{{ section_exclusive_offer.subtitle|default:'Get the best deals and maximize your benefits with our special offers.' }}</p>
+            </div>
+
+            <!-- Offer Cards -->
+            <div class="row g-4">
+                {% for offer in exclusive_offers %}
+                <!-- Offer -->
+                <div class="col-md-4">
+                    <div class="offer-card" data-aos="zoom-in-right">
+                        <i class="offer-icon fas fa-{{ offer.icon }}"></i>
+                        <h4>{{ offer.title }}</h4>
+                        <p>{{ offer.description }}</p>
+                        <a href="{% if offer.button_link %}{{ offer.button_link }}{% else %}javascript:;{% endif %}" class="btn btn-style-1 offer-btn">{{ offer.button_text }}</a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if facilities %}
+    <!-- our facilities  -->
+    <section class="container py-5">
+        <!-- Section Header -->
+        <div class="heading-wrap mb-3 mb-lg-4 text-center">
+            <h2 class="common-heading" data-aos="fade-up">{{ section_facility.title|default:'Datasamudra Facilities' }}</h2>
+            <p class="text-muted">{{ section_facility.subtitle|default:'Discover the key features that make our work exceptional and reliable.' }}</p>
+        </div>
+
+        <!-- Feature Cards Row -->
+        <div class="row g-4">
+            {% for facility in facilities %}
+            <div class="col-12 col-sm-12 col-md-4 mb-3">
+                <div class="work-card h-100" data-aos="fade-up" data-aos-duration="1500">
+                    <div class="icon-box">
+                        {% if facility.image %}
+                        <img src="{{ facility.image.url }}" alt="{{ facility.title }}">
+                        {% else %}
+                        <img src="https://cdn-icons-png.freepik.com/256/13637/13637321.png?ga=GA1.1.199305970.1691730594&semt=ais_hybrid" alt="{{ facility.title }}">
+                        {% endif %}
+                    </div>
+                    <div class="card-body text-start h-100">
+                        <h5 class="card-title fs-4 fw-semibold mb-2 mb-lg-3">{{ facility.title }}</h5>
+                        <ul class="text-start facilities-list mb-0">
+                            {% for line in facility.description|splitlines %}
+                                {% if line %}
+                                <li>
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    <p>{{ line }}</p>
+                                </li>
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- Call to Action Section -->
+    {% include 'frontend/partials/touch_with_us.html' %}
+    <!-- End Call to Action Section -->
+
+    <!-- Testimonials Section -->
+    {% include 'frontend/partials/testimonials.html' %}
+    <!-- End Testimonials Section  -->
+
+    <!-- Our Sponsors Section -->
+    {% include 'frontend/partials/partners.html' %}
+    <!-- End Our Sponsors Section -->
+
+    {% if blogs %}
+    <!-- start blog section  -->
+    <div class="container py-5">
+        <!-- Section Heading -->
+
+        <div class="heading-wrap mb-3 mb-lg-4 text-center">
+            <h2 class="common-heading" data-aos="fade-up">{{ section_blog|default:'Latest Blogs' }}</h2>
+        </div>
+        <!-- Blog Cards Row -->
+        <div class="row g-4">
+            {% for blog in blogs %}
+            <!-- Blog {{ forloop.counter }} -->
+            <div class="col-md-4">
+                <div class="card blog-card" data-aos="fade-up" data-aos-duration="{% cycle 1800 2400 3000 %}">
+                    <img src="{{ blog.image.url }}" class="card-img-top" alt="Blog {{ forloop.counter }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ blog.title }}</h5>
+                        <p class="card-text">{{ blog.short_content|truncatechars:50 }}</p>
+                        <a href="{{ blog.detail_url }}" class="btn-style-1 w-100 text-center">Read More</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+
+    <!-- Special Offers -->
+    {% if offer %}
+    <div class="modal" id="autoPopupModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0 position-relative">
+                    <button type="button" class="btn-close position-absolute top-0 end-0" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-lg-5 col-md-12 col-sm-12 text-center">
+                            {% if offer.image %}
+                            <img src="{{ offer.image.url }}" alt="{{ offer.title }}" class="h-100 object-fit-cover">
+                            {% else %}
+                            <img src="{% static 'assets/img/server.png' %}" alt="{{ offer.title }}" class="h-100 object-fit-cover">
+                            {% endif %}
+                        </div>
+                        <div class="col-lg-7 col-md-12 col-sm-12 rounded" style="border: 2px solid lightblue; padding: 10px;">
+                            <form action="{% url 'contact_us' %}" method="post">
+                                {% csrf_token %}
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="id_name" name="name" placeholder="Full Name" required>
+                                    <label for="id_name">Full Name</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="email" class="form-control" id="id_email" name="email" placeholder="Business Email" required>
+                                    <label for="id_email">Business Email</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="number" class="form-control" id="id_phone" name="phone" placeholder="Phone" required>
+                                    <label for="id_phone">Phone</label>
+                                </div>
+                                <div class="form-floating mb-3">
+                                    <input type="url" class="form-control" id="id_website" name="website" placeholder="Website Url">
+                                    <label for="id_website">Website Url</label>
+                                </div>
+
+                                <input type="hidden" name="service" value="{{ offer.service.id }}" required>
+                                <input type="hidden" name="message" value="Interested For Service: {{ offer.service.name }}, Offer: {{ offer.title }}, Offer Code: {{ offer.code }}, Offer Discount: {{ offer.discount }} %" required>
+
+                                <button type="submit" class="btn btn-danger rounded-5 px-5">Submit</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+{% endblock %}
+
+
+{% block extra_script %}
+{% endblock %}

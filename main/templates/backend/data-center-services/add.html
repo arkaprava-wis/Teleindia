@@ -1,0 +1,32 @@
+{% extends 'core/create.html' %}
+
+
+{% block sub_content %}
+
+      <div class="row g-3">
+        <div class="col-6 col-lg-6">
+            <label class="form-label {% if form.title.field.required %}required{% endif %}" for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+            {{ form.title }}
+        </div>
+        <div class="col-6 col-lg-6">
+            <label class="form-label {% if form.url.field.required %}required{% endif %}" for="{{ form.url.id_for_label }}">{{ form.url.label }}</label>
+            {{ form.url }}
+        </div>
+        <div class="col-12 col-lg-12">
+            <label class="form-label {% if form.description.field.required %}required{% endif %}" for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+            {{ form.description }}
+        </div>
+        <div class="col-6 col-lg-6">
+            <label class="form-label {% if form.icon.field.required %}required{% endif %}" for="{{ form.icon.id_for_label }}">{{ form.icon.label }}</label>
+            {{ form.icon }}
+            <p class="mt-2">{{ form.icon.help_text }}</p>
+        </div>
+        <div class="col-6 col-lg-6"></div>
+        <div class="col-6 col-lg-6">
+            <label class="form-label {% if form.order.field.required %}required{% endif %}" for="{{ form.order.id_for_label }}">{{ form.order.label }}</label>
+            {{ form.order }}
+            <p class="mt-2">{{ form.order.help_text }}</p>
+        </div>
+      </div>
+    
+{% endblock sub_content %}

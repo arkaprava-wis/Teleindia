@@ -1,0 +1,49 @@
+{% extends 'frontend/partials/base.html' %}
+{% load static %}
+
+
+{% block extra_head %}
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero Section -->
+{% include 'frontend/partials/breadcrumbs.html' with title=about_gallery.breadcrumb_title|default:'Image Gallery' title_desc=about_gallery.breadcrumb_desc|default:'' %}
+
+<div class="container gallery-container py-80">
+    {% for event in events %}
+    <div class="row mb-3">
+        <div class="col-lg-12">
+            <div class="d-flex justify-content-between align-items-baseline">
+                <div class="d-block gap-2">
+                    <h3 class="fw-bold">{{ event.title }}</h3>
+                    <p class="text-muted">{{ event.location }} - {{ event.date|date:'d M Y' }}</p>
+                </div>
+                <a href="{{ event.detail_url }}" class="btn btn-secondary">View More</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-3" data-masonry='{"percentPosition": true }'>
+        {% for item in event.top_three_images %}
+        <div class="col-md-4 col-sm-6 mb-4" data-aos="fade-{% cycle 'up' 'down' %}">
+            <div class="gallery-item">
+                <img src="{{ item.image.url }}?ga=GA1.1.199305970.1691730594&semt=ais_authors_boost" alt="Gallery Image {{ forloop.counter }}" class="event-image">
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+
+    <!-- Pagination -->
+    {% include 'frontend/partials/pagination.html' %}
+</div>
+
+{% endblock %}
+
+
+{% block extra_script %}
+<!-- Masonry JS  -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/masonry/4.2.2/masonry.pkgd.min.js"></script>
+{% endblock %}

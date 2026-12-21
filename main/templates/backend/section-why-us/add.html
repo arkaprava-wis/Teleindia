@@ -1,0 +1,59 @@
+{% extends 'core/create.html' %}
+
+
+{% block sub_content %}
+
+      <div class="row g-3">
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.title.field.required %}required{% endif %}" for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+            {{ form.title }}
+        </div>
+        <div class="col-8 col-lg-8">
+            <label class="form-label {% if form.subtitle.field.required %}required{% endif %}" for="{{ form.subtitle.id_for_label }}">{{ form.subtitle.label }}</label>
+            {{ form.subtitle }}
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.title_1.field.required %}required{% endif %}" for="{{ form.title_1.id_for_label }}">{{ form.title_1.label }}</label>
+            {{ form.title_1 }}
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.subtitle_1.field.required %}required{% endif %}" for="{{ form.subtitle_1.id_for_label }}">{{ form.subtitle_1.label }}</label>
+            {{ form.subtitle_1 }}
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.icon_1.field.required %}required{% endif %}" for="{{ form.icon_1.id_for_label }}">{{ form.icon_1.label }}</label>
+            {{ form.icon_1 }}
+        </div>
+
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.title_2.field.required %}required{% endif %}" for="{{ form.title_2.id_for_label }}">{{ form.title_2.label }}</label>
+            {{ form.title_2 }}
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.subtitle_2.field.required %}required{% endif %}" for="{{ form.subtitle_2.id_for_label }}">{{ form.subtitle_2.label }}</label>
+            {{ form.subtitle_2 }}
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.icon_2.field.required %}required{% endif %}" for="{{ form.icon_2.id_for_label }}">{{ form.icon_2.label }}</label>
+            {{ form.icon_2 }}
+        </div>
+
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.title_3.field.required %}required{% endif %}" for="{{ form.title_3.id_for_label }}">{{ form.title_3.label }}</label>
+            {{ form.title_3 }}
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.subtitle_3.field.required %}required{% endif %}" for="{{ form.subtitle_3.id_for_label }}">{{ form.subtitle_3.label }}</label>
+            {{ form.subtitle_3 }}
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.icon_3.field.required %}required{% endif %}" for="{{ form.icon_3.id_for_label }}">{{ form.icon_3.label }}</label>
+            {{ form.icon_3 }}
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.file.field.required %}required{% endif %}" for="{{ form.file.id_for_label }}">{{ form.file.label }}</label>
+            {{ form.file }}
+        </div>
+      </div>
+    
+{% endblock sub_content %}

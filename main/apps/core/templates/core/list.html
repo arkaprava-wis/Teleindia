@@ -1,0 +1,52 @@
+{% extends 'backend/base/base.html' %}
+
+
+{% block content %}
+
+<div class="card mt-4">
+    <div class="card-header">
+        <div class="d-flex align-items-start justify-content-between my-3">
+            <div class="">
+                <h5 class="mb-0">{{ meta.verbose_name_plural }} List <code>| {{ objects_count }} entries</code></h5>
+            </div>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="d-flex justify-content-between mb-4">
+            <div class="d-flex align-items-center gap-2">
+                Show
+                <select name="show_record" id="id_show_record" class="form-select">
+                    <option value="10">10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+                entries
+                {% block filter_area %}{% endblock filter_area %}
+            </div>
+            {% block button_area %}
+                {% if add_url %}
+                <div class="d-flex align-items-center gap-2 justify-content-lg-end">
+                    <a class="btn btn-primary px-4" href="{{ add_url }}">
+                        <i class="bi bi-plus-lg me-2"></i>
+                        {{ add_text }}
+                    </a>
+                </div>
+                {% endif %}
+            {% endblock button_area %}
+        </div>
+
+        <div class="table-responsive">
+            {% block sub_content %}
+            {% endblock sub_content %}
+        </div>
+    </div>
+    <div class="card-footer">
+        <div class="d-flex justify-content-between align-items-center py-2">
+            <div>Showing {% if objects %}{{ start_count }} to {{ end_count }} of {% endif %}{{ objects_count }} entries</div>
+            <div>{% include 'backend/common/pagination.html' %}</div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

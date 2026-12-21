@@ -1,0 +1,41 @@
+{% extends 'core/list.html' %}
+
+
+{% block sub_content %}
+
+<table class="table align-middle mb-0 table-striped">
+    <thead>
+        <tr>
+            <th class="col">SL</th>
+            <th class="col">Timestamp</th>
+            <th class="col">User</th>
+            <th class="col">Email</th>
+            <th class="col">Message</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for enquiry in objects %}
+        <tr>
+            <td>#{{ forloop.counter }}</td>
+            <td style="white-space: nowrap;">{{ enquiry.created_at }}</td>
+            <td style="white-space: nowrap;">
+                <div class="d-flex align-items-center">
+                    <img src="https://avatar.iran.liara.run/username?username={{ enquiry.name }}" class="rounded-circle p-1 border" width="50" height="50" alt="{{ enquiry.name }}">
+                    <div class="flex-grow-1 ms-3">
+                        <h6 class="mt-0">
+                            <a href="javascript:;" target="_blank">{{ enquiry.name }}</a>
+                        </h6>
+                        <p class="mb-0">{{ enquiry.phone }}</p>
+                    </div>
+                </div>
+            </td>
+            <td>{{ enquiry.email }}</td>
+            <td>
+                <p style="overflow: auto; max-height: 80px;">{{ enquiry.message }}</p>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock sub_content %}

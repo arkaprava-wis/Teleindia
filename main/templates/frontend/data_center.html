@@ -1,0 +1,78 @@
+{% extends 'frontend/partials/base.html' %}
+{% load static custom_filters %}
+
+
+{% block extra_head %}
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero Section -->
+{% with title=object.breadcrumb_title|default_if_none:"" title_desc=object.breadcrumb_desc|default:"" %}
+    {% if title %}
+        {% include 'frontend/partials/breadcrumbs.html' with title=title title_desc=title_desc %}
+    {% else %}
+        {% include 'frontend/partials/breadcrumbs.html' with title="Data Center - "|add:object.name title_desc=title_desc %}
+    {% endif %}
+{% endwith %}
+
+<!-- About GNOC -->
+<section class="container py-80">
+    <div class="row align-items-center">
+        <div class="col-12 col-md-10 mx-auto">
+            <h2 class="common-heading text-start mb-3 mb-lg-4">{% if object.title %}{{ object.title }}{% endif %}</h2>
+            <p>{{ object.description|safe }}</p>
+        </div>
+    </div>
+    <div class="row g-4 mt-0 mt-md-3 mt-lg-4">
+        {% for item in object.facilities %}
+        <!-- {{ item.title }} -->
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3 text-center">
+                <i class="fas fa-{{ item.icon }} text-primary display-5"></i>
+                <h4 class="mt-3">{{ item.title }}</h4>
+                <ul class="list-unstyled">
+                    {% for line in item.description|splitlines %}
+                        {% if line %}
+                        <li>
+                            <i class="fas fa-check text-success"></i>
+                            {{ line }}
+                        </li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Start Why Choose Us  -->
+{% include 'frontend/partials/why_choose_us.html' %}
+<!-- End Why Choose Us  -->
+
+<!-- Our Sponsors  -->
+<div class="my-5">
+    {% include 'frontend/partials/partners.html' %}
+</div>
+<!-- End Our Sponsors -->
+
+
+<!-- Call to Action Section -->
+{% include 'frontend/partials/touch_with_us.html' %}
+<!-- End Call to Action Section -->
+
+<!-- Testimonials Section -->
+{% include 'frontend/partials/testimonials.html' %}
+<!-- End Testimonials Section  -->
+
+<!-- start our Certificates  -->
+{% include 'frontend/partials/certificates.html' %}
+<!-- end our Certificates  -->  
+
+{% endblock %}
+
+
+{% block extra_script %}
+{% endblock %}

@@ -1,0 +1,1063 @@
+from django import forms
+from django.core.exceptions import ValidationError
+from ckeditor.widgets import CKEditorWidget
+
+from .models import *
+
+
+class EnquiryForm(forms.ModelForm):
+
+    class Meta:
+        model = Enquiry
+        fields = ('name', 'email', 'phone', 'message')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['name'].widget.attrs.update({
+            'class':'form-control', 'placeholder': 'Full Name'
+        })
+        self.fields['email'].widget.attrs.update({
+            'class':'form-control', 'placeholder': 'Email Address'
+        })
+        self.fields['phone'].widget.attrs.update({
+            'class':'form-control', 'placeholder': 'Contact Number'
+        })
+        self.fields['message'].widget.attrs.update({
+            'class':'form-control', 'placeholder': 'Message',
+            'rows': 4
+        })
+
+
+class JobForm(forms.ModelForm):
+
+    class Meta:
+        model = Job
+        fields = ('title', 'location', 'experience', 'content',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class':'form-control',})
+        self.fields['location'].widget.attrs.update({'class':'form-control',})
+        self.fields['experience'].widget.attrs.update({'class':'form-control',})
+        self.fields['content'].widget.attrs.update({'class':'form-control', 'rows': 4})
+
+
+class JobInterestAreaForm(forms.ModelForm):
+
+    class Meta:
+        model = JobInterestArea
+        fields = ('name',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['name'].widget.attrs.update({'class':'form-control',})
+
+
+class JobApplicationForm(forms.ModelForm):
+
+    class Meta:
+        model = JobApplication
+        fields = ('full_name', 'email_address', 'phone_number', 'interest_area', 'resume', 'job')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['full_name'].widget.attrs.update({
+            'class':'form-control', 'placeholder': 'Enter your name'
+        })
+        self.fields['email_address'].widget.attrs.update({
+            'class':'form-control', 'placeholder': 'Enter your email'
+        })
+        self.fields['phone_number'].widget.attrs.update({
+            'class':'form-control', 'placeholder': 'Enter your phone number'
+        })
+        self.fields['interest_area'].widget.attrs.update({
+            'class':'form-select',
+        })
+        self.fields['interest_area'].empty_label = None
+        self.fields['resume'].widget.attrs.update({
+            'class':'form-control', 'accept': 'application/pdf'
+        })
+        self.fields['job'].widget.attrs.update({
+            'class':'form-select',
+        })
+
+
+class TestimonialForm(forms.ModelForm):
+
+    class Meta:
+        model = Testimonial
+        fields = ('client_name', 'client_position', 'client_avatar', 'quote',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['client_name'].widget.attrs.update({'class':'form-control',})
+        self.fields['client_position'].widget.attrs.update({'class':'form-control',})
+        self.fields['client_avatar'].widget.attrs.update({'class':'form-control',})
+        self.fields['client_avatar'].required = True
+        self.fields['quote'].widget.attrs.update({'class':'form-control', 'rows': 4})
+
+
+class PartnerForm(forms.ModelForm):
+
+    class Meta:
+        model = Partner
+        fields = ('title', 'image',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class':'form-control',})
+        self.fields['image'].widget.attrs.update({'class':'form-control',})
+
+
+class CertificateForm(forms.ModelForm):
+
+    class Meta:
+        model = Certificate
+        fields = ('title', 'image',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class':'form-control',})
+        self.fields['image'].widget.attrs.update({'class':'form-control',})
+
+
+class CallToActionForm(forms.ModelForm):
+
+    class Meta:
+        model = CallToAction
+        fields = ('title', 'description', 'nav_text', 'nav_link', 'image')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class':'form-control',})
+        self.fields['description'].widget.attrs.update({'class':'form-control', 'rows': 2})
+        self.fields['nav_text'].widget.attrs.update({'class':'form-control',})
+        self.fields['nav_link'].widget.attrs.update({'class':'form-control',})
+        self.fields['image'].widget.attrs.update({'class':'form-control',})
+
+
+class TopHeaderForm(forms.ModelForm):
+
+    class Meta:
+        model = TopHeader
+        fields = ('title', 'url', 'order')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class':'form-control',})
+        self.fields['url'].widget.attrs.update({'class':'form-control',})
+        self.fields['order'].widget.attrs.update({'class':'form-control',})
+
+
+class HeaderForm(forms.ModelForm):
+
+    class Meta:
+        model = Header
+        fields = ('title', 'parent', 'link', 'is_animated')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class':'form-control',})
+        self.fields['link'].widget.attrs.update({'class':'form-control',})
+        self.fields['parent'].widget.attrs.update({'class':'form-select',})
+        self.fields['parent'].empty_label = 'Select'
+        self.fields['is_animated'].widget.attrs.update({'class':'form-check',})
+
+
+class FooterForm(forms.ModelForm):
+
+    class Meta:
+        model = Footer
+        fields = ('title', 'parent', 'link',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class':'form-control',})
+        self.fields['link'].widget.attrs.update({'class':'form-control',})
+        self.fields['parent'].widget.attrs.update({'class':'form-select',})
+        self.fields['parent'].empty_label = 'Select'
+
+
+class BlogCategoryForm(forms.ModelForm):
+
+    class Meta:
+        model = BlogCategory
+        fields = ('name',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['name'].widget.attrs.update({'class':'form-control',})
+
+
+
+class BlogForm(forms.ModelForm):    
+    class Meta:
+        model = Blog
+        fields = ('title', 'category', 'short_content', 'content', 'author', 'image')
+        widgets = {
+            'content': CKEditorWidget(),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['category'].empty_label = None
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['category'].widget.attrs.update({'class': 'form-select'})
+        self.fields['short_content'].widget.attrs.update({'class': 'form-control', 'rows': 3})
+        self.fields['content'].widget.attrs.update({'class': 'form-control', 'rows': 6})
+        self.fields['author'].widget.attrs.update({'class': 'form-control'})
+        self.fields['image'].widget.attrs.update({'class': 'form-control', 'accept': '.jpg,/* .png, image/jpeg, image/png'})
+
+
+class BannerForm(forms.ModelForm):    
+    class Meta:
+        model = Banner
+        fields = ('title', 'subtitle', 'content', 'features', 'image', 'video', 'type', 'button1_text', 'button1_url', 'button2_text', 'button2_url', 'order')
+
+
+    def __init__(self, *args, **kwargs):
+        banner_type = kwargs.pop('banner_type', None)
+        super().__init__(*args, **kwargs)
+
+        if banner_type is not None:  
+            self.fields['type'].initial = banner_type
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['subtitle'].widget.attrs.update({'class': 'form-control'})
+        self.fields['content'].widget.attrs.update({'class': 'form-control'})
+        self.fields['features'].widget.attrs.update({'class': 'form-control', 'rows': 4})
+        self.fields['image'].widget.attrs.update({'class': 'form-control'})
+        self.fields['video'].widget.attrs.update({'class': 'form-control'})
+        self.fields['type'].widget.attrs.update({'class': 'form-select'})
+        self.fields['button1_text'].widget.attrs.update({'class': 'form-control'})
+        self.fields['button1_url'].widget.attrs.update({'class': 'form-control'})
+        self.fields['button2_text'].widget.attrs.update({'class': 'form-control'})
+        self.fields['button2_url'].widget.attrs.update({'class': 'form-control'})
+        self.fields['order'].widget.attrs.update({'class': 'form-control'})
+
+        if banner_type is None and self.instance:
+            del self.fields['type']
+
+        if banner_type == Banner.Category.VIDEO:
+            del self.fields['image']
+            del self.fields['features']
+            self.fields['video'].required=True
+            self.fields['subtitle'].required=True
+        
+        elif banner_type == Banner.Category.IMAGE:
+            del self.fields['video']
+            del self.fields['features']
+            self.fields['image'].required=True
+            self.fields['subtitle'].required=True
+
+        
+        elif banner_type == Banner.Category.FEATURE:
+            del self.fields['video']
+            del self.fields['button1_text']
+            del self.fields['button1_url']
+            del self.fields['button2_text']
+            del self.fields['button2_url']
+            self.fields['image'].required=True
+            self.fields['subtitle'].required=True
+
+
+class DataCenterServiceForm(forms.ModelForm):    
+    class Meta:
+        model = DataCenterService
+        fields = ('title', 'description', 'url', 'icon', 'order')
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['url'].widget.attrs.update({'class': 'form-control'})
+        self.fields['icon'].widget.attrs.update({'class': 'form-control', 'accept': 'video/*'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 4})
+        self.fields['order'].widget.attrs.update({'class': 'form-control'})
+        self.fields['icon'].required = True
+
+
+class CompanyProfileForm(forms.ModelForm):    
+    class Meta:
+        model = CompanyProfile
+        fields = ('title', 'description', 'icon',)
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['icon'].widget.attrs.update({'class': 'form-control'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 4})
+
+
+
+class ExclusiveOfferForm(forms.ModelForm):    
+    class Meta:
+        model = ExclusiveOffer
+        fields = ('title', 'description', 'icon', 'button_text', 'button_link')
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['icon'].widget.attrs.update({'class': 'form-control'})
+        self.fields['button_text'].widget.attrs.update({'class': 'form-control'})
+        self.fields['button_link'].widget.attrs.update({'class': 'form-control'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 4})
+
+
+class FacilityForm(forms.ModelForm):    
+    class Meta:
+        model = Facility
+        fields = ('title', 'description', 'image')
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 4})
+        self.fields['image'].widget.attrs.update({'class':'form-control',})
+
+
+class FaqForm(forms.ModelForm):    
+    class Meta:
+        model = Faq
+        fields = ('title', 'description',)
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 4})
+
+
+class WorkWithUsForm(forms.ModelForm):    
+    class Meta:
+        model = WorkWithUs
+        fields = ('title', 'description', 'icon',)
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['icon'].widget.attrs.update({'class': 'form-control'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 4})
+
+
+class AboutGNOCForm(forms.ModelForm):    
+    class Meta:
+        model = AboutGNOC
+        fields = ('title', 'description', 'image', 'breadcrumb_title', 'breadcrumb_desc')
+        widgets = {
+            'description': CKEditorWidget(),
+        }
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['image'].widget.attrs.update({'class': 'form-control'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 4})
+        self.fields['breadcrumb_title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['breadcrumb_desc'].widget.attrs.update({'class': 'form-control'})
+
+class GNOCFeatureForm(forms.ModelForm):    
+    class Meta:
+        model = GNOCFeature
+        fields = ('title', 'description', 'icon',)
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['icon'].widget.attrs.update({'class': 'form-control'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 4})
+
+
+class GalleryForm(forms.ModelForm):    
+    class Meta:
+        model = Gallery
+        fields = ('image',)
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['image'].widget.attrs.update({'class': 'form-control'})
+
+
+class OurTeamForm(forms.ModelForm):    
+    class Meta:
+        model = OurTeam
+        fields = ('name', 'position', 'image',)
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['name'].widget.attrs.update({'class': 'form-control'})
+        self.fields['position'].widget.attrs.update({'class': 'form-control'})
+        self.fields['image'].widget.attrs.update({'class': 'form-control'})
+        self.fields['image'].required=True
+
+
+class AboutUsForm(forms.ModelForm):    
+    class Meta:
+        model = AboutUs
+        fields = ('title', 'description', 'image', 'breadcrumb_title', 'breadcrumb_desc')
+        widgets = {
+            'description': CKEditorWidget(),
+        }
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['image'].widget.attrs.update({'class': 'form-control'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 6})
+        self.fields['breadcrumb_title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['breadcrumb_desc'].widget.attrs.update({'class': 'form-control'})
+
+
+class AboutUsContentForm(forms.ModelForm):    
+    class Meta:
+        model = AboutUsContent
+        fields = ('title', 'description', 'icon', 'is_full')
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['icon'].widget.attrs.update({'class': 'form-control'})
+        self.fields['is_full'].widget.attrs.update({'class': 'form-check'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 6})
+
+
+class WhyDatasamudraForm(forms.ModelForm):    
+    class Meta:
+        model = WhyDatasamudra
+        fields = ('title', 'description', 'icon')
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['icon'].widget.attrs.update({'class': 'form-control'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 6})
+
+
+class OfferForm(forms.ModelForm):    
+    class Meta:
+        model = Offer
+        fields = ('title', 'description', 'icon', 'code', 'service', 'image', 'is_popup')
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['icon'].widget.attrs.update({'class': 'form-control'})
+        self.fields['code'].widget.attrs.update({'class': 'form-control'})
+        self.fields['is_popup'].widget.attrs.update({'class': 'form-check'})
+        self.fields['service'].widget.attrs.update({'class': 'form-select'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 6})
+        self.fields['image'].widget.attrs.update({'class': 'form-control', 'accept': '.jpg,/* .png, image/jpeg, image/png'})
+        self.fields['service'].empty_label = 'Select'
+
+
+class DataCenterForm(forms.ModelForm):    
+    class Meta:
+        model = DataCenter
+        fields = ('name', 'title', 'description', 'breadcrumb_title', 'breadcrumb_desc')
+        widgets = {
+            'description': CKEditorWidget(),
+        }
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['name'].widget.attrs.update({'class': 'form-control'})
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 6})
+        self.fields['breadcrumb_title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['breadcrumb_desc'].widget.attrs.update({'class': 'form-control'})
+
+
+class DataCenterFacilityForm(forms.ModelForm):    
+    class Meta:
+        model = DataCenterFacility
+        fields = ('data_center', 'title', 'description','icon')
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['icon'].widget.attrs.update({'class': 'form-control'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 6})
+        self.fields['data_center'].widget.attrs.update({'class': 'form-select'})
+        self.fields['data_center'].empty_label = None
+
+
+class BrochureForm(forms.ModelForm):
+
+    class Meta:
+        model = Brochure
+        fields = ('title', 'description', 'file', 'link')
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['file'].widget.attrs.update({'class': 'form-control', 'accept': 'application/pdf'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 6})
+        self.fields['link'].widget.attrs.update({'class': 'form-control'})
+
+
+class ServiceForm(forms.ModelForm):
+
+    class Meta:
+        model = Service
+        fields = ('name', 'title', 'description', 'banner', 'breadcrumb_title', 'breadcrumb_desc')
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['name'].widget.attrs.update({'class': 'form-control'})
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['banner'].widget.attrs.update({'class': 'form-control'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 6})
+        self.fields['breadcrumb_title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['breadcrumb_desc'].widget.attrs.update({'class': 'form-control'})
+
+
+class ServiceFeatureForm(forms.ModelForm):
+
+    class Meta:
+        model = ServiceFeature
+        fields = ('service', 'title', 'description',)
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 6})
+        self.fields['service'].widget.attrs.update({'class': 'form-select'})
+        self.fields['service'].empty_label = None
+
+
+class PrivacyPolicyForm(forms.ModelForm):
+
+    class Meta:
+        model = PrivacyPolicy
+        fields = ('content', 'breadcrumb_title', 'breadcrumb_desc')
+        widgets = {
+            'content': CKEditorWidget(),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['breadcrumb_title'].required = True
+        self.fields['content'].widget.attrs.update({'class': 'form-control', 'rows': 12})
+        self.fields['breadcrumb_title'].widget.attrs.update({'class': 'form-control',})
+        self.fields['breadcrumb_desc'].widget.attrs.update({'class': 'form-control',})
+
+
+class TermsAndConditionForm(forms.ModelForm):
+
+    class Meta:
+        model = TermsAndCondition
+        fields = ('content', 'breadcrumb_title', 'breadcrumb_desc')
+        widgets = {
+            'content': CKEditorWidget(),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['breadcrumb_title'].required = True
+        self.fields['content'].widget.attrs.update({'class': 'form-control', 'rows': 12})
+        self.fields['breadcrumb_title'].widget.attrs.update({'class': 'form-control',})
+        self.fields['breadcrumb_desc'].widget.attrs.update({'class': 'form-control',})
+
+
+class ContactUsForm(forms.ModelForm):
+
+    class Meta:
+        model = ContactUs
+        fields = (
+            'phone_number', 'email_address', 'address', 'website_address', 'is_footer',
+            'twitter_url', 'facebook_url', 'linkedin_url', 'instagram_url',
+        )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['phone_number'].widget.attrs.update({'class': 'form-control'})
+        self.fields['email_address'].widget.attrs.update({'class': 'form-control'})
+        self.fields['address'].widget.attrs.update({'class': 'form-control'})
+        self.fields['website_address'].widget.attrs.update({'class': 'form-control'})
+        self.fields['is_footer'].widget.attrs.update({'class': 'form-check'})
+        self.fields['twitter_url'].widget.attrs.update({'class': 'form-control'})
+        self.fields['facebook_url'].widget.attrs.update({'class': 'form-control'})
+        self.fields['linkedin_url'].widget.attrs.update({'class': 'form-control'})
+        self.fields['instagram_url'].widget.attrs.update({'class': 'form-control'})
+
+
+class ChatWithUsForm(forms.ModelForm):
+
+    class Meta:
+        model = ChatWithUs
+        fields = ('number',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['number'].widget.attrs.update({'class': 'form-control'})
+
+
+class SectionDataCenterServiceForm(forms.ModelForm):
+
+    class Meta:
+        model = SectionDataCenterService
+        fields = ('title', 'subtitle',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['subtitle'].widget.attrs.update({'class': 'form-control'})
+
+
+class SectionCompanyProfileForm(forms.ModelForm):
+
+    class Meta:
+        model = SectionCompanyProfile
+        fields = ('title', 'subtitle', 'image')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['subtitle'].widget.attrs.update({'class': 'form-control'})
+        self.fields['image'].widget.attrs.update({'class':'form-control',})
+
+
+class SectionExclusiveOfferForm(forms.ModelForm):
+
+    class Meta:
+        model = SectionExclusiveOffer
+        fields = ('title', 'subtitle', 'image')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['subtitle'].widget.attrs.update({'class': 'form-control'})
+        self.fields['image'].widget.attrs.update({'class':'form-control',})
+
+
+class SectionDatasamudraFacilityForm(forms.ModelForm):
+
+    class Meta:
+        model = SectionDatasamudraFacility
+        fields = ('title', 'subtitle')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['subtitle'].widget.attrs.update({'class': 'form-control'})
+
+
+class SectionOurCertificateForm(forms.ModelForm):
+
+    class Meta:
+        model = SectionOurCertificate
+        fields = ('title',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+
+
+class SectionPartnerExperienceForm(forms.ModelForm):
+
+    class Meta:
+        model = SectionPartnerExperience
+        fields = ('title',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+
+
+class SectionClientSayForm(forms.ModelForm):
+
+    class Meta:
+        model = SectionClientSay
+        fields = ('title',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+
+
+class SectionBlogForm(forms.ModelForm):
+
+    class Meta:
+        model = SectionBlog
+        fields = ('title',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+
+
+class SectionWhyDatasamudraForm(forms.ModelForm):
+
+    class Meta:
+        model = SectionWhyDatasamudra
+        fields = ('title', 'subtitle', 'title_1', 'subtitle_1', 'icon_1', 'title_2', 'subtitle_2', 'icon_2', 'title_3', 'subtitle_3', 'icon_3', 'file')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['subtitle'].widget.attrs.update({'class': 'form-control'})
+
+        self.fields['title_1'].widget.attrs.update({'class': 'form-control'})
+        self.fields['subtitle_1'].widget.attrs.update({'class': 'form-control'})
+        self.fields['icon_1'].widget.attrs.update({'class': 'form-control'})
+
+        self.fields['title_2'].widget.attrs.update({'class': 'form-control'})
+        self.fields['subtitle_2'].widget.attrs.update({'class': 'form-control'})
+        self.fields['icon_2'].widget.attrs.update({'class': 'form-control'})
+
+        self.fields['title_3'].widget.attrs.update({'class': 'form-control'})
+        self.fields['subtitle_3'].widget.attrs.update({'class': 'form-control'})
+        self.fields['icon_3'].widget.attrs.update({'class': 'form-control'})
+
+        self.fields['file'].widget.attrs.update({'class': 'form-control', 'accept': 'video/*/*'})
+
+
+
+class AboutCareerForm(forms.ModelForm):    
+    class Meta:
+        model = AboutCareer
+        fields = ('breadcrumb_title', 'breadcrumb_desc')
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['breadcrumb_title'].required = True
+        self.fields['breadcrumb_title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['breadcrumb_desc'].widget.attrs.update({'class': 'form-control'})
+
+class AboutOfferForm(forms.ModelForm):    
+    class Meta:
+        model = AboutOffer
+        fields = ('breadcrumb_title', 'breadcrumb_desc')
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['breadcrumb_title'].required = True
+        self.fields['breadcrumb_title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['breadcrumb_desc'].widget.attrs.update({'class': 'form-control'})
+
+
+class AboutPaymentForm(forms.ModelForm):    
+    class Meta:
+        model = AboutPayment
+        fields = ('breadcrumb_title', 'breadcrumb_desc')
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['breadcrumb_title'].required = True
+        self.fields['breadcrumb_title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['breadcrumb_desc'].widget.attrs.update({'class': 'form-control'})
+
+
+class AboutFaqForm(forms.ModelForm):    
+    class Meta:
+        model = AboutFaq
+        fields = ('breadcrumb_title', 'breadcrumb_desc')
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['breadcrumb_title'].required = True
+        self.fields['breadcrumb_title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['breadcrumb_desc'].widget.attrs.update({'class': 'form-control'})
+
+
+
+class AboutContactUsForm(forms.ModelForm):    
+    class Meta:
+        model = AboutContactUs
+        fields = ('breadcrumb_title', 'breadcrumb_desc')
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['breadcrumb_title'].required = True
+        self.fields['breadcrumb_title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['breadcrumb_desc'].widget.attrs.update({'class': 'form-control'})
+
+
+
+class AboutBrochureForm(forms.ModelForm):    
+    class Meta:
+        model = AboutBrochure
+        fields = ('title', 'content', 'breadcrumb_title', 'breadcrumb_desc')
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].required = True
+        self.fields['breadcrumb_title'].required = True
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['content'].widget.attrs.update({'class': 'form-control'})
+        self.fields['breadcrumb_title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['breadcrumb_desc'].widget.attrs.update({'class': 'form-control'})
+
+
+class AboutPartnerForm(forms.ModelForm):    
+    class Meta:
+        model = AboutPartner
+        fields = ('title', 'content', 'breadcrumb_title', 'breadcrumb_desc')
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].required = True
+        self.fields['breadcrumb_title'].required = True
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['content'].widget.attrs.update({'class': 'form-control'})
+        self.fields['breadcrumb_title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['breadcrumb_desc'].widget.attrs.update({'class': 'form-control'})
+
+class AboutGalleryForm(forms.ModelForm):    
+    class Meta:
+        model = AboutGallery
+        fields = ('breadcrumb_title', 'breadcrumb_desc')
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['breadcrumb_title'].required = True
+        self.fields['breadcrumb_title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['breadcrumb_desc'].widget.attrs.update({'class': 'form-control'})
+
+
+class AboutDatasamudraForm(forms.ModelForm):    
+    class Meta:
+        model = AboutDatasamudra
+        fields = ('content',)
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['content'].required = True
+        self.fields['content'].widget.attrs.update({'class': 'form-control'})
+
+
+
+class SeoMetaDataForm(forms.ModelForm):
+
+    class Meta:
+        model = SeoMetaData
+        fields = ('file',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        # Add HTML accept attribute to allow only JSON files in the file input
+        self.fields['file'].widget.attrs.update({'class': 'form-control', 'accept': '.json/*'})
+
+    def clean_file(self):
+        file = self.cleaned_data.get('file')
+        if file:
+            if not file.name.endswith('.json'):
+                raise ValidationError("Only JSON files are allowed.")
+        return file
+
+
+class MultipleImageInput(forms.ClearableFileInput):
+    allow_multiple_selected = True
+
+
+class MultipleImageField(forms.ImageField):
+    widget = MultipleImageInput
+
+    def clean(self, data, initial=None):
+        if not data:
+            return []
+        if isinstance(data, (list, tuple)):
+            return [
+                super(MultipleImageField, self).clean(image, initial)
+                for image in data
+                if image
+            ]
+        return [super(MultipleImageField, self).clean(data, initial)]
+
+
+class EventForm(forms.ModelForm):
+    images = MultipleImageField(
+        required=False,
+        label='Event images',
+    )
+    banner_image = forms.CharField(
+        required=False,
+        widget=forms.HiddenInput(),
+    )
+
+    class Meta:
+        model = Event
+        fields = ('title', 'description', 'date', 'location', 'event_type')
+        widgets = {
+            'description': CKEditorWidget(),
+            'date': forms.DateInput(attrs={'type': 'date'}),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['title'].widget.attrs.update({'class':'form-control',})
+        self.fields['description'].widget.attrs.update({'class':'form-control', 'rows': 4})
+        self.fields['date'].widget.attrs.update({'class':'form-control',})
+        self.fields['location'].widget.attrs.update({'class':'form-control',})
+        self.fields['event_type'].widget.attrs.update({'class':'form-select',})
+        self.fields['images'].widget.attrs.update({
+            'class': 'form-control',
+            'accept': 'image/*',
+            'multiple': True,
+        })
+        if self.instance.pk and self.instance.featured_image:
+            banner_image = self.instance.images.filter(
+                image=self.instance.featured_image.name,
+            ).first()
+            self.initial['banner_image'] = (
+                f'gallery:{banner_image.pk}' if banner_image else 'featured'
+            )
+
+    def clean_banner_image(self):
+        banner_image = self.cleaned_data['banner_image']
+        if not banner_image:
+            return ''
+
+        if banner_image == 'featured':
+            if not self.instance.pk or not self.instance.featured_image:
+                raise ValidationError('Select a valid banner image.')
+            if self.data.get('delete-featured-image') == '1':
+                raise ValidationError('A photo marked for deletion cannot be the banner.')
+            return banner_image
+
+        kind, separator, value = banner_image.partition(':')
+        if not separator:
+            raise ValidationError('Select a valid banner image.')
+
+        if kind == 'gallery':
+            try:
+                image_id = int(value)
+            except ValueError:
+                raise ValidationError('Select a valid banner image.') from None
+            if not self.instance.pk or not self.instance.images.filter(pk=image_id).exists():
+                raise ValidationError('Select an image belonging to this event.')
+            return banner_image
+
+        if kind == 'upload':
+            try:
+                image_index = int(value)
+            except ValueError:
+                raise ValidationError('Select a valid banner image.') from None
+            if image_index < 0 or image_index >= len(self.cleaned_data.get('images', [])):
+                raise ValidationError('Select one of the uploaded images as the banner.')
+            return banner_image
+
+        raise ValidationError('Select a valid banner image.')
+
+    def clean(self):
+        cleaned_data = super().clean()
+        deleted_images = (
+            self.data.getlist('delete-image')
+            if hasattr(self.data, 'getlist')
+            else [self.data['delete-image']] if self.data.get('delete-image') else []
+        )
+        try:
+            deleted_ids = {int(image_id) for image_id in deleted_images}
+        except ValueError:
+            self.add_error(None, 'One or more selected images are invalid.')
+            return cleaned_data
+
+        if deleted_ids:
+            existing_ids = (
+                set(self.instance.images.filter(pk__in=deleted_ids).values_list('pk', flat=True))
+                if self.instance.pk
+                else set()
+            )
+            if deleted_ids != existing_ids:
+                self.add_error(None, 'One or more selected images do not belong to this event.')
+
+        cleaned_data['deleted_image_ids'] = deleted_ids
+        banner_image = cleaned_data.get('banner_image', '')
+        if banner_image.startswith('gallery:'):
+            try:
+                banner_id = int(banner_image.partition(':')[2])
+            except ValueError:
+                banner_id = None
+            if banner_id in deleted_ids:
+                self.add_error('banner_image', 'A photo marked for deletion cannot be the banner.')
+        elif banner_image == 'featured' and self.instance.pk and self.instance.featured_image:
+            if self.instance.images.filter(
+                pk__in=deleted_ids,
+                image=self.instance.featured_image.name,
+            ).exists():
+                self.add_error('banner_image', 'A photo marked for deletion cannot be the banner.')
+
+        return cleaned_data
+

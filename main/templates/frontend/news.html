@@ -1,0 +1,52 @@
+{% extends 'frontend/partials/base.html' %}
+{% load static %}
+
+
+{% block extra_head %}
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero Section -->
+{% include 'frontend/partials/breadcrumbs.html' with title=about_brochure.breadcrumb_title|default:'News' title_desc=about_brochure.breadcrumb_desc|default:'' %}
+
+<!-- News Section -->
+<div class="container brochure-section py-80">
+    <h2 class="text-center mb-4 fw-semibold" data-aos="fade-up">{{ about_brochure.title|default:'Download Our Brochures' }}</h2>
+    <p class="text-center mb-5" data-aos="fade-up" data-aos-delay="100">
+        {{ about_brochure.content|default:'Explore our latest brochures and get detailed information about our services.' }}
+    </p>
+
+    <div class="row">
+        {% for object in objects %}
+
+            {% if object.file or object.link %}
+            <!-- Brochure {{ forloop.counter }} -->
+            <div class="col-md-4 mb-4" data-aos="fade-{% cycle 'right' 'up' 'left' 'right' %}">
+                <div class="brochure-card">
+                    <i class="fas fa-file-pdf brochure-icon"></i>
+                    <h5>{{ object.title }}</h5>
+                    <p>{{ object.description }}</p>
+                    {% if object.file %}
+                    <a href="{{ object.file.url }}" class="download-btn" download>
+                        <i class="fas fa-download"></i> Download File
+                    </a>
+                    {% elif object.link %}
+                    <a href="{{ object.link }}" class="download-btn" download>
+                        <i class="fas fa-file"></i> View File
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+            
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block extra_script %}
+{% endblock %}

@@ -1,0 +1,338 @@
+{% extends 'core/create.html' %}
+{% load static %}
+
+{% block extra_head %}
+<script src="{% static 'ckeditor/ckeditor-init.js' %}"></script>
+<script src="{% static 'ckeditor/ckeditor/ckeditor.js' %}"></script>
+<style>
+  .event-image-preview {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  .event-image-card {
+    overflow: hidden;
+    border: 1px solid #e8edf0;
+    border-radius: .75rem;
+    transition: box-shadow .2s ease, transform .2s ease;
+  }
+
+  .event-image-card:hover {
+    box-shadow: 0 .5rem 1.25rem rgba(22, 34, 51, .12);
+    transform: translateY(-2px);
+  }
+
+  .event-image-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: .5rem;
+    padding: .75rem;
+  }
+
+  .event-image-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-width: 0;
+    height: 44px;
+    padding: 0 .75rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: .55rem;
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  }
+
+  .event-image-action .material-icons-outlined {
+    font-size: 19px;
+  }
+
+  .event-image-banner {
+    color: #087f5b;
+    background: #fff;
+    border-color: #b7e4d7;
+  }
+
+  .event-image-banner:hover:not(:disabled) {
+    background: #ecfdf5;
+    border-color: #70c9ad;
+  }
+
+  .event-image-banner[aria-pressed="true"] {
+    color: #fff;
+    background: #08a879;
+    border-color: #08a879;
+  }
+
+  .event-image-banner[aria-pressed="true"]:hover {
+    background: #078f68;
+    border-color: #078f68;
+  }
+
+  .event-image-banner:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+  }
+
+  .event-image-delete {
+    width: 44px;
+    padding: 0;
+    color: #c92a43;
+    background: #fff5f5;
+    border-color: #ffd6d9;
+  }
+
+  .event-image-delete:hover {
+    color: #fff;
+    background: #d9485f;
+    border-color: #d9485f;
+  }
+
+  .event-image-action:focus-visible {
+    outline: 3px solid rgba(13, 110, 253, .3);
+    outline-offset: 2px;
+  }
+</style>
+{% endblock extra_head %}
+
+{% block sub_content %}
+<div class="row g-3">
+  <div class="col-12">
+    <label class="form-label {% if form.title.field.required %}required{% endif %}" for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+    {{ form.title }}
+  </div>
+  <div class="col-6">
+    <label class="form-label {% if form.date.field.required %}required{% endif %}" for="{{ form.date.id_for_label }}">{{ form.date.label }}</label>
+    {{ form.date }}
+  </div>
+  <div class="col-6">
+    <label class="form-label {% if form.location.field.required %}required{% endif %}" for="{{ form.location.id_for_label }}">{{ form.location.label }}</label>
+    {{ form.location }}
+  </div>
+  <div class="col-12">
+    <label class="form-label {% if form.event_type.field.required %}required{% endif %}" for="{{ form.event_type.id_for_label }}">{{ form.event_type.label }}</label>
+    {{ form.event_type }}
+  </div>
+  <div class="col-12">
+    <label class="form-label" for="{{ form.images.id_for_label }}">{{ form.images.label }}</label>
+    {{ form.images }}
+    <div class="form-text">Choose one or more photos. Use “Set as banner” on one photo to feature it.</div>
+    {{ form.banner_image }}
+    <div id="event-image-preview" class="row g-3 mt-1">
+      {% for image in event_images %}
+      <div class="col-6 col-md-4 col-xl-3" data-image-card data-image-key="{{ image.key }}">
+        <div class="card h-100 event-image-card">
+          <img class="card-img-top event-image-preview" src="{{ image.image_url }}" alt="{{ image.alt }}">
+          <div class="event-image-actions">
+            <button type="button"
+                    class="event-image-action event-image-banner"
+                    data-image-action="banner"
+                    data-image-key="{{ image.key }}"
+                    aria-pressed="{% if image.is_banner %}true{% else %}false{% endif %}"
+                    title="{% if image.is_banner %}Click to clear this banner selection{% endif %}">
+              <i class="material-icons-outlined" data-banner-icon aria-hidden="true">{% if image.is_banner %}check_circle{% else %}panorama{% endif %}</i>
+              <span data-banner-label>{% if image.is_banner %}Banner{% else %}Set banner{% endif %}</span>
+            </button>
+            <button type="button"
+                    class="event-image-action event-image-delete"
+                    data-image-action="delete"
+                    data-image-key="{{ image.key }}"
+                    aria-label="Delete {{ image.alt }}"
+                    title="Delete photo">
+              <i class="material-icons-outlined" aria-hidden="true">delete_outline</i>
+            </button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div id="event-image-deletions"></div>
+  </div>
+  <div class="col-12">
+    <label class="form-label {% if form.description.field.required %}required{% endif %}" for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+    {{ form.description }}
+  </div>
+</div>
+{% endblock sub_content %}
+
+{% block extra_script %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const contentField = document.querySelector('[data-field-id="id_description"]');
+    if (contentField) {
+      contentField.classList.add("d-flex");
+    }
+
+    const imageInput = document.getElementById("{{ form.images.id_for_label }}");
+    const bannerInput = document.getElementById("{{ form.banner_image.id_for_label }}");
+    const preview = document.getElementById("event-image-preview");
+    const deletions = document.getElementById("event-image-deletions");
+    const newFiles = [];
+    let previewUrls = [];
+
+    function syncInputFiles() {
+      const transfer = new DataTransfer();
+      newFiles.forEach(function (file) {
+        transfer.items.add(file);
+      });
+      imageInput.files = transfer.files;
+    }
+
+    function updateBannerButtons() {
+      preview.querySelectorAll('[data-image-action="banner"]').forEach(function (button) {
+        const selected = button.dataset.imageKey === bannerInput.value;
+        button.disabled = Boolean(bannerInput.value) && !selected;
+        button.setAttribute("aria-pressed", selected ? "true" : "false");
+        button.title = selected ? "Click to clear this banner selection" : "";
+        button.querySelector("[data-banner-icon]").textContent = selected ? "check_circle" : "panorama";
+        button.querySelector("[data-banner-label]").textContent = selected ? "Banner" : "Set banner";
+      });
+    }
+
+    function selectFirstAvailableBanner() {
+      const firstButton = preview.querySelector('[data-image-action="banner"]');
+      bannerInput.value = firstButton ? firstButton.dataset.imageKey : "";
+      updateBannerButtons();
+    }
+
+    function createImageCard(file, index) {
+      const key = "upload:" + index;
+      const column = document.createElement("div");
+      column.className = "col-6 col-md-4 col-xl-3";
+      column.dataset.imageCard = "";
+      column.dataset.imageKey = key;
+
+      const card = document.createElement("div");
+      card.className = "card h-100 event-image-card";
+      const image = document.createElement("img");
+      image.className = "card-img-top event-image-preview";
+      image.src = URL.createObjectURL(file);
+      image.alt = file.name;
+      previewUrls.push(image.src);
+      card.appendChild(image);
+
+      const actions = document.createElement("div");
+      actions.className = "event-image-actions";
+
+      const bannerButton = document.createElement("button");
+      bannerButton.type = "button";
+      bannerButton.className = "event-image-action event-image-banner";
+      bannerButton.dataset.imageAction = "banner";
+      bannerButton.dataset.imageKey = key;
+      bannerButton.setAttribute("aria-pressed", "false");
+      const bannerIcon = document.createElement("i");
+      bannerIcon.className = "material-icons-outlined";
+      bannerIcon.dataset.bannerIcon = "";
+      bannerIcon.setAttribute("aria-hidden", "true");
+      bannerIcon.textContent = "panorama";
+      bannerButton.appendChild(bannerIcon);
+      const bannerLabel = document.createElement("span");
+      bannerLabel.dataset.bannerLabel = "";
+      bannerLabel.textContent = "Set banner";
+      bannerButton.appendChild(bannerLabel);
+      actions.appendChild(bannerButton);
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "event-image-action event-image-delete";
+      deleteButton.dataset.imageAction = "delete";
+      deleteButton.dataset.imageKey = key;
+      deleteButton.setAttribute("aria-label", "Remove " + file.name);
+      deleteButton.title = "Delete photo";
+      const deleteIcon = document.createElement("i");
+      deleteIcon.className = "material-icons-outlined";
+      deleteIcon.setAttribute("aria-hidden", "true");
+      deleteIcon.textContent = "delete_outline";
+      deleteButton.appendChild(deleteIcon);
+      actions.appendChild(deleteButton);
+
+      card.appendChild(actions);
+      column.appendChild(card);
+      return column;
+    }
+
+    function renderNewImages() {
+      previewUrls.forEach(function (url) {
+        URL.revokeObjectURL(url);
+      });
+      previewUrls = [];
+      preview.querySelectorAll('[data-image-key^="upload:"]').forEach(function (card) {
+        card.remove();
+      });
+      newFiles.forEach(function (file, index) {
+        preview.appendChild(createImageCard(file, index));
+      });
+      updateBannerButtons();
+    }
+
+    imageInput.addEventListener("change", function () {
+      Array.from(imageInput.files).forEach(function (file) {
+        newFiles.push(file);
+      });
+      syncInputFiles();
+      renderNewImages();
+    });
+
+    preview.addEventListener("click", function (event) {
+      const button = event.target.closest("button[data-image-action]");
+      if (!button || button.disabled) {
+        return;
+      }
+
+      const key = button.dataset.imageKey;
+      if (button.dataset.imageAction === "banner") {
+        bannerInput.value = bannerInput.value === key ? "" : key;
+        updateBannerButtons();
+        return;
+      }
+
+      if (key.startsWith("upload:")) {
+        const removedIndex = Number(key.split(":")[1]);
+        const selectedBanner = bannerInput.value;
+        newFiles.splice(removedIndex, 1);
+        const deletedBanner = selectedBanner === key;
+        if (deletedBanner) {
+          bannerInput.value = "";
+        } else if (selectedBanner.startsWith("upload:")) {
+          const selectedIndex = Number(selectedBanner.split(":")[1]);
+          if (selectedIndex > removedIndex) {
+            bannerInput.value = "upload:" + (selectedIndex - 1);
+          }
+        }
+        syncInputFiles();
+        renderNewImages();
+        if (deletedBanner) {
+          selectFirstAvailableBanner();
+        }
+        return;
+      }
+
+      const deletion = document.createElement("input");
+      deletion.type = "hidden";
+      if (key === "featured") {
+        deletion.name = "delete-featured-image";
+        deletion.value = "1";
+      } else {
+        deletion.name = "delete-image";
+        deletion.value = key.split(":")[1];
+      }
+      deletions.appendChild(deletion);
+      const deletedBanner = bannerInput.value === key;
+      if (deletedBanner) {
+        bannerInput.value = "";
+      }
+      button.closest("[data-image-card]").remove();
+      if (deletedBanner) {
+        selectFirstAvailableBanner();
+      } else {
+        updateBannerButtons();
+      }
+    });
+
+    updateBannerButtons();
+  });
+</script>
+{% endblock extra_script %}

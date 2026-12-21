@@ -1,0 +1,197 @@
+{% extends 'frontend/partials/base.html' %}
+{% load static %}
+
+
+{% block extra_head %}
+<style>
+    .event-detail-header {
+        margin-bottom: 1.75rem;
+    }
+
+    .event-detail-type {
+        display: inline-flex;
+        align-items: center;
+        min-height: 28px;
+        padding: .3rem .7rem;
+        border-radius: 999px;
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .03em;
+        text-transform: uppercase;
+    }
+
+    .event-detail-title {
+        margin: .55rem 0 .75rem;
+        color: #242a30;
+        font-size: clamp(1.75rem, 3vw, 2.5rem);
+        font-weight: 700;
+        line-height: 1.15;
+    }
+
+    .event-detail-meta {
+        margin: 0;
+        color: #68727d;
+        font-size: .95rem;
+    }
+
+    .event-gallery-viewer {
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 2rem;
+        border-radius: .875rem;
+        background: #101318;
+        box-shadow: 0 1rem 2.5rem rgba(16, 19, 24, .16);
+    }
+
+    .event-gallery-main-image {
+        display: block;
+        width: 100%;
+        height: clamp(280px, 52vw, 620px);
+        object-fit: cover;
+    }
+
+    .event-gallery-thumbnails {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: flex;
+        gap: .625rem;
+        overflow-x: auto;
+        padding: 2.5rem 1rem .875rem;
+        background: linear-gradient(transparent, rgba(0, 0, 0, .78));
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, .7) transparent;
+    }
+
+    .event-gallery-thumbnail {
+        flex: 0 0 84px;
+        width: 84px;
+        height: 62px;
+        overflow: hidden;
+        padding: 0;
+        border: 2px solid rgba(255, 255, 255, .55);
+        border-radius: .5rem;
+        background: #20242a;
+        opacity: .78;
+        cursor: pointer;
+        transition: border-color .15s ease, opacity .15s ease, transform .15s ease;
+    }
+
+    .event-gallery-thumbnail img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .event-gallery-thumbnail:hover {
+        opacity: 1;
+        transform: translateY(-2px);
+    }
+
+    .event-gallery-thumbnail[aria-pressed="true"] {
+        border-color: #42d6a4;
+        opacity: 1;
+        box-shadow: 0 0 0 2px rgba(66, 214, 164, .35);
+    }
+
+    .event-gallery-thumbnail:focus-visible {
+        outline: 3px solid #fff;
+        outline-offset: 3px;
+    }
+
+    @media (max-width: 575.98px) {
+        .event-gallery-viewer {
+            margin-bottom: 1.5rem;
+        }
+
+        .event-gallery-main-image {
+            height: 280px;
+        }
+
+        .event-gallery-thumbnails {
+            gap: .5rem;
+            padding: 2rem .75rem .75rem;
+        }
+
+        .event-gallery-thumbnail {
+            flex-basis: 68px;
+            width: 68px;
+            height: 52px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero Section -->
+{% include 'frontend/partials/breadcrumbs.html' with title=object.title title_desc=object.location %}
+
+<div class="container gallery-container py-80">
+    <div class="event-detail-header">
+        <span class="event-detail-type {% if object.event_type == 'internal' %}bg-primary{% else %}bg-success{% endif %} text-white">
+            {{ object.get_event_type_display }} Event
+        </span>
+        <h1 class="event-detail-title">{{ object.title }}</h1>
+        <p class="event-detail-meta">
+            {% if object.location %}{{ object.location }} - {% endif %}{{ object.date|date:'d M Y' }}
+        </p>
+    </div>
+
+    {% if event_main_image %}
+    <div class="event-gallery-viewer">
+        <img id="event-gallery-main-image"
+             class="event-gallery-main-image"
+             src="{{ event_main_image.url }}"
+             alt="{{ object.title }}">
+        {% if event_gallery_thumbnails %}
+        <div class="event-gallery-thumbnails" role="group" aria-label="Event photos">
+            {% for item in event_gallery_thumbnails %}
+            <button type="button"
+                    class="event-gallery-thumbnail"
+                    data-event-gallery-thumbnail
+                    data-image-src="{{ item.image.url }}"
+                    data-image-alt="{{ object.title }} photo {{ forloop.counter }}"
+                    aria-label="Show photo {{ forloop.counter }}"
+                    aria-pressed="{% if item.is_main %}true{% else %}false{% endif %}">
+                <img src="{{ item.image.url }}" alt="">
+            </button>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="row mb-3">
+        <div class="col-lg-12">
+            <p>{{ object.description|safe }}</p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_script %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const mainImage = document.getElementById('event-gallery-main-image');
+        const thumbnails = document.querySelectorAll('[data-event-gallery-thumbnail]');
+
+        thumbnails.forEach(function (thumbnail) {
+            thumbnail.addEventListener('click', function () {
+                mainImage.src = thumbnail.dataset.imageSrc;
+                mainImage.alt = thumbnail.dataset.imageAlt;
+
+                thumbnails.forEach(function (item) {
+                    item.setAttribute('aria-pressed', item === thumbnail ? 'true' : 'false');
+                });
+            });
+        });
+    });
+</script>
+{% endblock %}

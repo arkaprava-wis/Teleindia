@@ -1,0 +1,53 @@
+{% extends 'core/list.html' %}
+
+
+{% block filter_area %}
+<form method="get" class="d-flex align-items-center gap-2 mb-0">
+    <label for="job-application-filter" class="text-nowrap">Filter by Job</label>
+    <select name="job" id="job-application-filter" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+        <option value="">All jobs</option>
+        {% for job in jobs %}
+        <option value="{{ job.pk }}" {% if selected_job and selected_job.pk == job.pk %}selected{% endif %}>{{ job.title }}</option>
+        {% endfor %}
+    </select>
+    <input type="hidden" name="show_record" value="{{ show_record }}">
+</form>
+{% if job_filter_error %}
+<span class="text-danger small">Invalid job filter. Choose a job or select All jobs.</span>
+{% endif %}
+{% endblock filter_area %}
+
+{% block sub_content %}
+
+<table class="table align-middle mb-0 table-striped">
+    <thead>
+        <tr>
+            <th class="col">SL</th>
+            <th class="col">Applied On</th>
+            <th class="col">Full Name</th>
+            <th class="col">Email</th>
+            <th class="col">Mobile Number</th>
+            <th class="col">Job Applied</th>
+            <th class="col">Interested</th>
+            <th class="col">Resume</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for object in objects %}
+        <tr>
+            <td>#{{ forloop.counter }}</td>
+            <td>{{ object.created_at }}</td>
+            <td>{{ object.full_name }}</td>
+            <td>{{ object.email_address }}</td>
+            <td>{{ object.phone_number }}</td>
+            <td>{{ object.job|default:'N/A' }}</td>
+            <td>{{ object.interest_area }}</td>
+            <td>
+                <a href="{{ object.resume.url }}" target="_blank">{{ object.resume.name }}</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock sub_content %}

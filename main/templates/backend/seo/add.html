@@ -1,0 +1,14 @@
+{% extends 'core/create.html' %}
+
+
+{% block sub_content %}
+
+<div class="row g-3">
+  <div class="col-12 col-lg-12">
+      <label class="form-label {% if form.file.field.required %}required{% endif %}" for="{{ form.file.id_for_label }}">{{ form.file.label }}</label>
+      {{ form.file }}
+      <p class="mt-2">{{ form.file.help_text }}</p>
+  </div>
+</div>
+    
+{% endblock sub_content %}

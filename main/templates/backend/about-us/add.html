@@ -1,0 +1,48 @@
+{% extends 'core/create.html' %}
+{% load static %}
+
+<!-- Extra Head -->
+{% block extra_head %}
+<script src="{% static 'ckeditor/ckeditor-init.js' %}"></script>
+<script src="{% static 'ckeditor/ckeditor/ckeditor.js' %}"></script>
+{% endblock extra_head %}
+
+{% block sub_content %}
+
+<div class="row g-3">
+  <div class="col-6 col-lg-6">
+      <label class="form-label {% if form.title.field.required %}required{% endif %}" for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+      {{ form.title }}
+  </div>
+  <div class="col-12 col-lg-12">
+    <label class="form-label {% if form.description.field.required %}required{% endif %}" for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+    {{ form.description }}
+  </div>
+  <div class="col-6 col-lg-6">
+      <label class="form-label {% if form.image.field.required %}required{% endif %}" for="{{ form.image.id_for_label }}">{{ form.image.label }}</label>
+      {{ form.image }}
+  </div>
+</div>
+<div class="row g-3 mt-3">
+  <div class="col-6 col-lg-6">
+    <label class="form-label {% if form.breadcrumb_title.field.required %}required{% endif %}" for="{{ form.breadcrumb_title.id_for_label }}">{{ form.breadcrumb_title.label }}</label>
+    {{ form.breadcrumb_title }}
+  </div>
+  <div class="col-6 col-lg-6">
+    <label class="form-label {% if form.breadcrumb_desc.field.required %}required{% endif %}" for="{{ form.breadcrumb_desc.id_for_label }}">{{ form.breadcrumb_desc.label }}</label>
+    {{ form.breadcrumb_desc }}
+  </div>
+</div>
+
+{% endblock sub_content %}
+
+{% block extra_script %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let contentField = document.querySelector('[data-field-id="id_description"]');
+    if (contentField) {
+      contentField.classList.add("d-flex");
+    }
+  });
+</script>
+{% endblock extra_script %}

@@ -1,0 +1,64 @@
+{% extends 'core/list.html' %}
+
+
+{% block button_area %}
+<div class="d-flex align-items-center gap-2 justify-content-lg-end">
+    <a class="btn btn-primary px-4" href="{% url 'banner_create' %}?type=video">
+        <i class="bi bi-plus-lg me-2"></i>
+        Add Video Banner
+    </a>
+    <a class="btn btn-primary px-4" href="{% url 'banner_create' %}?type=image">
+        <i class="bi bi-plus-lg me-2"></i>
+        Add Image Banner
+    </a>
+    <a class="btn btn-primary px-4" href="{% url 'banner_create' %}?type=feature">
+        <i class="bi bi-plus-lg me-2"></i>
+        Add Feature Banner
+    </a>
+</div>
+{% endblock button_area %}
+
+
+{% block sub_content %}
+
+<table class="table align-middle mb-0 table-striped">
+    <thead>
+        <tr>
+            <th>SL</th>
+            <th>Title</th>
+            <th>Banner Type</th>
+            <th>Status</th>
+            <th class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for object in objects %}
+        <tr>
+            <td>#{{ forloop.counter }}</td>
+            <td>{{ object.title }}</td>
+            <td>{{ object.get_type_display }}</td>
+            <td>
+                <div class="d-flex gap-2 align-items-center">
+                    <div class="card-lable bg-{% if object.is_active %}success{% else %}danger{% endif %} text-{% if object.is_active %}success{% else %}danger{% endif %} bg-opacity-10">
+                        <p class="text-{% if object.is_active %}success{% else %}danger{% endif %} mb-0">
+                            {% if object.is_active %}Active{% else %}In-Active{% endif %}
+                        </p>
+                    </div>
+                    <a href="{{ object.status_url }}" class="d-flex">
+                        <i class="material-icons-outlined text-{% if object.is_active %}danger{% else %}success{% endif %}">sync</i>
+                    </a>
+                </div>
+            </td>
+            <td>
+                <div class="d-flex justify-content-end gap-2">
+                    <!-- <a href="{{ object.detail_url }}" class="d-flex" target="_blank">View</a> -->
+                    <a href="{{ object.update_url }}" class="d-flex">Edit</a>
+                    <a href="{{ object.delete_url }}" class="d-flex text-danger">Delete</a>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock sub_content %}

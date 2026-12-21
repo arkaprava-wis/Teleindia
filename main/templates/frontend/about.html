@@ -1,0 +1,109 @@
+{% extends 'frontend/partials/base.html' %}
+{% load static custom_filters %}
+
+
+{% block extra_head %}
+{% endblock %}
+
+
+{% block content %}
+
+{% include 'frontend/partials/breadcrumbs.html' with title=about_us.breadcrumb_title|default:'About Us' title_desc=about_us.breadcrumb_desc|default:'We are a team of professionals dedicated to delivering top-notch solutions.' %}
+
+{% if about_us %}
+<!-- About Section -->
+<section class="container py-80">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+            <div class="about-us-sec">
+                <img src="{{ about_us.image.url }}" class="img-fluid rounded" alt="About Us">
+            </div>
+        </div>
+        <div class="col-lg-6 ps-lg-5">
+            <h2 class="common-heading text-start mb-3 mb-lg-4">{{ about_us.title }}</h2>
+            <p>{{ about_us.description|safe }}</p>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Our Mission & Vision -->
+<section class="vision-mission py-80">
+    <div class="container-fluid">
+        <div class="row">
+            {% for item in about_us_contents %}
+                {% if item.is_full %}
+                <div class="col-md-6 text-center px-3 px-lg-5 text-white">
+                    <i class="fas fa-{{ item.icon }} fa-3x text-white mb-3"></i>
+                    <h3>{{ item.title }}</h3>
+                    <p>{{ item.description }}</p>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% if our_teams %}
+<!-- Our Team -->
+<section class="container py-80">
+    <h2 class="text-center mb-3 mb-lg-4 pb-1 common-heading">Meet Our Team</h2>
+    <div class="row text-center g-3">
+        {% for team in our_teams %}
+        <div class="col-6 col-md-3">
+            <div class="team-member">
+                <img src="{% if team.image %}{{ team.image.url }}{% else %}https://img.freepik.com/free-photo/agree-hand-shake-business-concept_1194-617117.jpg{% endif %}" height="200" alt="{{ team.name }}">
+                <h5 class="mt-2">{{ team.name }}</h5>
+                <p class="text-muted">{{ team.position }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Why Choose Us -->
+<section class="mb-4">
+    <div class="container">
+        <div class="row g-4">
+            {% for item in about_us_contents %}
+                {% if not item.is_full %}
+                <!-- Card {{ forloop.counter }} -->
+                <div class="col-md-6">
+                    <div class="card custom-card p-3 p-lg-4 bg-blue text-white">
+                        <div class="card-body">
+                            <i class="fas fa-{{ item.icon }} card-icon"></i>
+                            <h3 class="card-title mt-2">{{ item.title }}</h3>
+                            <p class="card-text">{{ item.description|truncatechars:290 }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Our Sponsors Section -->
+<div class="py-5">
+    {% include 'frontend/partials/partners.html' %}
+</div>
+<!-- End Our Sponsors Section -->
+
+<!-- Call to Action Section -->
+{% include 'frontend/partials/touch_with_us.html' %}
+<!-- End Call to Action Section -->
+ 
+<!-- Testimonials Section -->
+{% include 'frontend/partials/testimonials.html' %}
+<!-- End Testimonials Section  -->
+
+<!-- start our Certificates  -->
+{% include 'frontend/partials/certificates.html' %}
+<!-- end our Certificates  -->
+
+{% endblock %}
+
+
+{% block extra_script %}
+{% endblock %}

@@ -1,0 +1,82 @@
+{% load static %}
+
+<footer class="footer">
+    <div class="container position-relative z-index-1 text-white">
+        <div class="row">
+            <!-- Left Side (Logo + Paragraph) -->
+            <div class="col-md-3 mb-3 mb-lg-0">
+                <img src="{% static 'assets/img/footer-logo.png' %}?v=20261218" alt="Teleindia" class="footer-logo">
+                <p>{{ about_datasamudra.content|default:'Datasamudra is your trusted partner for secure and scalable data solutions.' }}</p>
+            </div>
+
+            {% if footers %}
+            <!-- Center (Product, Resources, Company) -->
+            <div class="col-md-6 mb-3 mb-lg-0 d-flex justify-content-evenly flex-column flex-sm-row">
+                {% for footer in footers %}
+                <div>
+                    <h5>{{ footer.title }}</h5>
+                    {% if footer.children.all %}
+                    <ul>
+                        {% for child in footer.children.all %}
+                        <li>
+                            <a href="{% if child.link %}{{ child.link }}{% else %}javascript:;{% endif %}">{{ child.title }}</a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            {% if contact_us %}
+            <!-- Right Side (Contact Details) -->
+            <div class="col-md-3 mb-3 mb-lg-0">
+                <h5>Contact</h5>
+                <ul class="list-unstyled contact-info">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        {{ contact_us.address }}
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        {{ contact_us.phone_number }}
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        {{ contact_us.email_address }}
+                    </li>
+                    <li>
+                        <i class="fas fa-globe"></i>
+                        {{ contact_us.website_address|cut:'http://' }}
+                    </li>
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom d-flex justify-content-between align-items-center mt-0 mt-lg-4">
+            <div>
+                &copy; {% now 'Y' %} Datasamudra. All Rights Reserved.
+            </div>
+            <div class="social-icons">
+                {% if contact_us.facebook_url %}
+                <a href="{{ contact_us.facebook_url }}"><i class="fab fa-facebook-f"></i></a>
+                {% endif %}
+
+                {% if contact_us.twitter_url %}
+                <a href="{{ contact_us.twitter_url }}"><i class="fab fa-twitter"></i></a>
+                {% endif %}
+
+                {% if contact_us.linkedin_url %}
+                <a href="{{ contact_us.linkedin_url }}"><i class="fab fa-linkedin-in"></i></a>
+                {% endif %}
+
+                {% if contact_us.instagram_url %}
+                <a href="{{ contact_us.instagram_url }}"><i class="fab fa-instagram"></i></a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</footer>

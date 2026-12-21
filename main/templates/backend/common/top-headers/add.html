@@ -1,0 +1,21 @@
+{% extends 'core/create.html' %}
+
+
+{% block sub_content %}
+
+      <div class="row g-3">
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.title.field.required %}required{% endif %}" for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+            {{ form.title }}
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.url.field.required %}required{% endif %}" for="{{ form.url.id_for_label }}">{{ form.url.label }}</label>
+            {{ form.url }}
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.order.field.required %}required{% endif %}" for="{{ form.order.id_for_label }}">{{ form.order.label }}</label>
+            {{ form.order }}
+        </div>
+      </div>
+    
+{% endblock sub_content %}

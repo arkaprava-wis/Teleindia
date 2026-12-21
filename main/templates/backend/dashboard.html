@@ -1,0 +1,130 @@
+{% extends 'backend/base/base.html' %}
+
+
+{% block content %}
+
+<div class="row g-3">
+    <div class="col-3 col-lg-3">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">Data Centers</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <p class="mb-0">{{ data_centers_count|default:0 }} entries</p>
+                    <a href="{% url 'data_centers' %}">View All</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-3 col-lg-3">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">Services</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <p class="mb-0">{{ services_count|default:0 }} entries</p>
+                    <a href="{% url 'services' %}">View All</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-3 col-lg-3">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">Blogs</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <p class="mb-0">{{ blogs_count|default:0 }} entries</p>
+                    <a href="{% url 'blogs' %}">View All</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-3 col-lg-3">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">Offers</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <p class="mb-0">{{ offers_count|default:0 }} entries</p>
+                    <a href="{% url 'offers' %}">View All</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-3 col-lg-3">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">Enquiries</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <p class="mb-0">{{ enquiries_count|default:0 }} entries</p>
+                    <a href="{% url 'enquiries' %}">View All</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-3 col-lg-3">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">Jobs</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <p class="mb-0">{{ jobs_count|default:0 }} entries</p>
+                    <a href="{% url 'jobs' %}">View All</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-3 col-lg-3">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">Job Applications</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <p class="mb-0">{{ job_applications_count|default:0 }} entries</p>
+                    <a href="{% url 'job_applications' %}">View All</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-3 col-lg-3">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">Our Teams</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <p class="mb-0">{{ our_teams_count|default:0 }} entries</p>
+                    <a href="{% url 'our_teams' %}">View All</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-3 col-lg-3">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="card-title mb-0">SEO Meta File</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    {% if seo_meta_data %}
+                    <a href="{{ seo_meta_data.update_url }}">Upload File</a>
+                    <a href="{{ seo_meta_data.file.url }}" download>Download File</a>
+                    {% else %}
+                    <a href="{% url 'seo_meta_data_update_create' %}">Upload File</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

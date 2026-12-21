@@ -1,0 +1,87 @@
+{% extends 'frontend/partials/base.html' %}
+{% load static custom_filters %}
+
+
+{% block extra_head %}
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero Section -->
+{% include 'frontend/partials/breadcrumbs.html' with title=object.title title_desc='' %}
+
+
+<!-- Blog Details -->
+<div class="container my-5">
+    <div class="row">
+        <!-- Blog Content -->
+        <div class="col-lg-8">
+            <div class="blog-content">
+                <img src="{{ object.image.url }}" alt="Blog Image" class="w-100 object-fit-cover mb-4">
+                {{ object.content|safe }}
+                
+                <!-- Social Share -->
+                <div class="social-share mt-4">
+                    <h5>Share this post:</h5>
+                    <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" class="me-2 fs-5" target="_blank">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}&text={{ blog.title }}" class="me-2 fs-5" target="_blank">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}" class="me-2 fs-5" target="_blank">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="https://api.whatsapp.com/send?text={{ blog.title }} - {{ request.build_absolute_uri }}" class="me-2 fs-5" target="_blank">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-4">
+            <div class="sidebar">
+                <!-- Categories -->
+                <h4 class="fw-semibold fs-3 mb-2 mb-lg-3">Categories</h4>
+                <ul class="blog-category-list list-unstyled">
+                    {% for category in categories %}
+                    <li>
+                        <a href="javascript:;">{{ category }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                {% if blogs %}
+                <!-- Related Posts -->
+                <h4 class="mt-4 fw-semibold fs-3 mb-2 mb-lg-3">Related Posts</h4>
+                {% for blog in blogs %}
+                <!-- Related Post {{ forloop.counter }} -->
+                <div class="card mb-3 shadow-sm related-blog-item">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <img src="{{ blog.image.url }}" class="img-fluid rounded-start h-100" alt="Related Post {{ forloop.counter }}">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h6 class="card-title">
+                                    <a href="{{ blog.detail_url }}" class="fw-semibold">{{ blog.title }}</a>
+                                </h6>
+                                <p class="card-text text-muted">{{ blog.short_content }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block extra_script %}
+{% endblock %}

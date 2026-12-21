@@ -1,0 +1,75 @@
+{% extends 'core/list.html' %}
+
+
+{% block sub_content %}
+
+<table class="table align-middle mb-0 table-striped">
+    <thead>
+        <tr>
+            <th>SL</th>
+            <th>Job Title</th>
+            <th>Experience</th>
+            <th>Description</th>
+            <th>Position</th>
+            <th>Status</th>
+            <th class="text-center">Applications</th>
+            <th class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for object in objects %}
+        <tr>
+            <td>#{{ forloop.counter }}</td>
+            <td>
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <h6 class="mt-0">{{ object.title }}</h6>
+                        <p class="mb-0">{{ object.location }}</p>
+                    </div>
+                </div>
+            </td>
+            <td>{{ object.experience }} Years</td>
+            <td>{{ object.content }}</td>
+            <td>
+                <div class="d-flex gap-2 align-items-center">
+                    <div class="card-lable bg-{% if not object.is_closed %}success{% else %}danger{% endif %} text-{% if not object.is_closed %}success{% else %}danger{% endif %} bg-opacity-10">
+                        <p class="text-{% if not object.is_closed %}success{% else %}danger{% endif %} mb-0">
+                            {% if not object.is_closed %}Open{% else %}Closed{% endif %}
+                        </p>
+                    </div>
+                    <a href="{{ object.position_url }}" class="d-flex">
+                        <i class="material-icons-outlined text-{% if not object.is_closed %}danger{% else %}success{% endif %}">sync</i>
+                    </a>
+                </div>
+            </td>
+            <td>
+                <div class="d-flex gap-2 align-items-center">
+                    <div class="card-lable bg-{% if object.is_active %}success{% else %}danger{% endif %} text-{% if object.is_active %}success{% else %}danger{% endif %} bg-opacity-10">
+                        <p class="text-{% if object.is_active %}success{% else %}danger{% endif %} mb-0">
+                            {% if object.is_active %}Active{% else %}In-Active{% endif %}
+                        </p>
+                    </div>
+                    <a href="{{ object.status_url }}" class="d-flex">
+                        <i class="material-icons-outlined text-{% if object.is_active %}danger{% else %}success{% endif %}">sync</i>
+                    </a>
+                </div>
+            </td>
+            <td class="text-center">
+                <div class="d-flex align-items-center justify-content-center gap-2">
+                    <a href="{% url 'job_applications' %}?job={{ object.pk }}">View</a>
+                    <span class="application-count">{{ object.application_count }}</span>
+                </div>
+            </td>
+            <td>
+                <div class="d-flex justify-content-end gap-2">
+                    <!-- <a href="{{ object.detail_url }}" class="d-flex" target="_blank">View</a> -->
+                    <a href="{{ object.update_url }}" class="d-flex">Edit</a>
+                    <a href="{{ object.delete_url }}" class="d-flex text-danger">Delete</a>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock sub_content %}

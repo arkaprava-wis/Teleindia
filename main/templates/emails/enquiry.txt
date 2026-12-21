@@ -1,0 +1,13 @@
+Dear Team,
+
+We have received a new enquiry from {{ sender_name }} . Below are the details:
+
+Name: {{ sender_name }}
+Email: {{ sender_email }}
+Phone: {{ sender_phone }}
+{{ sender_message }}
+
+Please review the enquiry and respond accordingly. Let me know if you need any additional information.
+
+Best regards,
+Datasamudra

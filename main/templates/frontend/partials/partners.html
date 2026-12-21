@@ -1,0 +1,25 @@
+{% load static %}
+
+{% if partners %}
+<section class="our-sponsors bg-gradient-theme mb-3">
+    <div class="container py-5">
+        <!-- Section Heading -->
+        <div class="heading-wrap mb-3 mb-lg-4 text-center">
+            <h2 class="common-heading text-white" data-aos="fade-up">{{ section_client_say|default:'What Our Clients Say' }}</h2>
+        </div>
+
+        <!-- Swiper Sponsor Slider -->
+        <div class="swiper sponsorSwiper">
+            <div class="swiper-wrapper align-items-center">
+                {% for partner in partners %}
+                <div class="swiper-slide">
+                    <div class="sponsor-logo shadow">
+                        <img src="{{ partner.image.url }}" class="sponsor-logo" alt="{{ partner.title }}">
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}

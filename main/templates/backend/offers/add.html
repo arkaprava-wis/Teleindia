@@ -1,0 +1,37 @@
+{% extends 'core/create.html' %}
+
+
+{% block sub_content %}
+
+      <div class="row g-3">
+        <div class="col-6 col-lg-6">
+            <label class="form-label {% if form.title.field.required %}required{% endif %}" for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+            {{ form.title }}
+        </div>
+        <div class="col-6 col-lg-6">
+            <label class="form-label {% if form.code.field.required %}required{% endif %}" for="{{ form.code.id_for_label }}">{{ form.code.label }}</label>
+            {{ form.code }}
+        </div>
+        <div class="col-6 col-lg-6">
+            <label class="form-label {% if form.icon.field.required %}required{% endif %}" for="{{ form.icon.id_for_label }}">{{ form.icon.label }}</label>
+            {{ form.icon }}
+        </div>
+        <div class="col-6 col-lg-6">
+            <label class="form-label {% if form.service.field.required %}required{% endif %}" for="{{ form.service.id_for_label }}">{{ form.service.label }}</label>
+            {{ form.service }}
+        </div>
+        <div class="col-12 col-lg-12">
+            <label class="form-label {% if form.description.field.required %}required{% endif %}" for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+            {{ form.description }}
+        </div>
+        <div class="col-12 col-lg-12">
+            <label class="form-label {% if form.image.field.required %}required{% endif %}" for="{{ form.image.id_for_label }}">{{ form.image.label }}</label>
+            {{ form.image }}
+        </div>
+        <div class="col-12 col-lg-12">
+            <label class="form-label {% if form.is_popup.field.required %}required{% endif %}" for="{{ form.is_popup.id_for_label }}">{{ form.is_popup.label }}</label>
+            {{ form.is_popup }}
+        </div>
+      </div>
+    
+{% endblock sub_content %}

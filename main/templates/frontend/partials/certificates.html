@@ -1,0 +1,23 @@
+{% if certificates %}
+<section class="our-certificate position-relative">
+    <div class="container py-5 position-relative z-index-1">
+        <!-- Section Title -->
+        <div class="text-center mb-4">
+            <h2 class="common-heading" data-aos="zoom-out-right">{{ section_our_certificate|default:'Our Certificates' }}</h2>
+        </div>
+
+        <div class="swiper mySwiper" data-aos="zoom-out-left">
+            <div class="swiper-wrapper">
+                {% for item in certificates %}
+                <div class="swiper-slide certificate-item">
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}" style="object-fit: contain;">
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Pagination & Navigation Buttons -->
+            <div class="swiper-pagination position-relative mt-3"></div>
+        </div>
+    </div>
+</section>
+{% endif %}

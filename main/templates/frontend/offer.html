@@ -1,0 +1,40 @@
+{% extends 'frontend/partials/base.html' %}
+{% load static %}
+
+
+{% block extra_head %}
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero Section -->
+{% include 'frontend/partials/breadcrumbs.html' with title=about_offer.breadcrumb_title|default:'Offers' title_desc=about_offer.breadcrumb_desc|default:'' %}
+
+<div class="container py-80">
+    {% if offers %}
+    <div class="row">
+        <div class="col-12">
+            <h2 class="common-heading mb-3 mb-lg-4" data-aos="zoom-out-right">All Offers</h2>
+        </div>
+        {% for offer in offers %}
+        <div class="col-12 mb-3 col-md-4">
+            <div class="offer-card">
+                <i class="fas fa-{{ offer.icon }} offer-icon text-primary"></i>
+                <div class="offer-content text-dark">
+                    <h3>{{ offer.title }}</h3>
+                    <p>{{ offer.description }}. Use code: <span class="text-primary text-uppercase">{{ offer.code }}</span></p>
+                    <a href="javascript:;" class="btn btn-style-1 px-3 py-2 disabled">Claim Offer</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
+
+
+{% block extra_script %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'frontend/partials/base.html' %}
+{% load static %}
+
+
+{% block extra_head %}
+{% endblock %}
+
+
+{% block content %}
+
+<!-- Hero Section -->
+{% include 'frontend/partials/breadcrumbs.html' with title='404 Not Found' title_desc='' %}
+
+<div class="container py-80">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="common-heading mb-3 mb-lg-4" data-aos="zoom-out-right">Oops! The page you are looking for was not found.</h2>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+
+{% block extra_script %}
+{% endblock %}
