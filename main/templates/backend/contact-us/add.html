@@ -13,6 +13,10 @@
             {{ form.email_address }}
         </div>
         <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.global_presence.field.required %}required{% endif %}" for="{{ form.global_presence.id_for_label }}">{{ form.global_presence.label }}</label>
+            {{ form.global_presence }}
+        </div>
+        <div class="col-4 col-lg-4">
             <label class="form-label {% if form.website_address.field.required %}required{% endif %}" for="{{ form.website_address.id_for_label }}">{{ form.website_address.label }}</label>
             {{ form.website_address }}
         </div>

@@ -335,6 +335,10 @@ class WhyDatasamudra(BaseModel):
 class ContactUs(BaseModel):
     phone_number = models.CharField(max_length=50)
     email_address = models.EmailField(max_length=255)
+    global_presence = models.CharField(
+        max_length=255,
+        default='India · Singapore · UAE'
+    )
     address = models.CharField(max_length=255)
     website_address = models.URLField(null=True, blank=True)
     is_footer = models.BooleanField(default=False)

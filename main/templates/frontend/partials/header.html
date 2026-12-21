@@ -1,20 +1,25 @@
 {% load static %}
 
 <!-- Top Bar Section -->
- {% if top_headers %}
+{% if contact_us or top_headers %}
 <div class="container-fluid top-bar">
     <div class="container">
         <div class="row align-items-center">
             <!-- Left: Contact Info -->
             <div class="col-md-6 contact-info">
                 {% if contact_us %}
-                <i class="fas fa-phone"></i> <a href="tel:{{ contact_us.phone_number }}">{{ contact_us.phone_number }}</a>
+                {% if contact_us.global_presence %}
+                <i class="fas fa-globe"></i> <span>{{ contact_us.global_presence }}</span>
+                {% endif %}
                 <i class="fas fa-envelope ms-3"></i> <a href="mailto:{{ contact_us.email_address }}">{{ contact_us.email_address }}</a>
                 {% endif %}
             </div>
 
             <!-- Right: Quick Links -->
             <div class="col-md-6 top-links">
+                {% if contact_us %}
+                <i class="fas fa-phone"></i> <a href="tel:{{ contact_us.phone_number }}" class="me-3">{{ contact_us.phone_number }}</a>
+                {% endif %}
                 {% for item in top_headers %}
                     <a href="{% if item.url %}{{ item.url }}{% else %}javascript:;{% endif %}">{{ item.title }}</a>
                 {% endfor %}

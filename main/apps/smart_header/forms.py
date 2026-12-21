@@ -615,7 +615,7 @@ class ContactUsForm(forms.ModelForm):
     class Meta:
         model = ContactUs
         fields = (
-            'phone_number', 'email_address', 'address', 'website_address', 'is_footer',
+            'phone_number', 'email_address', 'global_presence', 'address', 'website_address', 'is_footer',
             'twitter_url', 'facebook_url', 'linkedin_url', 'instagram_url',
         )
 
@@ -624,6 +624,7 @@ class ContactUsForm(forms.ModelForm):
 
         self.fields['phone_number'].widget.attrs.update({'class': 'form-control'})
         self.fields['email_address'].widget.attrs.update({'class': 'form-control'})
+        self.fields['global_presence'].widget.attrs.update({'class': 'form-control'})
         self.fields['address'].widget.attrs.update({'class': 'form-control'})
         self.fields['website_address'].widget.attrs.update({'class': 'form-control'})
         self.fields['is_footer'].widget.attrs.update({'class': 'form-check'})
