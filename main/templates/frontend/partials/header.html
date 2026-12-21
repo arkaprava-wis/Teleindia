@@ -41,36 +41,7 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto align-items-center">
                 {% for header in headers %}
-                    {% if header.is_active and header.children.all and not header.children.first.children.all %}
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
-                            {{ header.title }}
-                            {% if header.children.all %}<i class="bi bi-caret-down-fill"></i>{% endif %}
-                        </a>
-                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                            {% for child in header.children.all %}
-                                {% if child.is_active %}
-                                <li>
-                                    {% if child.children.all %}
-                                    <a class="dropdown-item" href="{{ child.link|default:'javascript:;' }}">{{ child.title }}</a>
-                                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                        {% for subchild in child.children.all %}
-                                            {% if subchild.is_active %}
-                                            <li>
-                                                <a class="dropdown-item" href="{{ subchild.link|default:'javascript:;' }}">{{ subchild.title }}</a>
-                                            </li>
-                                            {% endif %}
-                                        {% endfor %}
-                                    </ul>
-                                    {% else %}
-                                    <a class="dropdown-item" href="{{ child.link|default:'javascript:;' }}">{{ child.title }}</a>
-                                    {% endif %}
-                                </li>
-                                {% endif %}
-                            {% endfor %}
-                        </ul>
-                    </li>
-                    {% elif header.is_active and header.children.all and header.children.first.children.all %}
+                    {% if header.is_active and header.children.all and header.menu_key == 'services' %}
                     <li class="nav-item dropdown ktm-mega-menu">
                         <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">{{ header.title }}</a>
                         <div class="dropdown-menu mega-menu p-3 p-lg-4">
@@ -78,23 +49,36 @@
                                 <div class="row">
                                     {% for child in header.children.all %}
                                         {% if child.is_active %}
-                                        <div class="col-12 col-sm-12 col-md-12 col-lg-4 mb-3">
-                                            <h2 class="fs-5 fw-semibold text-white border-bottom pb-2">{{ child.title }}</h2>
-                                            <ul class="mega-list list-unstyled">
-                                                {% for subchild in child.children.all %}
-                                                    {% if subchild.is_active %}
-                                                    <li>
-                                                        <a class="dropdown-item" href="{{ subchild.link|default:'javascript:;' }}">{{ subchild.title }}</a>
-                                                    </li>
-                                                    {% endif %}
-                                                {% endfor %}
-                                            </ul>
+                                        <div class="col-12 col-sm-6 col-lg-6 mb-3">
+                                            <a class="dropdown-item" href="{{ child.link|default:'javascript:;' }}">
+                                                <span class="d-block">{{ child.title }}</span>
+                                                {% if child.description %}<small class="d-block">{{ child.description }}</small>{% endif %}
+                                            </a>
                                         </div>
                                         {% endif %}
                                     {% endfor %}
                                 </div>
                             </div>
                         </div>
+                    </li>
+                    {% elif header.is_active and header.children.all %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="{{ header.link|default:'#' }}" data-bs-toggle="dropdown">
+                            {{ header.title }}
+                            <i class="bi bi-caret-down-fill"></i>
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            {% for child in header.children.all %}
+                                {% if child.is_active %}
+                                <li>
+                                    <a class="dropdown-item" href="{{ child.link|default:'javascript:;' }}">
+                                        {{ child.title }}
+                                        {% if child.description %}<small class="d-block">{{ child.description }}</small>{% endif %}
+                                    </a>
+                                </li>
+                                {% endif %}
+                            {% endfor %}
+                        </ul>
                     </li>
                     {% elif header.is_active %}
                     <li class="nav-item {% if header.is_animated %}btn-{% cycle 'offers' 'payment' %} btn-style-1{% endif %} py-1">

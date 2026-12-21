@@ -10,7 +10,10 @@
             <th>Title</th>
             <th>Url</th>
             <th>Parent</th>
-            <th>Is Animated?</th>
+            <th>Description</th>
+            <th>Menu Key</th>
+            <th>Order</th>
+            <th>CTA/Button?</th>
             <th>Status</th>
             <th class="text-end">Actions</th>
         </tr>
@@ -22,6 +25,9 @@
             <td>{{ object.title }}</td>
             <td>{{ object.link|default:'-' }}</td>
             <td>{{ object.parent|default:'N/A' }}</td>
+            <td>{{ object.description|default:'-' }}</td>
+            <td>{{ object.menu_key|default:'-' }}</td>
+            <td>{{ object.order }}</td>
             <td>{{ object.is_animated|yesno:'Yes,No' }}</td>
             <td>
                 <div class="d-flex gap-2 align-items-center">

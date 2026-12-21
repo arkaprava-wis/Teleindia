@@ -17,6 +17,20 @@
             {{ form.parent }}
         </div>
         <div class="col-4 col-lg-4">
+            <label class="form-label" for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
+            {{ form.description }}
+            <small class="text-muted">Use for dropdown child items only.</small>
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label" for="{{ form.menu_key.id_for_label }}">{{ form.menu_key.label }}</label>
+            {{ form.menu_key }}
+            <small class="text-muted">Generated automatically from the title.</small>
+        </div>
+        <div class="col-4 col-lg-4">
+            <label class="form-label {% if form.order.field.required %}required{% endif %}" for="{{ form.order.id_for_label }}">{{ form.order.label }}</label>
+            {{ form.order }}
+        </div>
+        <div class="col-4 col-lg-4">
             <label class="form-label {% if form.is_animated.field.required %}required{% endif %}" for="{{ form.is_animated.id_for_label }}">{{ form.is_animated.label }}</label>
             {{ form.is_animated }}
         </div>

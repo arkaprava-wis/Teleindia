@@ -162,16 +162,30 @@ class HeaderForm(forms.ModelForm):
 
     class Meta:
         model = Header
-        fields = ('title', 'parent', 'link', 'is_animated')
+        fields = ('title', 'parent', 'link', 'description', 'menu_key', 'order', 'is_animated')
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
         self.fields['title'].widget.attrs.update({'class':'form-control',})
         self.fields['link'].widget.attrs.update({'class':'form-control',})
+        self.fields['description'].widget.attrs.update({'class':'form-control',})
+        self.fields['menu_key'].disabled = True
+        self.fields['menu_key'].required = False
+        self.fields['order'].widget.attrs.update({'class':'form-control',})
         self.fields['parent'].widget.attrs.update({'class':'form-select',})
         self.fields['parent'].empty_label = 'Select'
+        self.fields['parent'].queryset = Header.objects.filter(parent__isnull=True)
+        if self.instance.pk:
+            self.fields['parent'].queryset = self.fields['parent'].queryset.exclude(pk=self.instance.pk)
         self.fields['is_animated'].widget.attrs.update({'class':'form-check',})
+
+    def clean(self):
+        cleaned_data = super().clean()
+        parent = cleaned_data.get('parent')
+        if parent and parent.parent_id:
+            self.add_error('parent', 'A dropdown child cannot be used as a parent.')
+        return cleaned_data
 
 
 class FooterForm(forms.ModelForm):

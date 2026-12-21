@@ -141,7 +141,21 @@ class Header(BaseModel):
         null=True
     )
     link = models.CharField(max_length=255, blank=True, null=True,)
-    is_animated = models.BooleanField(default=False, verbose_name='Is Button ?')
+    description = models.CharField(max_length=255, blank=True)
+    menu_key = models.SlugField(max_length=100, unique=True, blank=True)
+    order = models.PositiveIntegerField(default=0)
+    is_animated = models.BooleanField(default=False, verbose_name='CTA / Button')
+
+    def save(self, *args, **kwargs):
+        if not self.menu_key:
+            base_key = slugify(self.title) or f'header-{Header.objects.count() + 1}'
+            menu_key = base_key
+            suffix = 2
+            while Header.objects.filter(menu_key=menu_key).exclude(pk=self.pk).exists():
+                menu_key = f'{base_key}-{suffix}'
+                suffix += 1
+            self.menu_key = menu_key
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.title if not self.parent else f'{self.parent.title} => {self.title}'
@@ -149,7 +163,7 @@ class Header(BaseModel):
     class Meta(BaseModel.Meta):
         verbose_name = 'Header'
         verbose_name_plural = 'Headers'
-        ordering = ['parent__id', 'id']
+        ordering = ['parent__id', 'order', 'id']
         get_latest_by = 'id'
         unique_together = ('parent', 'link')
 
