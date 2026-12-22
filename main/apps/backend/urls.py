@@ -104,6 +104,11 @@ urlpatterns = [
     path('footers/<int:pk>/update/', FooterUpdateView.as_view(), name='footer_update'),
     path('footers/<int:pk>/delete/', FooterDeleteView.as_view(), name='footer_delete'),
     path('footers/<int:pk>/status/', FooterStatusView.as_view(), name='footer_status'),
+    path('footer-offices/', FooterOfficeLocationListView.as_view(), name='footer_offices'),
+    path('footer-offices/create/', FooterOfficeLocationCreateView.as_view(), name='footer_office_create'),
+    path('footer-offices/<int:pk>/update/', FooterOfficeLocationUpdateView.as_view(), name='footer_office_update'),
+    path('footer-offices/<int:pk>/delete/', FooterOfficeLocationDeleteView.as_view(), name='footer_office_delete'),
+    path('footer-offices/<int:pk>/status/', FooterOfficeLocationStatusView.as_view(), name='footer_office_status'),
     
     # Banners
     path('banners/', BannerListView.as_view(), name='banners'),

@@ -2,13 +2,14 @@
 
 
 {% block sub_content %}
-
 <table class="table align-middle mb-0 table-striped">
     <thead>
         <tr>
             <th>SL</th>
             <th>Title</th>
             <th>Url</th>
+            <th>Section</th>
+            <th>Order</th>
             <th>Parent</th>
             <th>Status</th>
             <th class="text-end">Actions</th>
@@ -20,6 +21,8 @@
             <td>#{{ forloop.counter }}</td>
             <td>{{ object.title }}</td>
             <td>{{ object.link|default:'-' }}</td>
+            <td>{{ object.section_key|default:'-' }}</td>
+            <td>{{ object.order }}</td>
             <td>{{ object.parent|default:'N/A' }}</td>
             <td>
                 <div class="d-flex gap-2 align-items-center">

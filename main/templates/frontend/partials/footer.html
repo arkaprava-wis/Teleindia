@@ -3,79 +3,67 @@
 <footer class="footer">
     <div class="container position-relative z-index-1 text-white">
         <div class="row">
-            <!-- Left Side (Logo + Paragraph) -->
             <div class="col-md-3 mb-3 mb-lg-0">
-                <img src="{% static 'assets/img/footer-logo.png' %}?v=20261218" alt="Teleindia" class="footer-logo">
-                <p>{{ about_datasamudra.content|default:'Datasamudra is your trusted partner for secure and scalable data solutions.' }}</p>
+                <img src="{% static 'assets/img/logo.png' %}?v=20261218" alt="Teleindia" class="footer-logo">
+                <p>{{ about_datasamudra.content|default:'' }}</p>
             </div>
 
             {% if footers %}
-            <!-- Center (Product, Resources, Company) -->
             <div class="col-md-6 mb-3 mb-lg-0 d-flex justify-content-evenly flex-column flex-sm-row">
                 {% for footer in footers %}
+                {% if footer.section_key == 'navigate' or footer.section_key == 'services' or not footer.section_key %}
                 <div>
                     <h5>{{ footer.title }}</h5>
                     {% if footer.children.all %}
                     <ul>
-                        {% for child in footer.children.all %}
-                        <li>
-                            <a href="{% if child.link %}{{ child.link }}{% else %}javascript:;{% endif %}">{{ child.title }}</a>
-                        </li>
+                        {% for child in footer.children.all|dictsort:"order" %}
+                        {% if child.is_active %}
+                        <li><a href="{{ child.link|default:'javascript:;' }}">{{ child.title }}</a></li>
+                        {% endif %}
                         {% endfor %}
                     </ul>
                     {% endif %}
                 </div>
+                {% endif %}
                 {% endfor %}
             </div>
             {% endif %}
 
-            {% if contact_us %}
-            <!-- Right Side (Contact Details) -->
+            {% if footer_offices %}
             <div class="col-md-3 mb-3 mb-lg-0">
-                <h5>Contact</h5>
-                <ul class="list-unstyled contact-info">
-                    <li>
-                        <i class="fas fa-map-marker-alt"></i>
-                        {{ contact_us.address }}
-                    </li>
-                    <li>
-                        <i class="fas fa-phone"></i>
-                        {{ contact_us.phone_number }}
-                    </li>
-                    <li>
-                        <i class="fas fa-envelope"></i>
-                        {{ contact_us.email_address }}
-                    </li>
-                    <li>
-                        <i class="fas fa-globe"></i>
-                        {{ contact_us.website_address|cut:'http://' }}
-                    </li>
-                </ul>
+                <h5>Global Presence</h5>
+                {% for office in footer_offices %}
+                <div class="mb-2">
+                    <strong>{{ office.region }}{% if office.office_type %} · {{ office.office_type }}{% endif %}</strong>
+                    <div>{{ office.location }}</div>
+                    {% if office.address %}<div>{{ office.address }}</div>{% endif %}
+                    {% if office.phone %}<div>{{ office.phone }}</div>{% endif %}
+                </div>
+                {% endfor %}
             </div>
             {% endif %}
         </div>
 
-        <!-- Footer Bottom -->
         <div class="footer-bottom d-flex justify-content-between align-items-center mt-0 mt-lg-4">
             <div>
-                &copy; {% now 'Y' %} Datasamudra. All Rights Reserved.
+                &copy; {% now 'Y' %} Teleindia Networks Private Limited. All rights reserved.
             </div>
-            <div class="social-icons">
-                {% if contact_us.facebook_url %}
-                <a href="{{ contact_us.facebook_url }}"><i class="fab fa-facebook-f"></i></a>
-                {% endif %}
-
-                {% if contact_us.twitter_url %}
-                <a href="{{ contact_us.twitter_url }}"><i class="fab fa-twitter"></i></a>
-                {% endif %}
-
-                {% if contact_us.linkedin_url %}
-                <a href="{{ contact_us.linkedin_url }}"><i class="fab fa-linkedin-in"></i></a>
-                {% endif %}
-
-                {% if contact_us.instagram_url %}
-                <a href="{{ contact_us.instagram_url }}"><i class="fab fa-instagram"></i></a>
-                {% endif %}
+            <div class="d-flex align-items-center gap-3">
+                <div>Maintained by <a href="https://webideasole.com/" target="_blank" rel="noopener noreferrer">Web Idea Solution LLP</a></div>
+                <div class="social-icons">
+                    {% if chat_with_us.number %}
+                    <a href="https://wa.me/{{ chat_with_us.number|cut:'+'|cut:' '|cut:'-' }}" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    {% endif %}
+                    {% if contact_us.email_address %}
+                    <a href="mailto:{{ contact_us.email_address }}" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    {% endif %}
+                    {% if contact_us.phone_number %}
+                    <a href="tel:{{ contact_us.phone_number }}" aria-label="Phone"><i class="fas fa-phone"></i></a>
+                    {% endif %}
+                    {% if contact_us.linkedin_url %}
+                    <a href="{{ contact_us.linkedin_url }}" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    {% endif %}
+                </div>
             </div>
         </div>
     </div>

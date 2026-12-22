@@ -2,7 +2,6 @@ from django.urls import reverse_lazy
 from django.db import transaction
 from django.db.models import Count
 from django.core.files.storage import default_storage
-
 from apps.core.views import BaseDetailView, BaseListView, BaseCreateView, BaseUpdateView, BaseStatusView, BaseDeleteView
 from apps.smart_header.models import *
 from apps.smart_header.forms import *
@@ -106,6 +105,38 @@ class FooterUpdateView(BaseUpdateView):
     model = Footer
     form_class = FooterForm
     success_url = reverse_lazy('footers')
+
+
+class FooterOfficeLocationListView(BaseListView):
+    template_name = 'backend/common/footers/offices_list.html'
+    model = FooterOfficeLocation
+    add_url = reverse_lazy('footer_office_create')
+
+
+class FooterOfficeLocationCreateView(BaseCreateView):
+    template_name = 'backend/common/footers/office_add.html'
+    model = FooterOfficeLocation
+    form_class = FooterOfficeLocationForm
+    success_url = reverse_lazy('footer_offices')
+
+
+class FooterOfficeLocationUpdateView(BaseUpdateView):
+    template_name = 'backend/common/footers/office_add.html'
+    model = FooterOfficeLocation
+    form_class = FooterOfficeLocationForm
+    success_url = reverse_lazy('footer_offices')
+
+
+class FooterOfficeLocationDeleteView(BaseDeleteView):
+    model = FooterOfficeLocation
+    success_url = reverse_lazy('footer_offices')
+
+
+class FooterOfficeLocationStatusView(BaseStatusView):
+    model = FooterOfficeLocation
+    success_url = reverse_lazy('footer_offices')
+
+
 
 
 class JobApplicationListView(BaseListView):

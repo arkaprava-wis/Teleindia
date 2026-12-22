@@ -1,0 +1,28 @@
+{% extends 'core/list.html' %}
+
+{% block sub_content %}
+<div class="d-flex gap-2 mb-3">
+    <a href="{% url 'footers' %}" class="btn btn-outline-primary">Footer menus</a>
+</div>
+<table class="table align-middle mb-0 table-striped">
+    <thead>
+        <tr><th>Region</th><th>Office type</th><th>Location</th><th>Phone</th><th>Order</th><th>Status</th><th class="text-end">Actions</th></tr>
+    </thead>
+    <tbody>
+        {% for object in objects %}
+        <tr>
+            <td>{{ object.region }}</td>
+            <td>{{ object.office_type }}</td>
+            <td>{{ object.location }}</td>
+            <td>{{ object.phone }}</td>
+            <td>{{ object.order }}</td>
+            <td>{{ object.is_active|yesno:"Active,Inactive" }}</td>
+            <td class="text-end">
+                <a href="{% url 'footer_office_update' object.pk %}">Edit</a>
+                <a href="{% url 'footer_office_delete' object.pk %}" class="text-danger">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock sub_content %}

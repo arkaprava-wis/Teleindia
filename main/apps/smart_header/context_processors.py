@@ -21,6 +21,7 @@ def smart_config(request):
     context['top_headers'] = TopHeader.objects.filter(is_active=True)
     context['headers'] = Header.objects.filter(is_active=True, parent=None)
     context['footers'] = Footer.objects.filter(is_active=True, parent=None)
+    context['footer_offices'] = FooterOfficeLocation.objects.filter(is_active=True).order_by('order', 'id')
     context['certificates'] = Certificate.objects.filter(is_active=True)
     context['partners'] = Partner.objects.filter(is_active=True)
     context['testimonials'] = Testimonial.objects.filter(is_active=True)

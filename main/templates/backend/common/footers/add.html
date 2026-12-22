@@ -4,17 +4,29 @@
 {% block sub_content %}
 
       <div class="row g-3">
-        <div class="col-4 col-lg-4">
+        <div class="col-md-4">
             <label class="form-label {% if form.title.field.required %}required{% endif %}" for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
             {{ form.title }}
         </div>
-        <div class="col-4 col-lg-4">
+        <div class="col-md-4">
             <label class="form-label {% if form.link.field.required %}required{% endif %}" for="{{ form.link.id_for_label }}">{{ form.link.label }}</label>
             {{ form.link }}
         </div>
-        <div class="col-4 col-lg-4">
+        <div class="col-md-4">
             <label class="form-label {% if form.parent.field.required %}required{% endif %}" for="{{ form.parent.id_for_label }}">{{ form.parent.label }}</label>
             {{ form.parent }}
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="{{ form.section_key.id_for_label }}">Section</label>
+            {{ form.section_key }}
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="{{ form.menu_key.id_for_label }}">Menu key</label>
+            {{ form.menu_key }}
+        </div>
+        <div class="col-md-4">
+            <label class="form-label" for="{{ form.order.id_for_label }}">Display order</label>
+            {{ form.order }}
         </div>
       </div>
     

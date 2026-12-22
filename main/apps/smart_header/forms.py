@@ -192,7 +192,7 @@ class FooterForm(forms.ModelForm):
 
     class Meta:
         model = Footer
-        fields = ('title', 'parent', 'link',)
+        fields = ('title', 'parent', 'link', 'section_key', 'menu_key', 'order',)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -201,6 +201,21 @@ class FooterForm(forms.ModelForm):
         self.fields['link'].widget.attrs.update({'class':'form-control',})
         self.fields['parent'].widget.attrs.update({'class':'form-select',})
         self.fields['parent'].empty_label = 'Select'
+        self.fields['section_key'].widget.attrs.update({'class':'form-select',})
+        self.fields['menu_key'].widget.attrs.update({'class':'form-control',})
+        self.fields['order'].widget.attrs.update({'class':'form-control',})
+
+
+class FooterOfficeLocationForm(forms.ModelForm):
+
+    class Meta:
+        model = FooterOfficeLocation
+        fields = ('region', 'office_type', 'location', 'address', 'phone', 'link', 'order',)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs.update({'class': 'form-control'})
 
 
 class BlogCategoryForm(forms.ModelForm):

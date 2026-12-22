@@ -190,6 +190,14 @@ class Footer(BaseModel):
         null=True
     )
     link = models.CharField(max_length=255, blank=True, null=True)
+    section_key = models.CharField(
+        max_length=20,
+        choices=(('navigate', 'Navigate'), ('services', 'Services')),
+        blank=True,
+        null=True,
+    )
+    menu_key = models.CharField(max_length=100, blank=True, null=True, unique=True)
+    order = models.PositiveIntegerField(default=0)
 
     def __str__(self):
         return self.title if not self.parent else f'{self.parent.title} => {self.title}'
@@ -197,7 +205,7 @@ class Footer(BaseModel):
     class Meta(BaseModel.Meta):
         verbose_name = 'Footer'
         verbose_name_plural = 'Footers'
-        ordering = ['parent__id', 'id']
+        ordering = ['parent__id', 'order', 'id']
         get_latest_by = 'id'
         unique_together = ('parent', 'link')
 
@@ -212,6 +220,26 @@ class Footer(BaseModel):
     @property
     def status_url(self):
         return reverse_lazy('footer_status', kwargs={'pk': self.pk})
+
+
+class FooterOfficeLocation(BaseModel):
+    region = models.CharField(max_length=100)
+    office_type = models.CharField(max_length=100)
+    location = models.CharField(max_length=255)
+    address = models.CharField(max_length=255, blank=True, null=True)
+    phone = models.CharField(max_length=50)
+    link = models.URLField(blank=True, null=True)
+    order = models.PositiveIntegerField(default=0)
+
+    def __str__(self):
+        return f'{self.region} - {self.office_type}'
+
+    class Meta(BaseModel.Meta):
+        verbose_name = 'Footer Office Location'
+        verbose_name_plural = 'Footer Office Locations'
+        ordering = ('order', 'id')
+
+
 
 
 class DataCenterService(BaseModel):
@@ -1420,7 +1448,7 @@ class SeoMetaData(BaseModel):
     
 
 class ChatWithUs(BaseModel):
-    number = models.IntegerField(verbose_name='Whatsapp Number')
+    number = models.CharField(max_length=50, verbose_name='Whatsapp Number')
 
     def __str__(self):
         return f'{self.number}'
