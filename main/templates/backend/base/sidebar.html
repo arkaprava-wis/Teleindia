@@ -15,6 +15,49 @@
     line-height: 1.4;
     letter-spacing: 0.3px;
   }
+  .homepage-new > a {
+    background: rgba(68, 182, 73, 0.14);
+    border-left: 3px solid #44b649;
+  }
+  .homepage-reuse > a {
+    background: rgba(255, 193, 7, 0.16);
+    border-left: 3px solid #ffc107;
+  }
+  .homepage-new-badge,
+  .homepage-reuse-badge {
+    margin-left: auto;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .homepage-new-badge {
+    background: #44b649;
+    color: #fff;
+  }
+  .homepage-reuse-badge {
+    background: #ffc107;
+    color: #332800;
+  }
+  .legacy-disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+  .legacy-disabled > .legacy-disabled-link {
+    display: flex;
+    align-items: center;
+    padding: 6px 16px;
+    color: #5f5f5f;
+  }
+  .legacy-disabled > .legacy-disabled-link .menu-title {
+    margin-left: 10px;
+  }
+  .homepage-new.current > a,
+  .homepage-reuse.current > a,
+  .teleindia-aligned.current > a {
+    box-shadow: inset 0 0 0 2px #0d6efd, 0 0 0 1px rgba(13, 110, 253, 0.25);
+  }
 </style>
 <aside class="sidebar-wrapper" data-simplebar="true">
     <div class="sidebar-header">
@@ -58,6 +101,20 @@
               <div class="menu-title">Partners Enquiries</div>
             </a>
           </li>
+          <li class="menu-label">Homepage Management</li>
+          <li class="homepage-new{% if request.resolver_match.url_name == 'homepage_settings' or request.resolver_match.url_name == 'homepage_settings_create' or request.resolver_match.url_name == 'homepage_settings_update' %} current{% endif %}"><a href="{% url 'homepage_settings' %}"><div class="parent-icon"><i class="material-icons-outlined">payments</i></div><div class="menu-title">Homepage Settings</div><span class="homepage-new-badge">New</span></a></li>
+          <li class="homepage-reuse{% if request.resolver_match.url_name == 'banners' or request.resolver_match.url_name == 'banner_create' or request.resolver_match.url_name == 'banner_update' %} current{% endif %}"><a href="{% url 'banners' %}"><div class="parent-icon"><i class="material-icons-outlined">payments</i></div><div class="menu-title">Banners</div><span class="homepage-reuse-badge">Reuse</span></a></li>
+          <li class="homepage-new{% if request.resolver_match.url_name == 'homepage_section_create_for' and request.resolver_match.kwargs.section == 'core_capabilities' %} current{% endif %}"><a href="{% url 'homepage_section_create_for' 'core_capabilities' %}"><div class="parent-icon"><i class="material-icons-outlined">payments</i></div><div class="menu-title">Core Capabilities</div><span class="homepage-new-badge">New</span></a></li>
+          <li class="homepage-reuse{% if request.resolver_match.url_name == 'services' or request.resolver_match.url_name == 'service_create' or request.resolver_match.url_name == 'service_update' %} current{% endif %}"><a href="{% url 'services' %}"><div class="parent-icon"><i class="material-icons-outlined">payments</i></div><div class="menu-title">Solutions &amp; Services</div><span class="homepage-reuse-badge">Reuse</span></a></li>
+          <li class="homepage-reuse{% if request.resolver_match.url_name == 'homepage_section_create_for' and request.resolver_match.kwargs.section == 'company_profile' %} current{% endif %}"><a href="{% url 'homepage_section_create_for' 'company_profile' %}"><div class="parent-icon"><i class="material-icons-outlined">payments</i></div><div class="menu-title">Company Profile</div><span class="homepage-reuse-badge">Reuse</span></a></li>
+          <li class="homepage-new{% if request.resolver_match.url_name == 'homepage_section_create_for' and request.resolver_match.kwargs.section == 'timeline' %} current{% endif %}"><a href="{% url 'homepage_section_create_for' 'timeline' %}"><div class="parent-icon"><i class="material-icons-outlined">payments</i></div><div class="menu-title">Company Timeline</div><span class="homepage-new-badge">New</span></a></li>
+          <li class="homepage-new{% if request.resolver_match.url_name == 'homepage_section_create_for' and request.resolver_match.kwargs.section == 'why_choose_us' %} current{% endif %}"><a href="{% url 'homepage_section_create_for' 'why_choose_us' %}"><div class="parent-icon"><i class="material-icons-outlined">payments</i></div><div class="menu-title">Why Choose Us</div><span class="homepage-new-badge">New</span></a></li>
+          <li class="homepage-new{% if request.resolver_match.url_name == 'homepage_section_create_for' and request.resolver_match.kwargs.section == 'vision_mission' %} current{% endif %}"><a href="{% url 'homepage_section_create_for' 'vision_mission' %}"><div class="parent-icon"><i class="material-icons-outlined">payments</i></div><div class="menu-title">Vision &amp; Mission</div><span class="homepage-new-badge">New</span></a></li>
+          <li class="homepage-new{% if request.resolver_match.url_name == 'homepage_section_create_for' and request.resolver_match.kwargs.section == 'industries' %} current{% endif %}"><a href="{% url 'homepage_section_create_for' 'industries' %}"><div class="parent-icon"><i class="material-icons-outlined">payments</i></div><div class="menu-title">Industries</div><span class="homepage-new-badge">New</span></a></li>
+          <li class="homepage-new{% if request.resolver_match.url_name == 'homepage_section_create_for' and request.resolver_match.kwargs.section == 'featured_projects' %} current{% endif %}"><a href="{% url 'homepage_section_create_for' 'featured_projects' %}"><div class="parent-icon"><i class="material-icons-outlined">payments</i></div><div class="menu-title">Featured Projects</div><span class="homepage-new-badge">New</span></a></li>
+          <li class="homepage-reuse{% if request.resolver_match.url_name == 'partners' or request.resolver_match.url_name == 'partner_create' or request.resolver_match.url_name == 'partner_update' %} current{% endif %}"><a href="{% url 'partners' %}"><div class="parent-icon"><i class="material-icons-outlined">payments</i></div><div class="menu-title">Clients / Partners</div><span class="homepage-reuse-badge">Reuse</span></a></li>
+          <li class="homepage-reuse{% if request.resolver_match.url_name == 'homepage_section_create_for' and request.resolver_match.kwargs.section == 'insights' %} current{% endif %}"><a href="{% url 'homepage_section_create_for' 'insights' %}"><div class="parent-icon"><i class="material-icons-outlined">payments</i></div><div class="menu-title">News &amp; Insights</div><span class="homepage-reuse-badge">Reuse</span></a></li>
+          <li class="homepage-new{% if request.resolver_match.url_name == 'homepage_section_create_for' and request.resolver_match.kwargs.section == 'contact_cta' %} current{% endif %}"><a href="{% url 'homepage_section_create_for' 'contact_cta' %}"><div class="parent-icon"><i class="material-icons-outlined">payments</i></div><div class="menu-title">Contact CTA</div><span class="homepage-new-badge">New</span></a></li>
           <li>
             <a href="{% url 'faq_list' %}">
               <div class="parent-icon">
@@ -114,15 +171,6 @@
                 <i class="material-icons-outlined">payments</i>
               </div>
               <div class="menu-title">Terms & Conditions</div>
-            </a>
-          </li>
-          <li class="teleindia-aligned">
-            <a href="{% url 'chat_with_us' %}">
-              <div class="parent-icon">
-                <i class="material-icons-outlined">payments</i>
-              </div>
-              <div class="menu-title">Chat With Us</div>
-              <span class="teleindia-aligned-badge">Aligned</span>
             </a>
           </li>
           <li class="menu-label">About Page</li>
@@ -325,6 +373,42 @@
               <div class="menu-title">Work With Us</div>
             </a>
           </li>
+          <li class="menu-label">Global Website Management</li>
+          <li class="teleindia-aligned{% if request.resolver_match.url_name == 'top_headers' or request.resolver_match.url_name == 'top_header_create' or request.resolver_match.url_name == 'top_header_update' or request.resolver_match.url_name == 'top_header_delete' or request.resolver_match.url_name == 'top_header_status' %} current{% endif %}">
+            <a href="{% url 'top_headers' %}">
+              <div class="parent-icon"><i class="material-icons-outlined">payments</i></div>
+              <div class="menu-title">Top Header</div>
+              <span class="teleindia-aligned-badge">Aligned</span>
+            </a>
+          </li>
+          <li class="teleindia-aligned{% if request.resolver_match.url_name == 'headers' or request.resolver_match.url_name == 'header_create' or request.resolver_match.url_name == 'header_update' %} current{% endif %}">
+            <a href="{% url 'headers' %}">
+              <div class="parent-icon"><i class="material-icons-outlined">payments</i></div>
+              <div class="menu-title">Header</div>
+              <span class="teleindia-aligned-badge">Aligned</span>
+            </a>
+          </li>
+          <li class="teleindia-aligned{% if request.resolver_match.url_name == 'footers' or request.resolver_match.url_name == 'footer_create' or request.resolver_match.url_name == 'footer_update' %} current{% endif %}">
+            <a href="{% url 'footers' %}">
+              <div class="parent-icon"><i class="material-icons-outlined">payments</i></div>
+              <div class="menu-title">Footer</div>
+              <span class="teleindia-aligned-badge">Aligned</span>
+            </a>
+          </li>
+          <li class="teleindia-aligned{% if request.resolver_match.url_name == 'footer_offices' or request.resolver_match.url_name == 'footer_office_create' or request.resolver_match.url_name == 'footer_office_update' %} current{% endif %}">
+            <a href="{% url 'footer_offices' %}">
+              <div class="parent-icon"><i class="material-icons-outlined">payments</i></div>
+              <div class="menu-title">Global Presence Office</div>
+              <span class="teleindia-aligned-badge">Aligned</span>
+            </a>
+          </li>
+          <li class="teleindia-aligned{% if request.resolver_match.url_name == 'chat_with_us' or request.resolver_match.url_name == 'chat_with_us_create' or request.resolver_match.url_name == 'chat_with_us_update' %} current{% endif %}">
+            <a href="{% url 'chat_with_us' %}">
+              <div class="parent-icon"><i class="material-icons-outlined">payments</i></div>
+              <div class="menu-title">Chat With Us</div>
+              <span class="teleindia-aligned-badge">Aligned</span>
+            </a>
+          </li>
           <li class="menu-label">Common Things</li>
           <li class="teleindia-aligned">
             <a href="{% url 'contact_uss' %}">
@@ -376,50 +460,14 @@
               <div class="menu-title">Why Us</div>
             </a>
           </li>
-          <li class="teleindia-aligned">
-            <a href="{% url 'top_headers' %}">
-              <div class="parent-icon">
-                <i class="material-icons-outlined">payments</i>
-              </div>
-              <div class="menu-title">Top Header</div>
-              <span class="teleindia-aligned-badge">Aligned</span>
-            </a>
-          </li>
-          <li class="teleindia-aligned">
-            <a href="{% url 'headers' %}">
-              <div class="parent-icon">
-                <i class="material-icons-outlined">payments</i>
-              </div>
-              <div class="menu-title">Header</div>
-              <span class="teleindia-aligned-badge">Aligned</span>
-            </a>
-          </li>
-          <li class="teleindia-aligned">
-            <a href="{% url 'footers' %}">
-              <div class="parent-icon">
-                <i class="material-icons-outlined">payments</i>
-              </div>
-              <div class="menu-title">Footer</div>
-              <span class="teleindia-aligned-badge">Aligned</span>
-            </a>
-          </li>
-          <li class="teleindia-aligned">
-            <a href="{% url 'footer_offices' %}">
-              <div class="parent-icon">
-                <i class="material-icons-outlined">payments</i>
-              </div>
-              <div class="menu-title">Global Presence Office</div>
-              <span class="teleindia-aligned-badge">Aligned</span>
-            </a>
-          </li>
           <li class="menu-label">Index Page</li>
-          <li>
-            <a href="{% url 'banners' %}">
+          <li class="legacy-disabled" aria-disabled="true">
+            <div class="legacy-disabled-link">
               <div class="parent-icon">
                 <i class="material-icons-outlined">payments</i>
               </div>
               <div class="menu-title">Banners</div>
-            </a>
+            </div>
           </li>
           <li>
             <a href="{% url 'data_center_services' %}">

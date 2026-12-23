@@ -144,9 +144,84 @@ $(function () {
   /* menu active */
 
   $(function () {
-    for (var e = window.location, o = $(".metismenu li a").filter(function () {
-      return this.href == e
-    }).addClass("").parent().addClass("mm-active"); o.is("li");) o = o.parent("").addClass("mm-show").parent("").addClass("mm-active")
+    function setActiveSidebarLink(link) {
+      $(".metismenu li").removeClass("mm-active mm-show current");
+      var activeItem = $(link).parent("li").addClass("mm-active current");
+      var parent = activeItem;
+      while (parent.is("li")) {
+        parent = parent.parent("ul").parent("li").addClass("mm-active mm-show");
+      }
+      activeItem[0].scrollIntoView({block: "nearest"});
+    }
+
+    function loadDashboardPage(url, addHistory) {
+      fetch(url, {headers: {"X-Requested-With": "XMLHttpRequest"}})
+        .then(function (response) {
+          if (!response.ok) throw new Error("Dashboard page failed to load");
+          return response.text();
+        })
+        .then(function (html) {
+          var parsed = new DOMParser().parseFromString(html, "text/html");
+          var newContent = parsed.querySelector(".main-content");
+          var currentContent = document.querySelector(".main-content");
+          if (!newContent || !currentContent) {
+            window.location.href = url;
+            return;
+          }
+          currentContent.innerHTML = newContent.innerHTML;
+          if (addHistory) history.pushState({dashboardSpa: true}, "", url);
+          document.title = parsed.title || document.title;
+          window.scrollTo(0, 0);
+        })
+        .catch(function () {
+          window.location.href = url;
+        });
+    }
+
+    $(".metismenu li a").on("click", function (event) {
+      var link = this;
+      var url = new URL(link.href, window.location.origin);
+      if (url.origin !== window.location.origin || url.pathname.indexOf("/backend/") !== 0) return;
+      event.preventDefault();
+      setActiveSidebarLink(link);
+      localStorage.setItem("teleindia-active-sidebar-link", link.href);
+      loadDashboardPage(url.href, true);
+    });
+
+    var savedSidebarLink = localStorage.getItem("teleindia-active-sidebar-link");
+
+    var currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+    var bestMatch = null;
+    var bestLength = -1;
+
+    $(".metismenu li a").each(function () {
+      var link = new URL(this.href, window.location.origin);
+      var linkPath = link.pathname.replace(/\/+$/, "") || "/";
+      if (linkPath === "/" || currentPath === "/" || currentPath.indexOf(linkPath) !== 0) return;
+
+      var boundary = currentPath.length === linkPath.length || currentPath.charAt(linkPath.length) === "/";
+      if (boundary && linkPath.length > bestLength) {
+        bestMatch = this;
+        bestLength = linkPath.length;
+      }
+    });
+
+    if (!bestMatch && savedSidebarLink) {
+      $(".metismenu li a").each(function () {
+        if (this.href === savedSidebarLink) bestMatch = this;
+      });
+    }
+
+    if (bestMatch) {
+      setActiveSidebarLink(bestMatch);
+    } else {
+      var templateCurrent = $(".metismenu li.current").first();
+      if (templateCurrent.length) templateCurrent[0].scrollIntoView({block: "nearest"});
+    }
+
+    window.addEventListener("popstate", function () {
+      loadDashboardPage(window.location.href, false);
+    });
   });
 
 

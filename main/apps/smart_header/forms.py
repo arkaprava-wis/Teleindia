@@ -218,6 +218,102 @@ class FooterOfficeLocationForm(forms.ModelForm):
             field.widget.attrs.update({'class': 'form-control'})
 
 
+class HomepageSettingsForm(forms.ModelForm):
+    class Meta:
+        model = HomepageSettings
+        fields = ('page_name', 'page_title', 'meta_title', 'meta_description', 'og_image', 'canonical_url', 'is_published')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs.update({'class': 'form-control'})
+
+
+class HomepageSectionForm(forms.ModelForm):
+    class Meta:
+        model = HomepageSection
+        fields = (
+            'section_key', 'eyebrow', 'heading', 'subheading', 'description', 'supporting_text',
+            'image', 'image_alt', 'primary_cta_text', 'primary_cta_url',
+            'secondary_cta_text', 'secondary_cta_url', 'is_active',
+        )
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            if field == self.fields.get('is_active'):
+                field.widget.attrs.update({'class': 'form-check-input'})
+            else:
+                field.widget.attrs.update({'class': 'form-control'})
+        if 'section_key' in self.fields:
+            self.fields['section_key'].widget = forms.HiddenInput()
+
+
+class CoreCapabilitiesSectionForm(HomepageSectionForm):
+    class Meta(HomepageSectionForm.Meta):
+        fields = ('section_key', 'heading', 'subheading', 'description', 'primary_cta_text', 'primary_cta_url', 'is_active')
+        labels = {'heading': 'Core Capabilities heading', 'subheading': 'Core Capabilities subheading', 'description': 'Core Capabilities description'}
+
+
+class CompanyProfileSectionForm(HomepageSectionForm):
+    class Meta(HomepageSectionForm.Meta):
+        fields = ('section_key', 'heading', 'description', 'supporting_text', 'image', 'image_alt', 'primary_cta_text', 'primary_cta_url', 'is_active')
+        labels = {'heading': 'Who We Are heading', 'description': 'Who We Are paragraph 1', 'supporting_text': 'Who We Are paragraph 2'}
+
+
+class TimelineSectionForm(HomepageSectionForm):
+    class Meta(HomepageSectionForm.Meta):
+        fields = ('section_key', 'heading', 'description', 'supporting_text', 'is_active')
+        labels = {'heading': 'Company Timeline heading', 'description': 'Timeline introduction', 'supporting_text': 'Timeline supporting text'}
+
+
+class WhyChooseUsSectionForm(HomepageSectionForm):
+    class Meta(HomepageSectionForm.Meta):
+        fields = ('section_key', 'heading', 'description', 'primary_cta_text', 'primary_cta_url', 'is_active')
+        labels = {'heading': 'Why Choose Us heading', 'description': 'Why Choose Us introduction', 'primary_cta_text': 'Why Choose Us CTA label'}
+
+
+class VisionMissionSectionForm(HomepageSectionForm):
+    class Meta(HomepageSectionForm.Meta):
+        fields = ('section_key', 'heading', 'vision_heading', 'vision_description', 'mission_heading', 'mission_description', 'is_active')
+        labels = {'heading': 'Vision & Mission section heading'}
+
+
+class IndustriesSectionForm(HomepageSectionForm):
+    class Meta(HomepageSectionForm.Meta):
+        fields = ('section_key', 'heading', 'description', 'primary_cta_text', 'primary_cta_url', 'is_active')
+        labels = {'heading': 'Industries section heading', 'description': 'Industries section description'}
+
+
+class FeaturedProjectsSectionForm(HomepageSectionForm):
+    class Meta(HomepageSectionForm.Meta):
+        fields = ('section_key', 'heading', 'description', 'supporting_text', 'primary_cta_text', 'primary_cta_url', 'secondary_cta_text', 'secondary_cta_url', 'is_active')
+        labels = {'heading': 'Featured Projects heading'}
+
+
+class InsightsSectionForm(HomepageSectionForm):
+    class Meta(HomepageSectionForm.Meta):
+        fields = ('section_key', 'heading', 'description', 'primary_cta_text', 'primary_cta_url', 'is_active')
+        labels = {'heading': 'News & Insights heading', 'description': 'News & Insights introduction'}
+
+
+class ContactCTASectionForm(HomepageSectionForm):
+    class Meta(HomepageSectionForm.Meta):
+        fields = ('section_key', 'eyebrow', 'heading', 'description', 'image', 'image_alt', 'primary_cta_text', 'primary_cta_url', 'is_active')
+        labels = {'eyebrow': 'Contact CTA eyebrow', 'heading': 'Contact CTA heading', 'description': 'Contact CTA description'}
+
+
+class HomepageItemForm(forms.ModelForm):
+    class Meta:
+        model = HomepageItem
+        fields = ('section', 'title', 'subtitle', 'description', 'image', 'icon', 'url', 'date_label', 'order', 'is_active')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs.update({'class': 'form-control'})
+
+
 class BlogCategoryForm(forms.ModelForm):
 
     class Meta:
@@ -276,6 +372,15 @@ class BannerForm(forms.ModelForm):
         self.fields['button2_text'].widget.attrs.update({'class': 'form-control'})
         self.fields['button2_url'].widget.attrs.update({'class': 'form-control'})
         self.fields['order'].widget.attrs.update({'class': 'form-control'})
+        self.fields['title'].label = 'Hero heading'
+        self.fields['subtitle'].label = 'Hero subheading'
+        self.fields['content'].label = 'Hero supporting text'
+        self.fields['video'].label = 'Hero background video'
+        self.fields['button1_text'].label = 'Primary CTA text'
+        self.fields['button1_url'].label = 'Primary CTA URL'
+        self.fields['button2_text'].label = 'Secondary CTA text'
+        self.fields['button2_url'].label = 'Secondary CTA URL'
+        self.fields['order'].label = 'Slide order'
 
         if banner_type is None and self.instance:
             del self.fields['type']
@@ -301,6 +406,11 @@ class BannerForm(forms.ModelForm):
             del self.fields['button2_url']
             self.fields['image'].required=True
             self.fields['subtitle'].required=True
+
+    def clean(self):
+        cleaned_data = super().clean()
+        cleaned_data['type'] = Banner.Category.VIDEO
+        return cleaned_data
 
 
 class DataCenterServiceForm(forms.ModelForm):    

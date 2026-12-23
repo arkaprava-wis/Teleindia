@@ -240,6 +240,82 @@ class FooterOfficeLocation(BaseModel):
         ordering = ('order', 'id')
 
 
+class HomepageSettings(BaseModel):
+    page_name = models.CharField(max_length=255, default='Home')
+    page_title = models.CharField(max_length=255)
+    meta_title = models.CharField(max_length=255, blank=True, null=True)
+    meta_description = models.TextField(blank=True, null=True)
+    og_image = models.ImageField(upload_to='homepage/', blank=True, null=True)
+    canonical_url = models.URLField(blank=True, null=True)
+    is_published = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.page_name
+
+    class Meta(BaseModel.Meta):
+        verbose_name = 'Homepage Setting'
+        verbose_name_plural = 'Homepage Settings'
+
+
+class HomepageSection(BaseModel):
+    class Section(models.TextChoices):
+        HERO = 'hero', 'Banners'
+        CORE_CAPABILITIES = 'core_capabilities', 'Core Capabilities'
+        SERVICES = 'services', 'Solutions & Services'
+        COMPANY_PROFILE = 'company_profile', 'Company Profile'
+        TIMELINE = 'timeline', 'Company Timeline'
+        WHY_CHOOSE_US = 'why_choose_us', 'Why Choose Us'
+        VISION_MISSION = 'vision_mission', 'Vision & Mission'
+        INDUSTRIES = 'industries', 'Industries'
+        FEATURED_PROJECTS = 'featured_projects', 'Featured Projects'
+        CLIENTS = 'clients', 'Clients / Partners'
+        INSIGHTS = 'insights', 'News & Insights'
+        CONTACT_CTA = 'contact_cta', 'Contact CTA'
+
+    section_key = models.CharField(max_length=40, choices=Section.choices, unique=True)
+    eyebrow = models.CharField(max_length=255, blank=True, null=True)
+    heading = models.CharField(max_length=255)
+    subheading = models.CharField(max_length=255, blank=True, null=True)
+    description = models.TextField(blank=True, null=True)
+    supporting_text = models.TextField(blank=True, null=True)
+    image = models.ImageField(upload_to='homepage/sections/', blank=True, null=True)
+    image_alt = models.CharField(max_length=255, blank=True, null=True)
+    primary_cta_text = models.CharField(max_length=100, blank=True, null=True)
+    primary_cta_url = models.CharField(max_length=255, blank=True, null=True)
+    secondary_cta_text = models.CharField(max_length=100, blank=True, null=True)
+    secondary_cta_url = models.CharField(max_length=255, blank=True, null=True)
+    vision_heading = models.CharField(max_length=255, blank=True, null=True)
+    vision_description = models.TextField(blank=True, null=True)
+    mission_heading = models.CharField(max_length=255, blank=True, null=True)
+    mission_description = models.TextField(blank=True, null=True)
+
+    def __str__(self):
+        return self.get_section_key_display()
+
+    class Meta(BaseModel.Meta):
+        verbose_name = 'Homepage Section'
+        verbose_name_plural = 'Homepage Sections'
+
+
+class HomepageItem(BaseModel):
+    section = models.ForeignKey(HomepageSection, on_delete=models.CASCADE, related_name='items')
+    title = models.CharField(max_length=255)
+    subtitle = models.CharField(max_length=255, blank=True, null=True)
+    description = models.TextField(blank=True, null=True)
+    image = models.ImageField(upload_to='homepage/items/', blank=True, null=True)
+    icon = models.CharField(max_length=100, blank=True, null=True)
+    url = models.CharField(max_length=255, blank=True, null=True)
+    date_label = models.CharField(max_length=100, blank=True, null=True)
+    order = models.PositiveIntegerField(default=0)
+
+    def __str__(self):
+        return self.title
+
+    class Meta(BaseModel.Meta):
+        ordering = ('order', 'id')
+        verbose_name = 'Homepage Item'
+        verbose_name_plural = 'Homepage Items'
+
 
 
 class DataCenterService(BaseModel):

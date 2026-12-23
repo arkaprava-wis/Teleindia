@@ -1,0 +1,19 @@
+{% extends 'core/list.html' %}
+
+{% block sub_content %}
+<table class="table table-striped align-middle">
+    <thead><tr><th>Section</th><th>Heading</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+    <tbody>
+    {% for object in objects %}
+        <tr>
+            <td>{{ object.get_section_key_display }}</td><td>{{ object.heading }}</td>
+            <td>{{ object.is_active|yesno:"Active,Inactive" }}</td>
+            <td class="text-end">
+                <a href="{% url 'homepage_section_update' object.pk %}">Edit</a>
+                <a href="{% url 'homepage_items' %}?section={{ object.pk }}">Items</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock sub_content %}

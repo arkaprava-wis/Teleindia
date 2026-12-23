@@ -1,0 +1,16 @@
+{% extends 'core/list.html' %}
+
+{% block sub_content %}
+<table class="table table-striped align-middle">
+    <thead><tr><th>Page name</th><th>Page title</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+    <tbody>
+    {% for object in objects %}
+        <tr>
+            <td>{{ object.page_name }}</td><td>{{ object.page_title }}</td>
+            <td>{{ object.is_published|yesno:"Published,Draft" }}</td>
+            <td class="text-end"><a href="{% url 'homepage_settings_update' object.pk %}">Edit</a></td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock sub_content %}

@@ -109,6 +109,24 @@ urlpatterns = [
     path('footer-offices/<int:pk>/update/', FooterOfficeLocationUpdateView.as_view(), name='footer_office_update'),
     path('footer-offices/<int:pk>/delete/', FooterOfficeLocationDeleteView.as_view(), name='footer_office_delete'),
     path('footer-offices/<int:pk>/status/', FooterOfficeLocationStatusView.as_view(), name='footer_office_status'),
+
+    # Homepage CMS
+    path('homepage-settings/', HomepageSettingsListView.as_view(), name='homepage_settings'),
+    path('homepage-settings/create/', HomepageSettingsCreateView.as_view(), name='homepage_settings_create'),
+    path('homepage-settings/<int:pk>/update/', HomepageSettingsUpdateView.as_view(), name='homepage_settings_update'),
+    path('homepage-settings/<int:pk>/delete/', HomepageSettingsDeleteView.as_view(), name='homepage_settings_delete'),
+    path('homepage-settings/<int:pk>/status/', HomepageSettingsStatusView.as_view(), name='homepage_settings_status'),
+    path('homepage-sections/', HomepageSectionListView.as_view(), name='homepage_sections'),
+    path('homepage-sections/create/', HomepageSectionCreateView.as_view(), name='homepage_section_create'),
+    path('homepage-sections/create/<str:section>/', HomepageSectionCreateView.as_view(), name='homepage_section_create_for'),
+    path('homepage-sections/<int:pk>/update/', HomepageSectionUpdateView.as_view(), name='homepage_section_update'),
+    path('homepage-sections/<int:pk>/delete/', HomepageSectionDeleteView.as_view(), name='homepage_section_delete'),
+    path('homepage-sections/<int:pk>/status/', HomepageSectionStatusView.as_view(), name='homepage_section_status'),
+    path('homepage-items/', HomepageItemListView.as_view(), name='homepage_items'),
+    path('homepage-items/create/', HomepageItemCreateView.as_view(), name='homepage_item_create'),
+    path('homepage-items/<int:pk>/update/', HomepageItemUpdateView.as_view(), name='homepage_item_update'),
+    path('homepage-items/<int:pk>/delete/', HomepageItemDeleteView.as_view(), name='homepage_item_delete'),
+    path('homepage-items/<int:pk>/status/', HomepageItemStatusView.as_view(), name='homepage_item_status'),
     
     # Banners
     path('banners/', BannerListView.as_view(), name='banners'),

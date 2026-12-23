@@ -137,6 +137,187 @@ class FooterOfficeLocationStatusView(BaseStatusView):
     success_url = reverse_lazy('footer_offices')
 
 
+class HomepageSettingsListView(BaseListView):
+    template_name = 'backend/common/homepage/settings_list.html'
+    model = HomepageSettings
+    add_url = reverse_lazy('homepage_settings_create')
+
+
+class HomepageSettingsCreateView(BaseCreateView):
+    template_name = 'backend/common/homepage/settings_add.html'
+    model = HomepageSettings
+    form_class = HomepageSettingsForm
+    success_url = reverse_lazy('homepage_settings')
+
+
+class HomepageSettingsUpdateView(BaseUpdateView):
+    template_name = 'backend/common/homepage/settings_add.html'
+    model = HomepageSettings
+    form_class = HomepageSettingsForm
+    success_url = reverse_lazy('homepage_settings')
+
+
+class HomepageSettingsDeleteView(BaseDeleteView):
+    model = HomepageSettings
+    success_url = reverse_lazy('homepage_settings')
+
+
+class HomepageSettingsStatusView(BaseStatusView):
+    model = HomepageSettings
+    success_url = reverse_lazy('homepage_settings')
+
+
+class HomepageSectionListView(BaseListView):
+    template_name = 'backend/common/homepage/sections_list.html'
+    model = HomepageSection
+    add_url = reverse_lazy('homepage_section_create')
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        section_key = self.request.GET.get('section')
+        if section_key:
+            queryset = queryset.filter(section_key=section_key)
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        section_key = self.request.GET.get('section')
+        if section_key:
+            context['add_url'] = reverse_lazy('homepage_section_create_for', kwargs={'section': section_key})
+        else:
+            context['add_url'] = reverse_lazy('homepage_section_create')
+        return context
+
+
+class HomepageSectionCreateView(BaseCreateView):
+    template_name = 'backend/common/homepage/sections_add.html'
+    model = HomepageSection
+    form_class = HomepageSectionForm
+    success_url = reverse_lazy('homepage_sections')
+
+    def get_initial(self):
+        initial = super().get_initial()
+        section_key = self.kwargs.get('section') or self.request.GET.get('section')
+        if section_key:
+            initial['section_key'] = section_key
+        return initial
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        section_key = self.kwargs.get('section') or self.request.GET.get('section')
+        if section_key:
+            context['title'] = f'Add {dict(HomepageSection.Section.choices).get(section_key, section_key)}'
+        return context
+
+    def get_form_class(self):
+        section_key = self.kwargs.get('section') or self.request.GET.get('section')
+        return {
+            'core_capabilities': CoreCapabilitiesSectionForm,
+            'company_profile': CompanyProfileSectionForm,
+            'timeline': TimelineSectionForm,
+            'why_choose_us': WhyChooseUsSectionForm,
+            'vision_mission': VisionMissionSectionForm,
+            'industries': IndustriesSectionForm,
+            'featured_projects': FeaturedProjectsSectionForm,
+            'insights': InsightsSectionForm,
+            'contact_cta': ContactCTASectionForm,
+        }.get(section_key, HomepageSectionForm)
+
+
+class HomepageSectionUpdateView(BaseUpdateView):
+    template_name = 'backend/common/homepage/sections_add.html'
+    model = HomepageSection
+    form_class = HomepageSectionForm
+    success_url = reverse_lazy('homepage_sections')
+
+    def get_form_class(self):
+        section_key = self.object.section_key if getattr(self, 'object', None) else self.get_object().section_key
+        return {
+            'core_capabilities': CoreCapabilitiesSectionForm,
+            'company_profile': CompanyProfileSectionForm,
+            'timeline': TimelineSectionForm,
+            'why_choose_us': WhyChooseUsSectionForm,
+            'vision_mission': VisionMissionSectionForm,
+            'industries': IndustriesSectionForm,
+            'featured_projects': FeaturedProjectsSectionForm,
+            'insights': InsightsSectionForm,
+            'contact_cta': ContactCTASectionForm,
+        }.get(section_key, HomepageSectionForm)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = f'Edit {self.object.get_section_key_display()}'
+        return context
+
+
+class HomepageSectionDeleteView(BaseDeleteView):
+    model = HomepageSection
+    success_url = reverse_lazy('homepage_sections')
+
+
+class HomepageSectionStatusView(BaseStatusView):
+    model = HomepageSection
+    success_url = reverse_lazy('homepage_sections')
+
+
+class HomepageItemListView(BaseListView):
+    template_name = 'backend/common/homepage/items_list.html'
+    model = HomepageItem
+    add_url = reverse_lazy('homepage_item_create')
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        section_id = self.request.GET.get('section')
+        if section_id:
+            queryset = queryset.filter(section_id=section_id)
+        return queryset
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        section_id = self.request.GET.get('section')
+        context['add_url'] = f"{reverse_lazy('homepage_item_create')}?section={section_id}" if section_id else reverse_lazy('homepage_item_create')
+        return context
+
+
+class HomepageItemCreateView(BaseCreateView):
+    template_name = 'backend/common/homepage/items_add.html'
+    model = HomepageItem
+    form_class = HomepageItemForm
+    success_url = reverse_lazy('homepage_items')
+
+    def get_initial(self):
+        initial = super().get_initial()
+        section_id = self.request.GET.get('section')
+        if section_id:
+            initial['section'] = section_id
+        return initial
+
+    def get_success_url(self):
+        section_id = self.request.POST.get('section')
+        return f"{reverse_lazy('homepage_items')}?section={section_id}" if section_id else reverse_lazy('homepage_items')
+
+
+class HomepageItemUpdateView(BaseUpdateView):
+    template_name = 'backend/common/homepage/items_add.html'
+    model = HomepageItem
+    form_class = HomepageItemForm
+    success_url = reverse_lazy('homepage_items')
+
+    def get_success_url(self):
+        section_id = self.request.POST.get('section')
+        return f"{reverse_lazy('homepage_items')}?section={section_id}" if section_id else reverse_lazy('homepage_items')
+
+
+class HomepageItemDeleteView(BaseDeleteView):
+    model = HomepageItem
+    success_url = reverse_lazy('homepage_items')
+
+
+class HomepageItemStatusView(BaseStatusView):
+    model = HomepageItem
+    success_url = reverse_lazy('homepage_items')
+
+
 
 
 class JobApplicationListView(BaseListView):
@@ -375,6 +556,9 @@ class BannerListView(BaseListView):
     model = Banner
     add_url = reverse_lazy('banner_create')
 
+    def get_queryset(self):
+        return super().get_queryset().filter(type=Banner.Category.VIDEO)
+
 
 class BannerDeleteView(BaseDeleteView):
     model = Banner
@@ -394,7 +578,7 @@ class BannerCreateView(BaseCreateView):
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
-        banner_type = self.request.GET.get('type', 'image')
+        banner_type = 'video'
         kwargs.update({'banner_type': banner_type})
         return kwargs
 
@@ -404,6 +588,11 @@ class BannerUpdateView(BaseUpdateView):
     model = Banner
     form_class = BannerForm
     success_url = reverse_lazy('banners')
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs.update({'banner_type': 'video'})
+        return kwargs
 
 
 # For the DataCenterService CRUD
