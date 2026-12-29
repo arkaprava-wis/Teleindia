@@ -1925,10 +1925,32 @@ class EventStatusView(BaseStatusView):
     success_url = reverse_lazy('event_list')
 
 class EventImageFormMixin:
+    def _build_inline_formsets(self, instance=None, data=None):
+        agenda_formset = EventAgendaItemFormSet(
+            data=data,
+            instance=instance,
+            prefix='agenda',
+        )
+        speaker_formset = EventSpeakerFormSet(
+            data=data,
+            instance=instance,
+            prefix='speakers',
+        )
+        return agenda_formset, speaker_formset
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         event = getattr(self, 'object', None)
         event_images = []
+
+        if 'agenda_formset' not in context or 'speaker_formset' not in context:
+            post_data = self.request.POST if self.request.method == 'POST' else None
+            agenda_formset, speaker_formset = self._build_inline_formsets(
+                instance=event if event and event.pk else None,
+                data=post_data,
+            )
+            context.setdefault('agenda_formset', agenda_formset)
+            context.setdefault('speaker_formset', speaker_formset)
 
         if event and event.pk:
             featured_image_name = event.featured_image.name if event.featured_image else None
@@ -1957,8 +1979,29 @@ class EventImageFormMixin:
 
     @transaction.atomic
     def form_valid(self, form):
+        instance = getattr(self, 'object', None)
+        agenda_formset, speaker_formset = self._build_inline_formsets(
+            instance=instance if instance and instance.pk else None,
+            data=self.request.POST,
+        )
+        if not agenda_formset.is_valid() or not speaker_formset.is_valid():
+            return self.render_to_response(
+                self.get_context_data(
+                    form=form,
+                    agenda_formset=agenda_formset,
+                    speaker_formset=speaker_formset,
+                )
+            )
+
         response = super().form_valid(form)
         event = self.object
+
+        agenda_formset.instance = event
+        agenda_formset.save()
+
+        speaker_formset.instance = event
+        speaker_formset.save()
+
         deleted_ids = form.cleaned_data['deleted_image_ids']
         deleted_gallery_images = list(event.images.filter(pk__in=deleted_ids))
         paths_to_delete = {image.image.name for image in deleted_gallery_images}

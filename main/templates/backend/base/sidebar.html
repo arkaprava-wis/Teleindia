@@ -141,12 +141,13 @@
             </a>
           </li>
           {% endcomment %}
-          <li>
+          <li class="teleindia-aligned{% if request.resolver_match.url_name == 'event_list' or request.resolver_match.url_name == 'event_create' or request.resolver_match.url_name == 'event_update' %} current{% endif %}">
             <a href="{% url 'event_list' %}">
               <div class="parent-icon">
                 <i class="material-icons-outlined">payments</i>
               </div>
               <div class="menu-title">Events</div>
+              <span class="teleindia-aligned-badge">Aligned</span>
             </a>
           </li>
           <li>

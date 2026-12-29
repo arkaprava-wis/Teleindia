@@ -1,5 +1,6 @@
 from django import forms
 from django.core.exceptions import ValidationError
+from django.forms import inlineformset_factory
 from ckeditor.widgets import CKEditorWidget
 
 from .models import *
@@ -1098,8 +1099,23 @@ class EventForm(forms.ModelForm):
 
     class Meta:
         model = Event
-        fields = ('title', 'description', 'date', 'location', 'event_type')
+        fields = (
+            'title',
+            'event_type',
+            'category',
+            'badge',
+            'date',
+            'time_label',
+            'location',
+            'audience',
+            'summary',
+            'highlights',
+            'description',
+            'is_featured',
+        )
         widgets = {
+            'summary': forms.Textarea(attrs={'rows': 3}),
+            'highlights': forms.Textarea(attrs={'rows': 4}),
             'description': CKEditorWidget(),
             'date': forms.DateInput(attrs={'type': 'date'}),
         }
@@ -1107,11 +1123,22 @@ class EventForm(forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self.fields['title'].widget.attrs.update({'class':'form-control',})
-        self.fields['description'].widget.attrs.update({'class':'form-control', 'rows': 4})
-        self.fields['date'].widget.attrs.update({'class':'form-control',})
-        self.fields['location'].widget.attrs.update({'class':'form-control',})
-        self.fields['event_type'].widget.attrs.update({'class':'form-select',})
+        self.fields['title'].widget.attrs.update({'class': 'form-control'})
+        self.fields['event_type'].widget.attrs.update({'class': 'form-select'})
+        self.fields['category'].widget.attrs.update({'class': 'form-control', 'placeholder': 'e.g. Industry & Technology'})
+        self.fields['badge'].widget.attrs.update({'class': 'form-control', 'placeholder': 'e.g. Technical Summit'})
+        self.fields['date'].widget.attrs.update({'class': 'form-control'})
+        self.fields['time_label'].widget.attrs.update({'class': 'form-control', 'placeholder': 'e.g. 10:00 AM - 01:30 PM IST'})
+        self.fields['location'].widget.attrs.update({'class': 'form-control'})
+        self.fields['audience'].widget.attrs.update({'class': 'form-control', 'placeholder': 'e.g. ISPs, OEM Partners & Cloud Teams'})
+        self.fields['summary'].widget.attrs.update({'class': 'form-control', 'rows': 3})
+        self.fields['highlights'].widget.attrs.update({
+            'class': 'form-control',
+            'rows': 4,
+            'placeholder': 'Field lessons from Delhi-NCR, Chennai and Pune rollouts\nDCN redundancy and protection switching best practices',
+        })
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 4})
+        self.fields['is_featured'].widget.attrs.update({'class': 'form-check-input'})
         self.fields['images'].widget.attrs.update({
             'class': 'form-control',
             'accept': 'image/*',
@@ -1201,3 +1228,45 @@ class EventForm(forms.ModelForm):
 
         return cleaned_data
 
+
+
+class EventAgendaItemForm(forms.ModelForm):
+    class Meta:
+        model = EventAgendaItem
+        fields = ('time', 'topic', 'speaker', 'order')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['time'].widget.attrs.update({'class': 'form-control', 'placeholder': 'e.g. 10:00 AM'})
+        self.fields['topic'].widget.attrs.update({'class': 'form-control', 'placeholder': 'Session topic'})
+        self.fields['speaker'].widget.attrs.update({'class': 'form-control', 'placeholder': 'Speaker / Practice'})
+        self.fields['order'].widget.attrs.update({'class': 'form-control', 'min': 0})
+
+
+class EventSpeakerForm(forms.ModelForm):
+    class Meta:
+        model = EventSpeaker
+        fields = ('name', 'role', 'order')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['name'].widget.attrs.update({'class': 'form-control', 'placeholder': 'Speaker or team name'})
+        self.fields['role'].widget.attrs.update({'class': 'form-control', 'placeholder': 'Role / organization'})
+        self.fields['order'].widget.attrs.update({'class': 'form-control', 'min': 0})
+
+
+EventAgendaItemFormSet = inlineformset_factory(
+    Event,
+    EventAgendaItem,
+    form=EventAgendaItemForm,
+    extra=0,
+    can_delete=True,
+)
+
+EventSpeakerFormSet = inlineformset_factory(
+    Event,
+    EventSpeaker,
+    form=EventSpeakerForm,
+    extra=0,
+    can_delete=True,
+)

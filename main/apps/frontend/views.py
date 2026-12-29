@@ -2,7 +2,7 @@ from django.contrib import messages
 from django.views.generic import TemplateView, CreateView, ListView, DetailView
 from django.http import Http404
 from django.utils.html import strip_tags
-from django.utils.timezone import localtime
+from django.utils.timezone import localtime, now
 
 from apps.smart_header.models import *
 from apps.smart_header.forms import *
@@ -234,16 +234,33 @@ class EventCalendarView(TemplateView):
         for event in events:
             gallery_image = event.images.first()
             image = event.featured_image or (gallery_image.image if gallery_image else None)
+            summary = event.summary or strip_tags(event.description or '')
             calendar_events.append({
                 'id': event.pk,
                 'title': event.title,
                 'start': localtime(event.date).date().isoformat(),
+                'time_label': event.time_label,
                 'event_type': event.event_type,
+                'type_label': f'{event.get_event_type_display()} Event',
+                'category': event.category,
+                'badge': event.badge,
+                'audience': event.audience,
+                'is_featured': event.is_featured,
+                'summary': summary,
                 'description': strip_tags(event.description or ''),
                 'location': event.location,
                 'image': image.url if image else '',
                 'detail_url': str(event.detail_url),
             })
+
+        featured_event = (
+            events.filter(is_featured=True).first()
+            or events.filter(event_type=Event.EventType.EXTERNAL, date__gte=now()).order_by('date').first()
+            or events.first()
+        )
+        context['featured_event'] = featured_event
+        context['internal_events_count'] = events.filter(event_type=Event.EventType.INTERNAL).count()
+        context['external_events_count'] = events.filter(event_type=Event.EventType.EXTERNAL).count()
         context['calendar_events'] = calendar_events
         return context
 
@@ -293,8 +310,23 @@ class EventDetailView(DetailView):
             thumbnails.remove(main_thumbnail)
             thumbnails.insert(0, main_thumbnail)
 
+        related_same_type = list(
+            Event.objects.filter(is_active=True, event_type=event.event_type)
+            .exclude(pk=event.pk)[:3]
+        )
+        if len(related_same_type) < 3:
+            excluded_ids = [event.pk] + [item.pk for item in related_same_type]
+            remaining = 3 - len(related_same_type)
+            related_same_type.extend(
+                Event.objects.filter(is_active=True).exclude(pk__in=excluded_ids)[:remaining]
+            )
+
         context['event_main_image'] = main_image
         context['event_gallery_thumbnails'] = thumbnails
+        context['event_highlights'] = event.highlights_list
+        context['event_agenda_items'] = event.agenda_items.filter(is_active=True)
+        context['event_speakers'] = event.speakers.filter(is_active=True)
+        context['related_events'] = related_same_type
 
         return context
 

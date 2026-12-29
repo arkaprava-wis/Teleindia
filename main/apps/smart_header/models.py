@@ -1831,14 +1831,30 @@ class Event(BaseModel):
 
     title = models.CharField(max_length=255)
     slug = models.SlugField(max_length=255, unique=True, editable=False)
+    category = models.CharField(max_length=100, blank=True)
+    badge = models.CharField(max_length=60, blank=True, verbose_name='Highlight Badge')
+    summary = models.TextField(blank=True, verbose_name='Short Summary')
+    highlights = models.TextField(
+        blank=True,
+        verbose_name='Session Highlights',
+        help_text='Enter one highlight per line.',
+    )
     description = models.TextField(null=True, blank=True)
     date = models.DateTimeField()
+    time_label = models.CharField(
+        max_length=100,
+        blank=True,
+        verbose_name='Time / Schedule',
+        help_text='e.g. 10:00 AM - 01:30 PM IST',
+    )
     location = models.CharField(max_length=255, blank=True)
+    audience = models.CharField(max_length=255, blank=True, verbose_name='Audience Focus')
     event_type = models.CharField(
         max_length=10,
         choices=EventType.choices,
         default=EventType.EXTERNAL,
     )
+    is_featured = models.BooleanField(default=False, verbose_name='Featured Event')
     featured_image = models.ImageField(
         upload_to='event-gallery/',
         null=True,
@@ -1854,11 +1870,23 @@ class Event(BaseModel):
         return self.title
     
     def save(self, *args, **kwargs):
-        self.slug = slugify(self.title)
+        base_slug = slugify(self.title) or 'event'
+        slug = base_slug
+        suffix = 2
+        while Event.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+            slug = f'{base_slug}-{suffix}'
+            suffix += 1
+        self.slug = slug
         super().save(*args, **kwargs)
     
     def top_three_images(self):
         return self.images.all()[:3]
+
+    @property
+    def highlights_list(self):
+        if not self.highlights:
+            return []
+        return [line.strip() for line in self.highlights.splitlines() if line.strip()]
     
     @property
     def detail_url(self):
@@ -1895,3 +1923,34 @@ class EventGallery(BaseModel):
     @property
     def delete_url(self):
         return reverse_lazy('event_gallery_delete', kwargs={'pk': self.pk})
+
+
+class EventAgendaItem(BaseModel):
+    event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name='agenda_items')
+    time = models.CharField(max_length=50, help_text='e.g. 10:00 AM')
+    topic = models.CharField(max_length=255)
+    speaker = models.CharField(max_length=255, blank=True)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta(BaseModel.Meta):
+        verbose_name = 'Event Agenda Item'
+        verbose_name_plural = 'Event Agenda Items'
+        ordering = ('order', 'id')
+
+    def __str__(self):
+        return f'{self.event.title} - {self.time}: {self.topic}'
+
+
+class EventSpeaker(BaseModel):
+    event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name='speakers')
+    name = models.CharField(max_length=255)
+    role = models.CharField(max_length=255, blank=True)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta(BaseModel.Meta):
+        verbose_name = 'Event Speaker'
+        verbose_name_plural = 'Event Speakers'
+        ordering = ('order', 'id')
+
+    def __str__(self):
+        return f'{self.event.title} - {self.name}'

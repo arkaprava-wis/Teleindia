@@ -8,9 +8,11 @@
         <tr>
             <th>SL</th>
             <th>Title</th>
+            <th>Category</th>
             <th>Date</th>
             <th>Location</th>
             <th>Type</th>
+            <th>Featured</th>
             <th>Status</th>
             <th class="text-end">Actions</th>
         </tr>
@@ -20,9 +22,17 @@
         <tr>
             <td>#{{ forloop.counter }}</td>
             <td>{{ object.title }}</td>
+            <td>{{ object.category|default:"—" }}</td>
             <td>{{ object.date|date:"d M Y" }}</td>
-            <td>{{ object.location }}</td>
+            <td>{{ object.location|default:"—" }}</td>
             <td>{{ object.get_event_type_display }}</td>
+            <td>
+                {% if object.is_featured %}
+                <span class="badge bg-primary bg-opacity-10 text-primary">Featured</span>
+                {% else %}
+                <span class="text-muted">—</span>
+                {% endif %}
+            </td>
             <td>
                 <div class="d-flex gap-2 align-items-center">
                     <div class="card-lable bg-{% if object.is_active %}success{% else %}danger{% endif %} text-{% if object.is_active %}success{% else %}danger{% endif %} bg-opacity-10">

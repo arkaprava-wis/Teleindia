@@ -104,17 +104,48 @@
     <label class="form-label {% if form.title.field.required %}required{% endif %}" for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
     {{ form.title }}
   </div>
-  <div class="col-6">
+  <div class="col-md-6">
     <label class="form-label {% if form.date.field.required %}required{% endif %}" for="{{ form.date.id_for_label }}">{{ form.date.label }}</label>
     {{ form.date }}
   </div>
-  <div class="col-6">
+  <div class="col-md-6">
+    <label class="form-label {% if form.time_label.field.required %}required{% endif %}" for="{{ form.time_label.id_for_label }}">{{ form.time_label.label }}</label>
+    {{ form.time_label }}
+    {% if form.time_label.help_text %}
+    <div class="form-text">{{ form.time_label.help_text }}</div>
+    {% endif %}
+  </div>
+  <div class="col-md-6">
     <label class="form-label {% if form.location.field.required %}required{% endif %}" for="{{ form.location.id_for_label }}">{{ form.location.label }}</label>
     {{ form.location }}
   </div>
-  <div class="col-12">
+  <div class="col-md-6">
     <label class="form-label {% if form.event_type.field.required %}required{% endif %}" for="{{ form.event_type.id_for_label }}">{{ form.event_type.label }}</label>
     {{ form.event_type }}
+  </div>
+  <div class="col-md-6">
+    <label class="form-label {% if form.category.field.required %}required{% endif %}" for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>
+    {{ form.category }}
+  </div>
+  <div class="col-md-6">
+    <label class="form-label {% if form.badge.field.required %}required{% endif %}" for="{{ form.badge.id_for_label }}">{{ form.badge.label }}</label>
+    {{ form.badge }}
+  </div>
+  <div class="col-12">
+    <label class="form-label {% if form.audience.field.required %}required{% endif %}" for="{{ form.audience.id_for_label }}">{{ form.audience.label }}</label>
+    {{ form.audience }}
+  </div>
+  <div class="col-12">
+    <label class="form-label {% if form.summary.field.required %}required{% endif %}" for="{{ form.summary.id_for_label }}">{{ form.summary.label }}</label>
+    {{ form.summary }}
+    <div class="form-text">Short excerpt shown on event cards and hero spotlight. If left blank, the overview text is truncated automatically.</div>
+  </div>
+  <div class="col-12">
+    <div class="form-check">
+      {{ form.is_featured }}
+      <label class="form-check-label" for="{{ form.is_featured.id_for_label }}">{{ form.is_featured.label }}</label>
+    </div>
+    <div class="form-text">Highlight this event in the hero featured card on the Events page.</div>
   </div>
   <div class="col-12">
     <label class="form-label" for="{{ form.images.id_for_label }}">{{ form.images.label }}</label>
@@ -154,6 +185,163 @@
   <div class="col-12">
     <label class="form-label {% if form.description.field.required %}required{% endif %}" for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
     {{ form.description }}
+  </div>
+
+  <div class="col-12">
+    <label class="form-label {% if form.highlights.field.required %}required{% endif %}" for="{{ form.highlights.id_for_label }}">{{ form.highlights.label }}</label>
+    {{ form.highlights }}
+    <div class="form-text">One bullet point per line. Rendered in the <strong>Session Highlights</strong> card on the Event Detail page.</div>
+  </div>
+
+  <div class="col-12">
+    <div class="card border mt-2">
+      <div class="card-header d-flex justify-content-between align-items-center bg-light">
+        <div>
+          <h6 class="mb-0">Event Agenda</h6>
+          <small class="text-muted">Structured timeline rows shown on the Event Detail page.</small>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-primary" data-add-inline-row="agenda">
+          <i class="material-icons-outlined align-middle" style="font-size: 16px;">add</i> Add Agenda Row
+        </button>
+      </div>
+      <div class="card-body">
+        {{ agenda_formset.management_form }}
+        {% if agenda_formset.non_form_errors %}
+        <div class="alert alert-danger py-2">{{ agenda_formset.non_form_errors }}</div>
+        {% endif %}
+        <div id="agenda-rows" class="d-flex flex-column gap-3">
+          {% for row_form in agenda_formset %}
+          <div class="row g-2 align-items-end border rounded p-2 inline-form-row" data-inline-row="agenda">
+            {% for hidden in row_form.hidden_fields %}{{ hidden }}{% endfor %}
+            <div class="col-md-2">
+              <label class="form-label small mb-1" for="{{ row_form.time.id_for_label }}">Time</label>
+              {{ row_form.time }}
+              {{ row_form.time.errors }}
+            </div>
+            <div class="col-md-5">
+              <label class="form-label small mb-1" for="{{ row_form.topic.id_for_label }}">Topic</label>
+              {{ row_form.topic }}
+              {{ row_form.topic.errors }}
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small mb-1" for="{{ row_form.speaker.id_for_label }}">Speaker</label>
+              {{ row_form.speaker }}
+              {{ row_form.speaker.errors }}
+            </div>
+            <div class="col-md-1">
+              <label class="form-label small mb-1" for="{{ row_form.order.id_for_label }}">Order</label>
+              {{ row_form.order }}
+              {{ row_form.order.errors }}
+            </div>
+            <div class="col-md-1 text-end">
+              <div class="d-none">{{ row_form.DELETE }}</div>
+              <button type="button" class="btn btn-outline-danger btn-sm w-100" data-remove-inline-row title="Remove row">
+                <i class="material-icons-outlined align-middle" style="font-size: 18px;">delete_outline</i>
+              </button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <template id="agenda-empty-template">
+          <div class="row g-2 align-items-end border rounded p-2 inline-form-row" data-inline-row="agenda">
+            {% for hidden in agenda_formset.empty_form.hidden_fields %}{{ hidden }}{% endfor %}
+            <div class="col-md-2">
+              <label class="form-label small mb-1">Time</label>
+              {{ agenda_formset.empty_form.time }}
+            </div>
+            <div class="col-md-5">
+              <label class="form-label small mb-1">Topic</label>
+              {{ agenda_formset.empty_form.topic }}
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small mb-1">Speaker</label>
+              {{ agenda_formset.empty_form.speaker }}
+            </div>
+            <div class="col-md-1">
+              <label class="form-label small mb-1">Order</label>
+              {{ agenda_formset.empty_form.order }}
+            </div>
+            <div class="col-md-1 text-end">
+              <div class="d-none">{{ agenda_formset.empty_form.DELETE }}</div>
+              <button type="button" class="btn btn-outline-danger btn-sm w-100" data-remove-inline-row title="Remove row">
+                <i class="material-icons-outlined align-middle" style="font-size: 18px;">delete_outline</i>
+              </button>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card border mt-2">
+      <div class="card-header d-flex justify-content-between align-items-center bg-light">
+        <div>
+          <h6 class="mb-0">Hosting Practice &amp; Speakers</h6>
+          <small class="text-muted">Speaker or team cards shown on the Event Detail page.</small>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-primary" data-add-inline-row="speakers">
+          <i class="material-icons-outlined align-middle" style="font-size: 16px;">add</i> Add Speaker Row
+        </button>
+      </div>
+      <div class="card-body">
+        {{ speaker_formset.management_form }}
+        {% if speaker_formset.non_form_errors %}
+        <div class="alert alert-danger py-2">{{ speaker_formset.non_form_errors }}</div>
+        {% endif %}
+        <div id="speakers-rows" class="d-flex flex-column gap-3">
+          {% for row_form in speaker_formset %}
+          <div class="row g-2 align-items-end border rounded p-2 inline-form-row" data-inline-row="speakers">
+            {% for hidden in row_form.hidden_fields %}{{ hidden }}{% endfor %}
+            <div class="col-md-5">
+              <label class="form-label small mb-1" for="{{ row_form.name.id_for_label }}">Name</label>
+              {{ row_form.name }}
+              {{ row_form.name.errors }}
+            </div>
+            <div class="col-md-5">
+              <label class="form-label small mb-1" for="{{ row_form.role.id_for_label }}">Role / Organization</label>
+              {{ row_form.role }}
+              {{ row_form.role.errors }}
+            </div>
+            <div class="col-md-1">
+              <label class="form-label small mb-1" for="{{ row_form.order.id_for_label }}">Order</label>
+              {{ row_form.order }}
+              {{ row_form.order.errors }}
+            </div>
+            <div class="col-md-1 text-end">
+              <div class="d-none">{{ row_form.DELETE }}</div>
+              <button type="button" class="btn btn-outline-danger btn-sm w-100" data-remove-inline-row title="Remove row">
+                <i class="material-icons-outlined align-middle" style="font-size: 18px;">delete_outline</i>
+              </button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        <template id="speakers-empty-template">
+          <div class="row g-2 align-items-end border rounded p-2 inline-form-row" data-inline-row="speakers">
+            {% for hidden in speaker_formset.empty_form.hidden_fields %}{{ hidden }}{% endfor %}
+            <div class="col-md-5">
+              <label class="form-label small mb-1">Name</label>
+              {{ speaker_formset.empty_form.name }}
+            </div>
+            <div class="col-md-5">
+              <label class="form-label small mb-1">Role / Organization</label>
+              {{ speaker_formset.empty_form.role }}
+            </div>
+            <div class="col-md-1">
+              <label class="form-label small mb-1">Order</label>
+              {{ speaker_formset.empty_form.order }}
+            </div>
+            <div class="col-md-1 text-end">
+              <div class="d-none">{{ speaker_formset.empty_form.DELETE }}</div>
+              <button type="button" class="btn btn-outline-danger btn-sm w-100" data-remove-inline-row title="Remove row">
+                <i class="material-icons-outlined align-middle" style="font-size: 18px;">delete_outline</i>
+              </button>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
   </div>
 </div>
 {% endblock sub_content %}
@@ -333,6 +521,41 @@
     });
 
     updateBannerButtons();
+
+    document.querySelectorAll("[data-add-inline-row]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const prefix = button.dataset.addInlineRow;
+        const container = document.getElementById(prefix + "-rows");
+        const template = document.getElementById(prefix + "-empty-template");
+        const totalFormsInput = document.getElementById("id_" + prefix + "-TOTAL_FORMS");
+        if (!container || !template || !totalFormsInput) {
+          return;
+        }
+        const formIndex = Number(totalFormsInput.value);
+        const html = template.innerHTML.replaceAll("__prefix__", formIndex);
+        container.insertAdjacentHTML("beforeend", html);
+        totalFormsInput.value = formIndex + 1;
+      });
+    });
+
+    document.addEventListener("click", function (event) {
+      const removeButton = event.target.closest("[data-remove-inline-row]");
+      if (!removeButton) {
+        return;
+      }
+      const row = removeButton.closest(".inline-form-row");
+      if (!row) {
+        return;
+      }
+      const deleteCheckbox = row.querySelector('input[type="checkbox"][name$="-DELETE"]');
+      const idInput = row.querySelector('input[name$="-id"]');
+      if (deleteCheckbox && idInput && idInput.value) {
+        deleteCheckbox.checked = true;
+        row.classList.add("d-none");
+      } else {
+        row.remove();
+      }
+    });
   });
 </script>
 {% endblock extra_script %}
