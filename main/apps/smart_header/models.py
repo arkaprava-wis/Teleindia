@@ -732,7 +732,7 @@ class Banner(BaseModel):
 
     title = models.CharField(max_length=255)
     subtitle = models.CharField(max_length=255, blank=True, null=True)
-    content = models.CharField(max_length=255, blank=True, null=True)
+    content = models.TextField(blank=True, null=True)
     features = models.TextField(blank=True, null=True)
     image = models.ImageField(upload_to="banners/", blank=True, null=True)
     video = models.FileField(upload_to="banners/videos/", blank=True, null=True)

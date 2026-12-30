@@ -35,6 +35,9 @@
         <div class="col-12 col-lg-12">
             <label class="form-label {% if form.video.field.required %}required{% endif %}" for="{{ form.video.id_for_label }}">{{ form.video.label }}</label>
             {{ form.video }}
+            {% if form.video.help_text %}
+            <div class="form-text">{{ form.video.help_text }}</div>
+            {% endif %}
         </div>
         {% endif %}
 

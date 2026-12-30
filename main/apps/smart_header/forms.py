@@ -288,8 +288,24 @@ class IndustriesSectionForm(HomepageSectionForm):
 
 class FeaturedProjectsSectionForm(HomepageSectionForm):
     class Meta(HomepageSectionForm.Meta):
-        fields = ('section_key', 'heading', 'description', 'supporting_text', 'primary_cta_text', 'primary_cta_url', 'secondary_cta_text', 'secondary_cta_url', 'is_active')
-        labels = {'heading': 'Featured Projects heading'}
+        fields = (
+            'section_key',
+            'heading',
+            'description',
+            'supporting_text',
+            'image',
+            'image_alt',
+            'primary_cta_text',
+            'primary_cta_url',
+            'secondary_cta_text',
+            'secondary_cta_url',
+            'is_active',
+        )
+        labels = {
+            'heading': 'Featured Projects heading',
+            'image': 'Featured Projects image',
+            'image_alt': 'Image alt text',
+        }
 
 
 class InsightsSectionForm(HomepageSectionForm):
@@ -352,6 +368,9 @@ class BannerForm(forms.ModelForm):
     class Meta:
         model = Banner
         fields = ('title', 'subtitle', 'content', 'features', 'image', 'video', 'type', 'button1_text', 'button1_url', 'button2_text', 'button2_url', 'order')
+        widgets = {
+            'content': forms.Textarea(attrs={'rows': 4}),
+        }
 
 
     def __init__(self, *args, **kwargs):
@@ -363,7 +382,7 @@ class BannerForm(forms.ModelForm):
 
         self.fields['title'].widget.attrs.update({'class': 'form-control'})
         self.fields['subtitle'].widget.attrs.update({'class': 'form-control'})
-        self.fields['content'].widget.attrs.update({'class': 'form-control'})
+        self.fields['content'].widget.attrs.update({'class': 'form-control', 'rows': 4})
         self.fields['features'].widget.attrs.update({'class': 'form-control', 'rows': 4})
         self.fields['image'].widget.attrs.update({'class': 'form-control'})
         self.fields['video'].widget.attrs.update({'class': 'form-control'})
@@ -377,6 +396,7 @@ class BannerForm(forms.ModelForm):
         self.fields['subtitle'].label = 'Hero subheading'
         self.fields['content'].label = 'Hero supporting text'
         self.fields['video'].label = 'Hero background video'
+        self.fields['video'].help_text = "Leave blank on additional slides to reuse the first slide's video."
         self.fields['button1_text'].label = 'Primary CTA text'
         self.fields['button1_url'].label = 'Primary CTA URL'
         self.fields['button2_text'].label = 'Secondary CTA text'
@@ -389,8 +409,8 @@ class BannerForm(forms.ModelForm):
         if banner_type == Banner.Category.VIDEO:
             del self.fields['image']
             del self.fields['features']
-            self.fields['video'].required=True
-            self.fields['subtitle'].required=True
+            self.fields['video'].required = False
+            self.fields['subtitle'].required = True
         
         elif banner_type == Banner.Category.IMAGE:
             del self.fields['video']
