@@ -150,10 +150,10 @@
           </a>
         </li>
         <li
-          class="homepage-new{% if request.resolver_match.url_name == 'homepage_section_create_for' and request.resolver_match.kwargs.section == 'timeline' %} current{% endif %}">
-          <a href="{% url 'homepage_section_create_for' 'timeline' %}">
+          class="teleindia-aligned{% if request.resolver_match.url_name == 'timeline_manage' %} current{% endif %}">
+          <a href="{% url 'timeline_manage' %}">
             <div class="parent-icon"><i class="material-icons-outlined">payments</i></div>
-            <div class="menu-title">Company Timeline</div><span class="homepage-new-badge">New</span>
+            <div class="menu-title">Company Timeline</div><span class="teleindia-aligned-badge">Aligned</span>
           </a>
         </li>
         <li

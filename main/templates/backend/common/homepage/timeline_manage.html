@@ -1,0 +1,193 @@
+{% extends 'backend/base/base.html' %}
+{% load static %}
+
+{% block extra_head %}
+<script src="{% static 'ckeditor/ckeditor-init.js' %}"></script>
+<script src="{% static 'ckeditor/ckeditor/ckeditor.js' %}"></script>
+<style>
+  .timeline-header-card .django-ckeditor-widget,
+  .timeline-header-card .cke,
+  .timeline-header-card .cke_inner {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .timeline-header-card .cke {
+    border-color: var(--bs-border-color, #dee2e6) !important;
+    border-radius: 0.375rem;
+    overflow: hidden;
+  }
+  .timeline-header-card .cke_top,
+  .timeline-header-card .cke_bottom {
+    border-color: var(--bs-border-color, #dee2e6) !important;
+    background: #f8f9fa;
+  }
+</style>
+{% endblock extra_head %}
+
+{% block content %}
+<div class="container-fluid px-0">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h4 class="mb-0">Company Timeline</h4>
+      <small class="text-muted">Manage the homepage Our Journey section header and milestones in one place.</small>
+    </div>
+  </div>
+
+  {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show py-2" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+  {% endif %}
+
+  <!-- 1. Section Header -->
+  <div class="card border shadow-none mb-4 timeline-header-card">
+    <div class="card-header bg-light py-2 px-3">
+      <h6 class="mb-0 fw-semibold">1. Section Header</h6>
+      <small class="text-muted">Shown once above the scrolling timeline roadmap.</small>
+    </div>
+    <div class="card-body p-3 p-md-4">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="action" value="save_section">
+        {{ section_form.section_key }}
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label fw-medium required" for="{{ section_form.heading.id_for_label }}">{{ section_form.heading.label }}</label>
+            {{ section_form.heading }}
+            {% for error in section_form.heading.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-medium d-block" for="{{ section_form.description.id_for_label }}">{{ section_form.description.label }}</label>
+            {{ section_form.description }}
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-medium d-block" for="{{ section_form.supporting_text.id_for_label }}">{{ section_form.supporting_text.label }}</label>
+            {{ section_form.supporting_text }}
+          </div>
+          <div class="col-12 pt-2 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="form-check form-switch mb-0">
+              {{ section_form.is_active }}
+              <label class="form-check-label" for="{{ section_form.is_active.id_for_label }}">Show section on homepage</label>
+            </div>
+            <button type="submit" class="btn btn-primary px-4">Save Section Header</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Add / Edit Milestone -->
+  <div class="card border shadow-none mb-4">
+    <div class="card-header bg-light py-2 px-3 d-flex justify-content-between align-items-center">
+      <div>
+        <h6 class="mb-0 fw-semibold">{% if editing_milestone %}Edit Milestone{% else %}2. Add Milestone{% endif %}</h6>
+        <small class="text-muted">Hexagon colors alternate automatically (blue / green) by order.</small>
+      </div>
+      {% if editing_milestone %}
+      <a href="{% url 'timeline_manage' %}" class="btn btn-sm btn-outline-secondary">Cancel Edit</a>
+      {% endif %}
+    </div>
+    <div class="card-body p-3">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="action" value="save_milestone">
+        {% if editing_milestone %}
+        <input type="hidden" name="milestone_id" value="{{ editing_milestone.pk }}">
+        {% endif %}
+        <div class="row g-3 align-items-end">
+          <div class="col-md-2">
+            <label class="form-label fw-medium required" for="{{ milestone_form.date_label.id_for_label }}">{{ milestone_form.date_label.label }}</label>
+            {{ milestone_form.date_label }}
+            {% for error in milestone_form.date_label.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-medium required" for="{{ milestone_form.title.id_for_label }}">{{ milestone_form.title.label }}</label>
+            {{ milestone_form.title }}
+            {% for error in milestone_form.title.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-medium" for="{{ milestone_form.icon.id_for_label }}">{{ milestone_form.icon.label }}</label>
+            {{ milestone_form.icon }}
+          </div>
+          <div class="col-md-1">
+            <label class="form-label fw-medium" for="{{ milestone_form.order.id_for_label }}">{{ milestone_form.order.label }}</label>
+            {{ milestone_form.order }}
+          </div>
+          <div class="col-md-2 d-flex flex-column gap-2">
+            <div class="form-check mb-0">
+              {{ milestone_form.is_active }}
+              <label class="form-check-label small" for="{{ milestone_form.is_active.id_for_label }}">Active</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm w-100">
+              {% if editing_milestone %}Update Milestone{% else %}Add Milestone{% endif %}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Milestones Table -->
+  <div class="card border shadow-none">
+    <div class="card-header bg-light py-2 px-3 d-flex justify-content-between align-items-center">
+      <h6 class="mb-0 fw-semibold">3. Timeline Milestones</h6>
+      <span class="badge bg-primary bg-opacity-10 text-primary">{{ milestones|length }} total</span>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Year</th>
+            <th>Milestone Title</th>
+            <th>Icon</th>
+            <th>Order</th>
+            <th>Status</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in milestones %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><span class="fw-semibold">{{ item.date_label|default:"—" }}</span></td>
+            <td>{{ item.title }}</td>
+            <td><code>{{ item.icon|default:"—" }}</code></td>
+            <td>{{ item.order }}</td>
+            <td>
+              <form method="post" class="d-inline">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="toggle_milestone">
+                <input type="hidden" name="milestone_id" value="{{ item.pk }}">
+                <button type="submit" class="btn btn-sm py-0 px-2 {% if item.is_active %}btn-outline-success{% else %}btn-outline-danger{% endif %}">
+                  {{ item.is_active|yesno:"Active,Inactive" }}
+                </button>
+              </form>
+            </td>
+            <td class="text-end">
+              <div class="d-inline-flex gap-2 align-items-center">
+                <a href="{% url 'timeline_manage' %}?edit={{ item.pk }}" class="btn btn-sm btn-outline-primary py-0 px-2">Edit</a>
+                <form method="post" class="d-inline" onsubmit="return confirm('Delete this milestone?');">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="delete_milestone">
+                  <input type="hidden" name="milestone_id" value="{{ item.pk }}">
+                  <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="7" class="text-center text-muted py-4">No milestones added yet. Use the form above to add your first milestone.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock content %}

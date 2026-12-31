@@ -1,6 +1,8 @@
 from django.contrib import messages
-from django.shortcuts import redirect
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
+from django.views.generic import TemplateView
 from django.db import transaction
 from django.db.models import Count
 from django.core.files.storage import default_storage
@@ -320,6 +322,122 @@ class HomepageItemDeleteView(BaseDeleteView):
 class HomepageItemStatusView(BaseStatusView):
     model = HomepageItem
     success_url = reverse_lazy('homepage_items')
+
+
+class TimelineManageView(LoginRequiredMixin, TemplateView):
+    template_name = 'backend/common/homepage/timeline_manage.html'
+
+    def _get_section(self):
+        return HomepageSection.objects.filter(
+            section_key=HomepageSection.Section.TIMELINE
+        ).first()
+
+    def _get_milestones(self, section):
+        if not section:
+            return HomepageItem.objects.none()
+        return section.items.order_by('order', 'id')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        section = self._get_section()
+        milestones = self._get_milestones(section)
+        edit_id = self.request.GET.get('edit')
+        editing_milestone = None
+        if section and edit_id and str(edit_id).isdigit():
+            editing_milestone = section.items.filter(pk=int(edit_id)).first()
+
+        context['title'] = 'Company Timeline'
+        context['section'] = section
+        context['milestones'] = milestones
+        context['editing_milestone'] = editing_milestone
+        context.setdefault(
+            'section_form',
+            TimelineSectionForm(
+                instance=section,
+                initial={'section_key': HomepageSection.Section.TIMELINE},
+            ),
+        )
+        context.setdefault(
+            'milestone_form',
+            TimelineMilestoneForm(instance=editing_milestone),
+        )
+        return context
+
+    def post(self, request, *args, **kwargs):
+        action = request.POST.get('action')
+        section = self._get_section()
+
+        if action == 'save_section':
+            required_perm = (
+                'smart_header.change_homepagesection'
+                if section
+                else 'smart_header.add_homepagesection'
+            )
+            if not request.user.has_perm(required_perm):
+                return self.handle_no_permission()
+            form = TimelineSectionForm(request.POST, instance=section)
+            if form.is_valid():
+                obj = form.save(commit=False)
+                obj.section_key = HomepageSection.Section.TIMELINE
+                obj.save()
+                messages.success(request, 'Company Timeline section header saved.')
+                return redirect('timeline_manage')
+            return self.render_to_response(self.get_context_data(section_form=form))
+
+        if action == 'save_milestone':
+            milestone_id = request.POST.get('milestone_id')
+            editing = None
+            if section and milestone_id and str(milestone_id).isdigit():
+                editing = get_object_or_404(HomepageItem, pk=int(milestone_id), section=section)
+            required_perm = (
+                'smart_header.change_homepageitem'
+                if editing
+                else 'smart_header.add_homepageitem'
+            )
+            if not request.user.has_perm(required_perm):
+                return self.handle_no_permission()
+            form = TimelineMilestoneForm(request.POST, instance=editing)
+            if form.is_valid():
+                if not section:
+                    section = HomepageSection.objects.create(
+                        section_key=HomepageSection.Section.TIMELINE,
+                        heading='Growing Through Expertise. Building Through Trust.',
+                        is_active=True,
+                    )
+                item = form.save(commit=False)
+                item.section = section
+                item.save()
+                messages.success(
+                    request,
+                    'Milestone updated.' if editing else 'Milestone added.',
+                )
+                return redirect('timeline_manage')
+            return self.render_to_response(
+                self.get_context_data(milestone_form=form, editing_milestone=editing)
+            )
+
+        if action == 'toggle_milestone':
+            milestone_id = request.POST.get('milestone_id')
+            if section and milestone_id and str(milestone_id).isdigit():
+                if not request.user.has_perm('smart_header.change_homepageitem'):
+                    return self.handle_no_permission()
+                item = get_object_or_404(HomepageItem, pk=int(milestone_id), section=section)
+                item.is_active = not item.is_active
+                item.save(update_fields=['is_active'])
+                messages.success(request, 'Milestone status updated.')
+            return redirect('timeline_manage')
+
+        if action == 'delete_milestone':
+            milestone_id = request.POST.get('milestone_id')
+            if section and milestone_id and str(milestone_id).isdigit():
+                if not request.user.has_perm('smart_header.delete_homepageitem'):
+                    return self.handle_no_permission()
+                item = get_object_or_404(HomepageItem, pk=int(milestone_id), section=section)
+                item.delete()
+                messages.success(request, 'Milestone deleted.')
+            return redirect('timeline_manage')
+
+        return redirect('timeline_manage')
 
 
 

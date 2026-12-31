@@ -279,7 +279,37 @@ class CompanyProfileSectionForm(HomepageSectionForm):
 class TimelineSectionForm(HomepageSectionForm):
     class Meta(HomepageSectionForm.Meta):
         fields = ('section_key', 'heading', 'description', 'supporting_text', 'is_active')
-        labels = {'heading': 'Company Timeline heading', 'description': 'Timeline introduction', 'supporting_text': 'Timeline supporting text'}
+        widgets = {
+            'description': CKEditorWidget(),
+            'supporting_text': CKEditorWidget(),
+        }
+        labels = {
+            'heading': 'Heading',
+            'description': 'Introduction (Paragraph 1)',
+            'supporting_text': 'Supporting Text (Paragraph 2)',
+        }
+
+
+class TimelineMilestoneForm(forms.ModelForm):
+    class Meta:
+        model = HomepageItem
+        fields = ('date_label', 'title', 'icon', 'order', 'is_active')
+        labels = {
+            'date_label': 'Year',
+            'title': 'Milestone Title',
+            'icon': 'Icon',
+            'order': 'Order',
+            'is_active': 'Active',
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['date_label'].required = True
+        self.fields['date_label'].widget.attrs.update({'class': 'form-control', 'placeholder': 'e.g. 2006'})
+        self.fields['title'].widget.attrs.update({'class': 'form-control', 'placeholder': 'e.g. Bangalore Headquarters'})
+        self.fields['icon'].widget.attrs.update({'class': 'form-control', 'placeholder': 'e.g. landmark, globe, award'})
+        self.fields['order'].widget.attrs.update({'class': 'form-control', 'min': 0})
+        self.fields['is_active'].widget.attrs.update({'class': 'form-check-input'})
 
 
 class WhyChooseUsSectionForm(HomepageSectionForm):
