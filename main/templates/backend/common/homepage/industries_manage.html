@@ -1,0 +1,201 @@
+{% extends 'backend/base/base.html' %}
+{% load static %}
+
+{% block extra_head %}
+<script src="{% static 'ckeditor/ckeditor-init.js' %}"></script>
+<script src="{% static 'ckeditor/ckeditor/ckeditor.js' %}"></script>
+<style>
+  .industries-header-card .django-ckeditor-widget,
+  .industries-header-card .cke,
+  .industries-header-card .cke_inner {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .industries-header-card .cke {
+    border-color: var(--bs-border-color, #dee2e6) !important;
+    border-radius: 0.375rem;
+    overflow: hidden;
+  }
+  .industries-header-card .cke_top,
+  .industries-header-card .cke_bottom {
+    border-color: var(--bs-border-color, #dee2e6) !important;
+    background: #f8f9fa;
+  }
+</style>
+{% endblock extra_head %}
+
+{% block content %}
+<div class="container-fluid px-0">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <div>
+      <h4 class="mb-0">Industries We Serve</h4>
+      <small class="text-muted">Manage the homepage Industries section header and cards in one place.</small>
+    </div>
+  </div>
+
+  {% if messages %}
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show py-2" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+  {% endif %}
+
+  <!-- 1. Section Header -->
+  <div class="card border shadow-none mb-4 industries-header-card">
+    <div class="card-header bg-light py-2 px-3">
+      <h6 class="mb-0 fw-semibold">1. Section Header</h6>
+      <small class="text-muted">Shown once above the homepage Industries cards.</small>
+    </div>
+    <div class="card-body p-3 p-md-4">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="action" value="save_section">
+        {{ section_form.section_key }}
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label fw-medium required" for="{{ section_form.heading.id_for_label }}">{{ section_form.heading.label }}</label>
+            {{ section_form.heading }}
+            {% for error in section_form.heading.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-medium d-block" for="{{ section_form.description.id_for_label }}">{{ section_form.description.label }}</label>
+            {{ section_form.description }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-medium" for="{{ section_form.primary_cta_text.id_for_label }}">{{ section_form.primary_cta_text.label }}</label>
+            {{ section_form.primary_cta_text }}
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-medium" for="{{ section_form.primary_cta_url.id_for_label }}">{{ section_form.primary_cta_url.label }}</label>
+            {{ section_form.primary_cta_url }}
+          </div>
+          <div class="col-12 pt-2 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="form-check form-switch mb-0">
+              {{ section_form.is_active }}
+              <label class="form-check-label" for="{{ section_form.is_active.id_for_label }}">Show section on homepage</label>
+            </div>
+            <button type="submit" class="btn btn-primary px-4">Save Section Header</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Add / Edit Industry Card -->
+  <div class="card border shadow-none mb-4">
+    <div class="card-header bg-light py-2 px-3 d-flex justify-content-between align-items-center">
+      <div>
+        <h6 class="mb-0 fw-semibold">{% if editing_item %}Edit Industry Card{% else %}2. Add Industry Card{% endif %}</h6>
+        <small class="text-muted">Card colors alternate automatically (blue / green) by order.</small>
+      </div>
+      {% if editing_item %}
+      <a href="{% url 'industries_manage' %}" class="btn btn-sm btn-outline-secondary">Cancel Edit</a>
+      {% endif %}
+    </div>
+    <div class="card-body p-3">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="action" value="save_item">
+        {% if editing_item %}
+        <input type="hidden" name="item_id" value="{{ editing_item.pk }}">
+        {% endif %}
+        <div class="row g-3">
+          <div class="col-md-5">
+            <label class="form-label fw-medium required" for="{{ item_form.title.id_for_label }}">{{ item_form.title.label }}</label>
+            {{ item_form.title }}
+            {% for error in item_form.title.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-medium" for="{{ item_form.icon.id_for_label }}">{{ item_form.icon.label }}</label>
+            {{ item_form.icon }}
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-medium" for="{{ item_form.url.id_for_label }}">{{ item_form.url.label }}</label>
+            {{ item_form.url }}
+          </div>
+          <div class="col-md-1">
+            <label class="form-label fw-medium" for="{{ item_form.order.id_for_label }}">{{ item_form.order.label }}</label>
+            {{ item_form.order }}
+          </div>
+          <div class="col-12">
+            <label class="form-label fw-medium" for="{{ item_form.description.id_for_label }}">{{ item_form.description.label }}</label>
+            {{ item_form.description }}
+          </div>
+          <div class="col-12 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="form-check mb-0">
+              {{ item_form.is_active }}
+              <label class="form-check-label" for="{{ item_form.is_active.id_for_label }}">Active</label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm px-4">
+              {% if editing_item %}Update Industry Card{% else %}Add Industry Card{% endif %}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Industry Cards Table -->
+  <div class="card border shadow-none">
+    <div class="card-header bg-light py-2 px-3 d-flex justify-content-between align-items-center">
+      <h6 class="mb-0 fw-semibold">3. Industry Cards</h6>
+      <span class="badge bg-primary bg-opacity-10 text-primary">{{ items|length }} total</span>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Industry Name</th>
+            <th>Icon</th>
+            <th>Order</th>
+            <th>Status</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>
+              <div class="fw-semibold">{{ item.title }}</div>
+              {% if item.description %}<small class="text-muted">{{ item.description|truncatechars:80 }}</small>{% endif %}
+            </td>
+            <td><code>{{ item.icon|default:"—" }}</code></td>
+            <td>{{ item.order }}</td>
+            <td>
+              <form method="post" class="d-inline">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="toggle_item">
+                <input type="hidden" name="item_id" value="{{ item.pk }}">
+                <button type="submit" class="btn btn-sm py-0 px-2 {% if item.is_active %}btn-outline-success{% else %}btn-outline-danger{% endif %}">
+                  {{ item.is_active|yesno:"Active,Inactive" }}
+                </button>
+              </form>
+            </td>
+            <td class="text-end">
+              <div class="d-inline-flex gap-2 align-items-center">
+                <a href="{% url 'industries_manage' %}?edit={{ item.pk }}" class="btn btn-sm btn-outline-primary py-0 px-2">Edit</a>
+                <form method="post" class="d-inline" onsubmit="return confirm('Delete this industry card?');">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="delete_item">
+                  <input type="hidden" name="item_id" value="{{ item.pk }}">
+                  <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-2">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6" class="text-center text-muted py-4">No industry cards added yet. Use the form above to add your first card.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock content %}

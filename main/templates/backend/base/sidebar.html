@@ -171,10 +171,10 @@
           </a>
         </li>
         <li
-          class="homepage-new{% if request.resolver_match.url_name == 'homepage_section_create_for' and request.resolver_match.kwargs.section == 'industries' %} current{% endif %}">
-          <a href="{% url 'homepage_section_create_for' 'industries' %}">
+          class="teleindia-aligned{% if request.resolver_match.url_name == 'industries_manage' %} current{% endif %}">
+          <a href="{% url 'industries_manage' %}">
             <div class="parent-icon"><i class="material-icons-outlined">payments</i></div>
-            <div class="menu-title">Industries</div><span class="homepage-new-badge">New</span>
+            <div class="menu-title">Industries</div><span class="teleindia-aligned-badge">Aligned</span>
           </a>
         </li>
         <li

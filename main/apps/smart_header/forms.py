@@ -327,7 +327,41 @@ class VisionMissionSectionForm(HomepageSectionForm):
 class IndustriesSectionForm(HomepageSectionForm):
     class Meta(HomepageSectionForm.Meta):
         fields = ('section_key', 'heading', 'description', 'primary_cta_text', 'primary_cta_url', 'is_active')
-        labels = {'heading': 'Industries section heading', 'description': 'Industries section description'}
+        widgets = {
+            'description': CKEditorWidget(),
+        }
+        labels = {
+            'heading': 'Heading',
+            'description': 'Description',
+            'primary_cta_text': 'Button Text',
+            'primary_cta_url': 'Button URL',
+        }
+
+
+class IndustryCardForm(forms.ModelForm):
+    class Meta:
+        model = HomepageItem
+        fields = ('title', 'description', 'icon', 'url', 'order', 'is_active')
+        widgets = {
+            'description': forms.Textarea(attrs={'rows': 2}),
+        }
+        labels = {
+            'title': 'Industry Name',
+            'description': 'Short Description',
+            'icon': 'Icon',
+            'url': 'Link URL',
+            'order': 'Order',
+            'is_active': 'Active',
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['title'].widget.attrs.update({'class': 'form-control', 'placeholder': 'e.g. Telecom Operators'})
+        self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 2, 'placeholder': 'Short summary shown on the homepage card'})
+        self.fields['icon'].widget.attrs.update({'class': 'form-control', 'placeholder': 'e.g. activity, cpu, building, shield, zap'})
+        self.fields['url'].widget.attrs.update({'class': 'form-control', 'placeholder': 'e.g. /industries/'})
+        self.fields['order'].widget.attrs.update({'class': 'form-control', 'min': 0})
+        self.fields['is_active'].widget.attrs.update({'class': 'form-check-input'})
 
 
 class FeaturedProjectsSectionForm(HomepageSectionForm):

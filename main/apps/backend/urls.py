@@ -112,6 +112,7 @@ urlpatterns = [
 
     # Homepage CMS
     path('timeline/', TimelineManageView.as_view(), name='timeline_manage'),
+    path('industries/', IndustriesManageView.as_view(), name='industries_manage'),
     path('homepage-settings/', HomepageSettingsListView.as_view(), name='homepage_settings'),
     path('homepage-settings/create/', HomepageSettingsCreateView.as_view(), name='homepage_settings_create'),
     path('homepage-settings/<int:pk>/update/', HomepageSettingsUpdateView.as_view(), name='homepage_settings_update'),

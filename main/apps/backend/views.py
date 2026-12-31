@@ -440,6 +440,122 @@ class TimelineManageView(LoginRequiredMixin, TemplateView):
         return redirect('timeline_manage')
 
 
+class IndustriesManageView(LoginRequiredMixin, TemplateView):
+    template_name = 'backend/common/homepage/industries_manage.html'
+
+    def _get_section(self):
+        return HomepageSection.objects.filter(
+            section_key=HomepageSection.Section.INDUSTRIES
+        ).first()
+
+    def _get_items(self, section):
+        if not section:
+            return HomepageItem.objects.none()
+        return section.items.order_by('order', 'id')
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        section = self._get_section()
+        items = self._get_items(section)
+        edit_id = self.request.GET.get('edit')
+        editing_item = None
+        if section and edit_id and str(edit_id).isdigit():
+            editing_item = section.items.filter(pk=int(edit_id)).first()
+
+        context['title'] = 'Industries We Serve'
+        context['section'] = section
+        context['items'] = items
+        context['editing_item'] = editing_item
+        context.setdefault(
+            'section_form',
+            IndustriesSectionForm(
+                instance=section,
+                initial={'section_key': HomepageSection.Section.INDUSTRIES},
+            ),
+        )
+        context.setdefault(
+            'item_form',
+            IndustryCardForm(instance=editing_item),
+        )
+        return context
+
+    def post(self, request, *args, **kwargs):
+        action = request.POST.get('action')
+        section = self._get_section()
+
+        if action == 'save_section':
+            required_perm = (
+                'smart_header.change_homepagesection'
+                if section
+                else 'smart_header.add_homepagesection'
+            )
+            if not request.user.has_perm(required_perm):
+                return self.handle_no_permission()
+            form = IndustriesSectionForm(request.POST, instance=section)
+            if form.is_valid():
+                obj = form.save(commit=False)
+                obj.section_key = HomepageSection.Section.INDUSTRIES
+                obj.save()
+                messages.success(request, 'Industries section header saved.')
+                return redirect('industries_manage')
+            return self.render_to_response(self.get_context_data(section_form=form))
+
+        if action == 'save_item':
+            item_id = request.POST.get('item_id')
+            editing = None
+            if section and item_id and str(item_id).isdigit():
+                editing = get_object_or_404(HomepageItem, pk=int(item_id), section=section)
+            required_perm = (
+                'smart_header.change_homepageitem'
+                if editing
+                else 'smart_header.add_homepageitem'
+            )
+            if not request.user.has_perm(required_perm):
+                return self.handle_no_permission()
+            form = IndustryCardForm(request.POST, instance=editing)
+            if form.is_valid():
+                if not section:
+                    section = HomepageSection.objects.create(
+                        section_key=HomepageSection.Section.INDUSTRIES,
+                        heading='Industries We Serve',
+                        is_active=True,
+                    )
+                item = form.save(commit=False)
+                item.section = section
+                item.save()
+                messages.success(
+                    request,
+                    'Industry card updated.' if editing else 'Industry card added.',
+                )
+                return redirect('industries_manage')
+            return self.render_to_response(
+                self.get_context_data(item_form=form, editing_item=editing)
+            )
+
+        if action == 'toggle_item':
+            item_id = request.POST.get('item_id')
+            if section and item_id and str(item_id).isdigit():
+                if not request.user.has_perm('smart_header.change_homepageitem'):
+                    return self.handle_no_permission()
+                item = get_object_or_404(HomepageItem, pk=int(item_id), section=section)
+                item.is_active = not item.is_active
+                item.save(update_fields=['is_active'])
+                messages.success(request, 'Industry card status updated.')
+            return redirect('industries_manage')
+
+        if action == 'delete_item':
+            item_id = request.POST.get('item_id')
+            if section and item_id and str(item_id).isdigit():
+                if not request.user.has_perm('smart_header.delete_homepageitem'):
+                    return self.handle_no_permission()
+                item = get_object_or_404(HomepageItem, pk=int(item_id), section=section)
+                item.delete()
+                messages.success(request, 'Industry card deleted.')
+            return redirect('industries_manage')
+
+        return redirect('industries_manage')
+
+
 
 
 class JobApplicationListView(BaseListView):
