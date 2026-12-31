@@ -3,33 +3,105 @@
 
 {% block sub_content %}
 
-<div class="row g-3">
-  <div class="col-6 col-lg-6">
-      <label class="form-label {% if form.name.field.required %}required{% endif %}" for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
-      {{ form.name }}
+<div class="card border mb-4">
+  <div class="card-header bg-light">
+    <h6 class="mb-0">1. Homepage Card</h6>
+    <small class="text-muted">Fields shown on the homepage <strong>Solutions &amp; Services</strong> slider card.</small>
   </div>
-  <div class="col-6 col-lg-6">
-      <label class="form-label {% if form.title.field.required %}required{% endif %}" for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
-      {{ form.title }}
-  </div>
-  <div class="col-12 col-lg-12">
-    <label class="form-label {% if form.description.field.required %}required{% endif %}" for="{{ form.description.id_for_label }}">{{ form.description.label }}</label>
-    {{ form.description }}
-  </div>
-  <div class="col-6 col-lg-6">
-      <label class="form-label {% if form.banner.field.required %}required{% endif %}" for="{{ form.banner.id_for_label }}">{{ form.banner.label }}</label>
-      {{ form.banner }}
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-12">
+        <label class="form-label {% if form.name.field.required %}required{% endif %}" for="{{ form.name.id_for_label }}">Service Name</label>
+        {{ form.name }}
+        <div class="form-text">Card heading on the homepage. Also auto-generates the page URL slug.</div>
+      </div>
+      <div class="col-12">
+        <label class="form-label {% if form.short_desc.field.required %}required{% endif %}" for="{{ form.short_desc.id_for_label }}">Short Summary</label>
+        {{ form.short_desc }}
+        <div class="form-text">Concise 2–3 line description shown inside the homepage card.</div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label {% if form.icon.field.required %}required{% endif %}" for="{{ form.icon.id_for_label }}">Card Icon</label>
+        {{ form.icon }}
+        <div class="form-text">Icon name for the top circle badge (e.g. <code>cpu</code>, <code>anchor</code>, <code>activity</code>, <code>box</code>).</div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label {% if form.order.field.required %}required{% endif %}" for="{{ form.order.id_for_label }}">Display Order</label>
+        {{ form.order }}
+        <div class="form-text">Lower number appears first in the slider (1, 2, 3…).</div>
+      </div>
+    </div>
   </div>
 </div>
-<div class="row g-3 mt-3">
-  <div class="col-6 col-lg-6">
-    <label class="form-label {% if form.breadcrumb_title.field.required %}required{% endif %}" for="{{ form.breadcrumb_title.id_for_label }}">{{ form.breadcrumb_title.label }}</label>
-    {{ form.breadcrumb_title }}
+
+<div class="card border">
+  <div class="card-header bg-light">
+    <h6 class="mb-0">2. Service Detail Page</h6>
+    <small class="text-muted">Fields shown after a visitor clicks <strong>View Service &rarr;</strong> (preserved from existing Service page).</small>
   </div>
-  <div class="col-6 col-lg-6">
-    <label class="form-label {% if form.breadcrumb_desc.field.required %}required{% endif %}" for="{{ form.breadcrumb_desc.id_for_label }}">{{ form.breadcrumb_desc.label }}</label>
-    {{ form.breadcrumb_desc }}
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-12">
+        <label class="form-label {% if form.title.field.required %}required{% endif %}" for="{{ form.title.id_for_label }}">Detail Page Heading</label>
+        {{ form.title }}
+      </div>
+      <div class="col-12">
+        <label class="form-label {% if form.description.field.required %}required{% endif %}" for="{{ form.description.id_for_label }}">Full Description</label>
+        {{ form.description }}
+      </div>
+      <div class="col-12">
+        <label class="form-label {% if form.banner.field.required %}required{% endif %}" for="{{ form.banner.id_for_label }}">Hero / Banner Image</label>
+        <input type="hidden" name="banner-clear" id="banner-clear-input" value="">
+        {% if form.instance.banner %}
+        <div id="service-banner-preview" class="d-flex align-items-center gap-3 p-2 border rounded bg-light mb-2">
+          <img src="{{ form.instance.banner.url }}" alt="{{ form.instance.name }}" class="rounded border" style="width: 96px; height: 64px; object-fit: cover;">
+          <div class="flex-grow-1 small text-muted text-truncate">{{ form.instance.banner.name }}</div>
+          <button type="button" id="service-banner-remove" class="btn btn-outline-danger btn-sm d-inline-flex align-items-center justify-content-center" style="width: 38px; height: 38px;" title="Remove image" aria-label="Remove banner image">
+            <i class="material-icons-outlined" style="font-size: 20px;">delete_outline</i>
+          </button>
+        </div>
+        {% endif %}
+        {{ form.banner }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label {% if form.breadcrumb_title.field.required %}required{% endif %}" for="{{ form.breadcrumb_title.id_for_label }}">Breadcrumb Label</label>
+        {{ form.breadcrumb_title }}
+      </div>
+      <div class="col-md-6">
+        <label class="form-label {% if form.breadcrumb_desc.field.required %}required{% endif %}" for="{{ form.breadcrumb_desc.id_for_label }}">Breadcrumb Subtitle</label>
+        {{ form.breadcrumb_desc }}
+      </div>
+    </div>
   </div>
 </div>
-    
+
 {% endblock sub_content %}
+
+{% block extra_script %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const removeBtn = document.getElementById("service-banner-remove");
+    const preview = document.getElementById("service-banner-preview");
+    const clearInput = document.getElementById("banner-clear-input");
+    const fileInput = document.getElementById("{{ form.banner.id_for_label }}");
+
+    if (removeBtn && preview && clearInput) {
+      removeBtn.addEventListener("click", function () {
+        clearInput.value = "1";
+        preview.remove();
+        if (fileInput) {
+          fileInput.value = "";
+        }
+      });
+    }
+
+    if (fileInput && clearInput) {
+      fileInput.addEventListener("change", function () {
+        if (fileInput.files && fileInput.files.length > 0) {
+          clearInput.value = "";
+        }
+      });
+    }
+  });
+</script>
+{% endblock extra_script %}

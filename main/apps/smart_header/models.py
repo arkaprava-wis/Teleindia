@@ -616,8 +616,11 @@ class WorkWithUs(BaseModel):
 class Service(BaseModel):
     name = models.CharField(max_length=255, unique=True)
     slug = models.SlugField(max_length=255, unique=True, editable=False)
-    banner = models.ImageField(upload_to='services/')
+    banner = models.ImageField(upload_to='services/', null=True, blank=True)
     title = models.CharField(max_length=255)
+    short_desc = models.TextField(blank=True, verbose_name='Homepage Card Summary')
+    icon = models.CharField(max_length=50, blank=True, default='cpu')
+    order = models.PositiveIntegerField(default=0, help_text='Determines display order on homepage')
     description = models.TextField()
     # For Breadcrumb
     breadcrumb_title = models.CharField(
@@ -641,6 +644,7 @@ class Service(BaseModel):
     class Meta(BaseModel.Meta):
         verbose_name = 'Service'
         verbose_name_plural = 'Services'
+        ordering = ('order', 'id')
 
     @property
     def features(self):

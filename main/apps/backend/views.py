@@ -1,3 +1,5 @@
+from django.contrib import messages
+from django.shortcuts import redirect
 from django.urls import reverse_lazy
 from django.db import transaction
 from django.db.models import Count
@@ -212,6 +214,7 @@ class HomepageSectionCreateView(BaseCreateView):
     def get_form_class(self):
         section_key = self.kwargs.get('section') or self.request.GET.get('section')
         return {
+            'services': ServicesSectionForm,
             'core_capabilities': CoreCapabilitiesSectionForm,
             'company_profile': CompanyProfileSectionForm,
             'timeline': TimelineSectionForm,
@@ -233,6 +236,7 @@ class HomepageSectionUpdateView(BaseUpdateView):
     def get_form_class(self):
         section_key = self.object.section_key if getattr(self, 'object', None) else self.get_object().section_key
         return {
+            'services': ServicesSectionForm,
             'core_capabilities': CoreCapabilitiesSectionForm,
             'company_profile': CompanyProfileSectionForm,
             'timeline': TimelineSectionForm,
@@ -1186,6 +1190,42 @@ class ServiceListView(BaseListView):
     template_name = 'backend/services/list.html'
     model = Service
     add_url = reverse_lazy('service_create')
+
+    def _get_services_section(self):
+        return HomepageSection.objects.filter(
+            section_key=HomepageSection.Section.SERVICES
+        ).first()
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        if 'section_form' not in context:
+            section = self._get_services_section()
+            context['section_form'] = ServicesSectionForm(
+                instance=section,
+                initial={'section_key': HomepageSection.Section.SERVICES},
+            )
+        return context
+
+    def post(self, request, *args, **kwargs):
+        section = self._get_services_section()
+        required_perm = (
+            'smart_header.change_homepagesection'
+            if section
+            else 'smart_header.add_homepagesection'
+        )
+        if not request.user.has_perm(required_perm):
+            return self.handle_no_permission()
+
+        form = ServicesSectionForm(request.POST, instance=section)
+        if form.is_valid():
+            obj = form.save(commit=False)
+            obj.section_key = HomepageSection.Section.SERVICES
+            obj.save()
+            messages.success(request, 'Solutions & Services section header saved.')
+            return redirect('services')
+
+        self.object_list = self.get_queryset()
+        return self.render_to_response(self.get_context_data(section_form=form))
     
 
 class ServiceDeleteView(BaseDeleteView):

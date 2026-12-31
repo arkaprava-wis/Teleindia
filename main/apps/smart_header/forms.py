@@ -250,6 +250,20 @@ class HomepageSectionForm(forms.ModelForm):
             self.fields['section_key'].widget = forms.HiddenInput()
 
 
+class ServicesSectionForm(HomepageSectionForm):
+    class Meta(HomepageSectionForm.Meta):
+        fields = ('section_key', 'heading', 'description', 'primary_cta_text', 'primary_cta_url', 'is_active')
+        widgets = {
+            'description': CKEditorWidget(),
+        }
+        labels = {
+            'heading': 'Solutions & Services heading',
+            'description': 'Solutions & Services introduction',
+            'primary_cta_text': 'CTA button text',
+            'primary_cta_url': 'CTA button URL',
+        }
+
+
 class CoreCapabilitiesSectionForm(HomepageSectionForm):
     class Meta(HomepageSectionForm.Meta):
         fields = ('section_key', 'heading', 'subheading', 'description', 'primary_cta_text', 'primary_cta_url', 'is_active')
@@ -704,7 +718,11 @@ class ServiceForm(forms.ModelForm):
 
     class Meta:
         model = Service
-        fields = ('name', 'title', 'description', 'banner', 'breadcrumb_title', 'breadcrumb_desc')
+        fields = ('name', 'title', 'short_desc', 'icon', 'order', 'description', 'banner', 'breadcrumb_title', 'breadcrumb_desc')
+        widgets = {
+            'short_desc': forms.Textarea(attrs={'rows': 3}),
+            'banner': forms.FileInput(attrs={'accept': 'image/*'}),
+        }
 
 
     def __init__(self, *args, **kwargs):
@@ -712,10 +730,23 @@ class ServiceForm(forms.ModelForm):
 
         self.fields['name'].widget.attrs.update({'class': 'form-control'})
         self.fields['title'].widget.attrs.update({'class': 'form-control'})
-        self.fields['banner'].widget.attrs.update({'class': 'form-control'})
+        self.fields['short_desc'].widget.attrs.update({'class': 'form-control', 'rows': 3, 'placeholder': 'Concise summary shown on homepage service card'})
+        self.fields['icon'].widget.attrs.update({'class': 'form-control', 'placeholder': 'e.g. cpu, anchor, settings, layers'})
+        self.fields['order'].widget.attrs.update({'class': 'form-control', 'min': 0})
+        self.fields['banner'].widget.attrs.update({'class': 'form-control', 'accept': 'image/*'})
         self.fields['description'].widget.attrs.update({'class': 'form-control', 'rows': 6})
         self.fields['breadcrumb_title'].widget.attrs.update({'class': 'form-control'})
         self.fields['breadcrumb_desc'].widget.attrs.update({'class': 'form-control'})
+
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+        if self.data.get('banner-clear') in ('1', 'on') and not self.files.get('banner'):
+            if instance.banner:
+                instance.banner.delete(save=False)
+            instance.banner = None
+        if commit:
+            instance.save()
+        return instance
 
 
 class ServiceFeatureForm(forms.ModelForm):
